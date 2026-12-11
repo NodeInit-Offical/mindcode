@@ -1,8 +1,8 @@
 # MindCode
 
-MindCode 桌面应用的代码根目录。产品与设计文档在 [`../docs/README.md`](../docs/README.md)。
+MindCode 桌面应用的代码根目录。产品与设计文档在 [`../docs/0.1.0/README.md`](../docs/0.1.0/README.md)。
 
-- 当前验收平台：Windows 10/11 x64；macOS/Linux 代码保持兼容，复验与打包后置（见 [`../docs/06-开发进度.md`](../docs/06-开发进度.md) §6.8）。
+- 当前验收平台：Windows 10/11 x64；macOS/Linux 代码保持兼容，复验与打包后置（见 [`../docs/0.1.0/06-开发进度.md`](../docs/0.1.0/06-开发进度.md) §6.8）。
 
 ## 技术栈
 
@@ -16,7 +16,7 @@ MindCode 桌面应用的代码根目录。产品与设计文档在 [`../docs/REA
 
 - Electron 45.6.0；`electron-builder` 26.18.0 为当前最新版本。
 - `package.json` 的 `overrides` 固定 `tar ^8.1.0` 与 `minimatch ^11.0.10`，修复 electron-builder 工具链公告；官方 registry `npm audit` 为 0 项。
-- 升级后与当前基线：`npm run verify`（834 Vitest / 87 文件、Biome 307 文件）通过；`npm run test:package`（2 条安装包冒烟，50.6s）、`npm run test:visual`（2 用例 / 4 张基线）、`npm run eval:prompts`（10 条离线评测 / 9 关键 / 100.0 分）通过，`npm audit` 0 项；`npm run test:e2e` 23/23（含 canvas-spike 1000 节点与真实总图、`shell` 几何断言与 `map-handle-recovery`）、`npm run test:perf` 的帧率/布局通过（最近性能 RSS 660MB 触发已知统计漂移，见 docs §6.50）；覆盖率语句 88.11% / 分支 77.23% / 函数 93.2% / 行 88.07%；对话输入区 `@`/`#` 选择器顶部为可输入搜索框，打开自动聚焦并同步草稿触发词（§6.62）；Windows NSIS 未签名包与 `package-report.json` 校验通过（122,469,086 B / SHA256 `29241396…`）；详见 [`../docs/06-开发进度.md`](../docs/06-开发进度.md) §6.18、§6.22–§6.62。
+- 升级后与当前基线：`npm run verify`（834 Vitest / 87 文件、Biome 307 文件）通过；`npm run test:package`（2 条安装包冒烟，50.6s）、`npm run test:visual`（2 用例 / 4 张基线）、`npm run eval:prompts`（10 条离线评测 / 9 关键 / 100.0 分）通过，`npm audit` 0 项；`npm run test:e2e` 23/23（含 canvas-spike 1000 节点与真实总图、`shell` 几何断言与 `map-handle-recovery`）、`npm run test:perf` 的帧率/布局通过（最近性能 RSS 660MB 触发已知统计漂移，见 docs §6.50）；覆盖率语句 88.11% / 分支 77.23% / 函数 93.2% / 行 88.07%；对话输入区 `@`/`#` 选择器顶部为可输入搜索框，打开自动聚焦并同步草稿触发词（§6.62）；Windows NSIS 未签名包与 `package-report.json` 校验通过（122,469,086 B / SHA256 `29241396…`）；详见 [`../docs/0.1.0/06-开发进度.md`](../docs/0.1.0/06-开发进度.md) §6.18、§6.22–§6.62。
 
 ## 许可证
 
@@ -167,7 +167,7 @@ npm run test:package      # 重新构建未签名包并跑安装/启动/卸载�
 - 回归：`npm run eval:prompts` 默认与 `tests/eval/baseline.json` 对比，旧检查项由通过变失败、用例降分或总分下降即失败；`npm run eval:prompts:update` 仅在本次报告通过时写基线。
 - 报告：每次运行写入 `tests/eval/reports/latest.json` 与 `latest.md`，包含模式、用例分数、维度得分、失败项、基线与回归结论。
 - 测试：`tests/eval/prompts.eval.test.ts`（1 个 eval 测试承载 10 条用例）由 `vitest.eval.config.ts` 单独运行；`npm test` 的 include 不含 `tests/eval/**`，常规门禁当前为 834 Vitest（87 文件）+ E2E 23/23 + 2 安装包冒烟，评测当前 10/10、9/9 关键、100.0 分且无回归。
-- 边界：脚本只验证提示词与 Agent 链路行为，不评价真实模型语言质量；发布前的真实 Provider 抽查仍按 `../docs/07-测试与发布.md` 执行，报告与代码中不出现任何密钥。
+- 边界：脚本只验证提示词与 Agent 链路行为，不评价真实模型语言质量；发布前的真实 Provider 抽查仍按 `../docs/0.1.0/07-测试与发布.md` 执行，报告与代码中不出现任何密钥。
 
 ## 测试补齐与门禁（T6-01）
 
@@ -197,8 +197,8 @@ npm run test:package      # 重新构建未签名包并跑安装/启动/卸载�
 - 停止生成在 `chat.spec.ts` 中按页面内 `MutationObserver` 计时，2026-12-04 至 2026-12-07 全量实测 16.5–23.5ms（均 ≤200ms），并保留已生成内容、工具卡片与模型。
 - 错误下一步：`errorNotice` 支持「重试」，覆盖工作区/会话/撤销/重做/切换模式/选目录/选文件/偏好保存/停止/诊断；模型连接、模型不可用与聊天 `E_AUTH`/`E_CONFIG`/`E_NETWORK`/`E_USAGE` 提供「打开设置」；聊天 `E_CONTEXT` 提供「压缩上下文后重试」；导出/回导失败提供「重试导出」「重新选择文件」；工具失败/拒绝/取消的展开区提示重新发送或重新发起；启动失败提供「重新加载」。
 - `tests/e2e/dpi.spec.ts`：以 `--force-device-scale-factor=2` 模拟高 DPI（DPR 2、1280×800 CSS 视口），断言无横向溢出与帮助弹窗可关闭，作为 Windows 200% 系统缩放的自动化代理；不替代真机目视与 NVDA 检查。
-- `scripts/usability-provider.mjs`：本地 OpenAI 兼容脚本 Provider，返回 20 个 `map_patch` 操作（18 个功能分组 + 1 个模块实例 + 1 条模块引用，其中一组名称近似以触发 W-06），应用后总图 25 节点、校验稳定为 1 条 `W-06`；不需要真实 Key；由 `tests/e2e/usability-provider.spec.ts` 守护。发布前多人会议已取消，[`../docs/09-可用性测试工具包.md`](../docs/09-可用性测试工具包.md) 已归档，仅作内部试用参考。
-- [`../docs/10-T6-03-Windows验收证据.md`](../docs/10-T6-03-Windows验收证据.md) 记录 04 §15 的 19 项证据：16 PASS / 3 PARTIAL，3 项作为已知限制接受（200% 系统缩放与 NVDA 后置 v0.2，错误文案由内部试用观察）；发布前 5–8 人多人会议取消，内部试用由产品自排、不作为发布门禁，T6-03 于 2026-12-07 收口。
+- `scripts/usability-provider.mjs`：本地 OpenAI 兼容脚本 Provider，返回 20 个 `map_patch` 操作（18 个功能分组 + 1 个模块实例 + 1 条模块引用，其中一组名称近似以触发 W-06），应用后总图 25 节点、校验稳定为 1 条 `W-06`；不需要真实 Key；由 `tests/e2e/usability-provider.spec.ts` 守护。发布前多人会议已取消，[`../docs/0.1.0/09-可用性测试工具包.md`](../docs/0.1.0/09-可用性测试工具包.md) 已归档，仅作内部试用参考。
+- [`../docs/0.1.0/10-T6-03-Windows验收证据.md`](../docs/0.1.0/10-T6-03-Windows验收证据.md) 记录 04 §15 的 19 项证据：16 PASS / 3 PARTIAL，3 项作为已知限制接受（200% 系统缩放与 NVDA 后置 v0.2，错误文案由内部试用观察）；发布前 5–8 人多人会议取消，内部试用由产品自排、不作为发布门禁，T6-03 于 2026-12-07 收口。
 
 ## Agent 工具、权限与撤销（T3-01~T3-08）
 

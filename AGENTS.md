@@ -5,7 +5,7 @@
 ## 仓库结构
 
 - `workspace/`：Electron 代码根。`package.json`、`src/`、`tests/`、`resources/`、`scripts/`、`build/` 都在这里，所有 npm 命令在此目录执行。
-- `docs/`：产品、需求、架构、GUI、任务、进度、测试发布与用户手册，主要为简体中文。
+- `docs/`：产品、需求、架构、GUI、任务、进度、测试发布与用户手册，主要为简体中文；按版本归档为 `docs/<version>/`（当前 `0.1.0/`）。
 - `LICENSE`：MIT。
 
 不要把代码根上移到仓库根：文档留在 `docs/`，代码留在 `workspace/`。
@@ -50,7 +50,7 @@ npm run dist:win:unsigned   # 生成未签名 NSIS 安装包
 - 用户可见文案与注释以简体中文为主，新增文案保持一致。
 - 主进程持有文件、Agent、Provider 与权限；渲染进程只通过 preload 的类型化 IPC 访问。新增 IPC 时同步 `src/shared/ipc.ts`、Zod schema、preload 暴露、主进程服务与测试。
 - 设计总图当前为 schema v2，不提供 v1 迁移；旧工作区直接报版本错误并提示备份。
-- 修改行为、界面、IPC 或数据格式时，同步更新 `docs/` 对应文档（至少检查 02/03/04/06/07）。
+- 修改行为、界面、IPC 或数据格式时，同步更新 `docs/<version>/` 对应文档（至少检查 02/03/04/06/07）。
 
 ## 多 agent 协作
 
@@ -74,7 +74,7 @@ npm run dist:win:unsigned   # 生成未签名 NSIS 安装包
 
 ## 文档与发布
 
-- 版本号以 `workspace/package.json` 为准；发布说明位于 `docs/12-发布说明-v0.1.0.md`。
+- 版本号以 `workspace/package.json` 为准；发布说明位于 `docs/0.1.0/12-发布说明-v0.1.0.md`。
 - 应用版本统一使用 `MAJOR.MINOR.PATCH`（如 `0.1.0`），不使用 `-alpha`、`-beta`、`-rc` 等预发布后缀；`package.json`、`package-lock.json`、安装包文件名、文档中的当前版本与发布标签保持一致。
 - 发布标签使用 `vX.Y.Z`；本仓库首个标签为 `v0.1.0`。
 - Windows 安装包通过 `npm run dist:win:unsigned` 生成，产物在 `workspace/dist/`，不进入仓库。

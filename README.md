@@ -15,11 +15,11 @@ mindcode/
 ├── README.md
 ├── AGENTS.md          # 仓库协作与编码代理约定
 ├── LICENSE
-├── docs/              # 产品、需求、架构、交互、测试与发布文档
+├── docs/              # 版本化文档（按版本归档到 docs/<version>/）
 └── workspace/         # Electron 代码根，package.json 在这里
 ```
 
-文档与代码分开放置：文档在 `docs/`，代码在 `workspace/`。所有 npm 命令都需要先进入 `workspace/`。
+文档与代码分开放置：文档在 `docs/`（按版本归档到 `docs/<version>/`），代码在 `workspace/`。所有 npm 命令都需要先进入 `workspace/`。
 
 ## 快速开始
 
@@ -47,14 +47,15 @@ npm run dist:win:unsigned  # Windows 未签名 NSIS 安装包
 ## 文档入口
 
 - [文档索引](docs/README.md)
-- [项目计划](docs/01-项目计划.md)
-- [需求规格](docs/02-需求规格.md)
-- [架构设计](docs/03-架构设计.md)
-- [GUI 交互设计](docs/04-GUI交互设计.md)
-- [开发进度](docs/06-开发进度.md)
-- [测试与发布](docs/07-测试与发布.md)
-- [用户手册](docs/11-用户手册.md)
-- [v0.1.0 发布说明](docs/12-发布说明-v0.1.0.md)
+- [0.1.0 文档归档](docs/0.1.0/README.md)
+- [项目计划](docs/0.1.0/01-项目计划.md)
+- [需求规格](docs/0.1.0/02-需求规格.md)
+- [架构设计](docs/0.1.0/03-架构设计.md)
+- [GUI 交互设计](docs/0.1.0/04-GUI交互设计.md)
+- [开发进度](docs/0.1.0/06-开发进度.md)
+- [测试与发布](docs/0.1.0/07-测试与发布.md)
+- [用户手册](docs/0.1.0/11-用户手册.md)
+- [v0.1.0 发布说明](docs/0.1.0/12-发布说明-v0.1.0.md)
 
 ## 示例工作区
 
