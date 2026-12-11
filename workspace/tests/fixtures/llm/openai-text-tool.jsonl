@@ -1,0 +1,8 @@
+{"id":"chatcmpl-mock-1","object":"chat.completion.chunk","created":1764547200,"model":"deepseek-chat","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+{"id":"chatcmpl-mock-1","object":"chat.completion.chunk","created":1764547200,"model":"deepseek-chat","choices":[{"index":0,"delta":{"content":"我先看一下"},"finish_reason":null}]}
+{"id":"chatcmpl-mock-1","object":"chat.completion.chunk","created":1764547200,"model":"deepseek-chat","choices":[{"index":0,"delta":{"content":"工作区说明。"},"finish_reason":null}]}
+{"id":"chatcmpl-mock-1","object":"chat.completion.chunk","created":1764547200,"model":"deepseek-chat","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"id":"call_mock_1","type":"function","function":{"name":"fs_read","arguments":"{\"path\":"}}]},"finish_reason":null}]}
+{"id":"chatcmpl-mock-1","object":"chat.completion.chunk","created":1764547200,"model":"deepseek-chat","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"\"AGENTS.md\"}"}}]},"finish_reason":null}]}
+{"id":"chatcmpl-mock-1","object":"chat.completion.chunk","created":1764547200,"model":"deepseek-chat","choices":[{"index":0,"delta":{},"finish_reason":"tool_calls"}]}
+{"id":"chatcmpl-mock-1","object":"chat.completion.chunk","created":1764547200,"model":"deepseek-chat","choices":[],"usage":{"prompt_tokens":128,"completion_tokens":36,"total_tokens":164}}
+"[DONE]"

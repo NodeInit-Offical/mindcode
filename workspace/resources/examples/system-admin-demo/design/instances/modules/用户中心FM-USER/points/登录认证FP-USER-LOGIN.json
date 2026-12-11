@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "functionPoint",
+  "node": {
+    "id": "n_00000000000000000000000052",
+    "type": "functionPoint",
+    "name": "登录认证",
+    "parentId": "n_00000000000000000000000001",
+    "order": 1,
+    "fixed": false,
+    "props": {},
+    "meta": {
+      "code": "FP-USER-LOGIN",
+      "status": "draft",
+      "version": "1.0",
+      "description": "校验账号密码并签发访问令牌。",
+      "tags": [
+        "功能点"
+      ]
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z"
+  },
+  "nodes": {
+    "n_00000000000000000000000053": {
+      "id": "n_00000000000000000000000053",
+      "type": "functionBrief",
+      "name": "简述",
+      "parentId": "n_00000000000000000000000052",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "用户使用用户名与密码登录系统，认证通过后返回访问令牌并记录最近登录时间。",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000055": {
+      "id": "n_00000000000000000000000055",
+      "type": "functionPointText",
+      "name": "用户名或密码错误统一返回「账号或密码错误」，不暴露账号是否存在。",
+      "parentId": "n_00000000000000000000000054",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000059": {
+      "id": "n_00000000000000000000000059",
+      "type": "processingInput",
+      "name": "输入参数",
+      "parentId": "n_00000000000000000000000058",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "username: String\npassword: String\nclientIp: String",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000062": {
+      "id": "n_00000000000000000000000062",
+      "type": "functionPointText",
+      "name": "按用户名读取 sys_user，不存在时返回统一失败提示。",
+      "parentId": "n_00000000000000000000000061",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_06H65DFZ2R44X977FE4EKPK3XW": {
+      "id": "n_06H65DFZ2R44X977FE4EKPK3XW",
+      "type": "functionPointText",
+      "name": "新文本",
+      "parentId": "n_00000000000000000000000060",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-11T01:27:04.239Z",
+      "updatedAt": "2026-12-11T01:27:04.239Z"
+    },
+    "n_00000000000000000000000054": {
+      "id": "n_00000000000000000000000054",
+      "type": "acceptanceCriteria",
+      "name": "验收标准",
+      "parentId": "n_00000000000000000000000052",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000056": {
+      "id": "n_00000000000000000000000056",
+      "type": "functionPointText",
+      "name": "停用账号拒绝登录，并返回明确提示。",
+      "parentId": "n_00000000000000000000000054",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000060": {
+      "id": "n_00000000000000000000000060",
+      "type": "processingOutput",
+      "name": "返回参数",
+      "parentId": "n_00000000000000000000000058",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "token: String\nexpiresAt: datetime\nuser: UserProfile",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000063": {
+      "id": "n_00000000000000000000000063",
+      "type": "functionPointText",
+      "name": "校验账号状态与锁定时间。",
+      "parentId": "n_00000000000000000000000061",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000057": {
+      "id": "n_00000000000000000000000057",
+      "type": "functionPointText",
+      "name": "连续 5 次失败后锁定 10 分钟，成功登录后清零失败次数。",
+      "parentId": "n_00000000000000000000000054",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000058": {
+      "id": "n_00000000000000000000000058",
+      "type": "processingLogic",
+      "name": "处理逻辑",
+      "parentId": "n_00000000000000000000000052",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000061": {
+      "id": "n_00000000000000000000000061",
+      "type": "processingStep",
+      "name": "处理步骤",
+      "parentId": "n_00000000000000000000000058",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000064": {
+      "id": "n_00000000000000000000000064",
+      "type": "functionPointText",
+      "name": "使用 BCrypt 比对密码摘要，失败时累计失败次数。",
+      "parentId": "n_00000000000000000000000061",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000065": {
+      "id": "n_00000000000000000000000065",
+      "type": "functionPointText",
+      "name": "生成 JWT 访问令牌，更新 last_login_at 与登录审计。",
+      "parentId": "n_00000000000000000000000061",
+      "order": 3,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000066": {
+      "id": "n_00000000000000000000000066",
+      "type": "functionPointText",
+      "name": "返回令牌、过期时间与用户资料。",
+      "parentId": "n_00000000000000000000000061",
+      "order": 4,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    }
+  },
+  "details": [],
+  "links": {}
+}

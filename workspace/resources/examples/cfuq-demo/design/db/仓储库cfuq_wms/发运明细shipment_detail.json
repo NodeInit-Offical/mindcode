@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "table",
+  "node": {
+    "id": "n_0000000000000000000000001E",
+    "type": "table",
+    "name": "发运明细",
+    "parentId": "n_0000000000000000000000000J",
+    "order": 1,
+    "fixed": false,
+    "props": {
+      "physicalName": "shipment_detail"
+    },
+    "meta": {
+      "code": "",
+      "status": "draft",
+      "version": "1.0",
+      "description": "按出库单记录拣货面料与发运数量。",
+      "tags": []
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  "nodes": {
+    "n_0000000000000000000000001F": {
+      "id": "n_0000000000000000000000001F",
+      "type": "column",
+      "name": "主键",
+      "parentId": "n_0000000000000000000000001E",
+      "order": 0,
+      "fixed": false,
+      "props": {
+        "name": "id",
+        "dataType": "bigint",
+        "primaryKey": true,
+        "nullable": false
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    "n_0000000000000000000000000V": {
+      "id": "n_0000000000000000000000000V",
+      "type": "column",
+      "name": "发运单号",
+      "parentId": "n_0000000000000000000000001E",
+      "order": 1,
+      "fixed": false,
+      "props": {
+        "name": "shipment_no",
+        "dataType": "varchar",
+        "length": 32,
+        "nullable": false
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    "n_0000000000000000000000000W": {
+      "id": "n_0000000000000000000000000W",
+      "type": "column",
+      "name": "面料编码",
+      "parentId": "n_0000000000000000000000001E",
+      "order": 2,
+      "fixed": false,
+      "props": {
+        "name": "fabric_code",
+        "dataType": "varchar",
+        "length": 32,
+        "nullable": false
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    "n_0000000000000000000000000X": {
+      "id": "n_0000000000000000000000000X",
+      "type": "column",
+      "name": "出库件数",
+      "parentId": "n_0000000000000000000000001E",
+      "order": 3,
+      "fixed": false,
+      "props": {
+        "name": "picked_qty",
+        "dataType": "decimal",
+        "precision": 12,
+        "scale": 2,
+        "nullable": false
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    "n_0000000000000000000000000Y": {
+      "id": "n_0000000000000000000000000Y",
+      "type": "column",
+      "name": "离库时间",
+      "parentId": "n_0000000000000000000000001E",
+      "order": 4,
+      "fixed": false,
+      "props": {
+        "name": "shipped_at",
+        "dataType": "datetime",
+        "nullable": false
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    }
+  },
+  "details": [],
+  "links": {
+    "l_0000000000000000000000000A": {
+      "id": "l_0000000000000000000000000A",
+      "type": "fk",
+      "from": "n_0000000000000000000000001E",
+      "to": "n_0000000000000000000000000P",
+      "props": {
+        "fromColumns": [
+          "fabric_code"
+        ],
+        "toColumns": [
+          "fabric_code"
+        ]
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    }
+  }
+}

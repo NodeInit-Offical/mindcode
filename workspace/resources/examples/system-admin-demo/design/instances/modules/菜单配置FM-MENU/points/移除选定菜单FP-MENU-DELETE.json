@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "functionPoint",
+  "node": {
+    "id": "n_00000000000000000000000138",
+    "type": "functionPoint",
+    "name": "移除选定菜单",
+    "parentId": "n_00000000000000000000000004",
+    "order": 3,
+    "fixed": false,
+    "props": {},
+    "meta": {
+      "code": "FP-MENU-DELETE",
+      "status": "draft",
+      "version": "1.0",
+      "description": "删除无子节点的菜单并刷新树。",
+      "tags": [
+        "功能点"
+      ]
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z"
+  },
+  "nodes": {
+    "n_00000000000000000000000139": {
+      "id": "n_00000000000000000000000139",
+      "type": "functionBrief",
+      "name": "简述",
+      "parentId": "n_00000000000000000000000138",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "管理员删除不再使用的菜单节点，删除前需确认影响范围。",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000141": {
+      "id": "n_00000000000000000000000141",
+      "type": "functionPointText",
+      "name": "存在子菜单时拒绝直接删除，并提示先处理子节点。",
+      "parentId": "n_00000000000000000000000140",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000145": {
+      "id": "n_00000000000000000000000145",
+      "type": "processingInput",
+      "name": "输入参数",
+      "parentId": "n_00000000000000000000000144",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "menuId: long",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000148": {
+      "id": "n_00000000000000000000000148",
+      "type": "functionPointText",
+      "name": "加载菜单并检查是否存在子节点。",
+      "parentId": "n_00000000000000000000000147",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000140": {
+      "id": "n_00000000000000000000000140",
+      "type": "acceptanceCriteria",
+      "name": "验收标准",
+      "parentId": "n_00000000000000000000000138",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000142": {
+      "id": "n_00000000000000000000000142",
+      "type": "functionPointText",
+      "name": "删除后清理菜单缓存并写入审计日志。",
+      "parentId": "n_00000000000000000000000140",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000146": {
+      "id": "n_00000000000000000000000146",
+      "type": "processingOutput",
+      "name": "返回参数",
+      "parentId": "n_00000000000000000000000144",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "removed: Boolean",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000149": {
+      "id": "n_00000000000000000000000149",
+      "type": "functionPointText",
+      "name": "存在子节点时返回 E_MENU_HAS_CHILDREN。",
+      "parentId": "n_00000000000000000000000147",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000143": {
+      "id": "n_00000000000000000000000143",
+      "type": "functionPointText",
+      "name": "删除操作不可恢复，需要二次确认。",
+      "parentId": "n_00000000000000000000000140",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000144": {
+      "id": "n_00000000000000000000000144",
+      "type": "processingLogic",
+      "name": "处理逻辑",
+      "parentId": "n_00000000000000000000000138",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000147": {
+      "id": "n_00000000000000000000000147",
+      "type": "processingStep",
+      "name": "处理步骤",
+      "parentId": "n_00000000000000000000000144",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000150": {
+      "id": "n_00000000000000000000000150",
+      "type": "functionPointText",
+      "name": "删除 sys_menu 记录并清理缓存。",
+      "parentId": "n_00000000000000000000000147",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000151": {
+      "id": "n_00000000000000000000000151",
+      "type": "functionPointText",
+      "name": "返回删除结果并刷新菜单树。",
+      "parentId": "n_00000000000000000000000147",
+      "order": 3,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    }
+  },
+  "details": [],
+  "links": {}
+}

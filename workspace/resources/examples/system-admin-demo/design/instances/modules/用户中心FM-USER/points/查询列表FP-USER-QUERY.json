@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "functionPoint",
+  "node": {
+    "id": "n_00000000000000000000000082",
+    "type": "functionPoint",
+    "name": "查询列表",
+    "parentId": "n_00000000000000000000000001",
+    "order": 3,
+    "fixed": false,
+    "props": {},
+    "meta": {
+      "code": "FP-USER-QUERY",
+      "status": "draft",
+      "version": "1.0",
+      "description": "按关键字、状态与角色筛选账号并分页。",
+      "tags": [
+        "功能点"
+      ]
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z"
+  },
+  "nodes": {
+    "n_00000000000000000000000083": {
+      "id": "n_00000000000000000000000083",
+      "type": "functionBrief",
+      "name": "简述",
+      "parentId": "n_00000000000000000000000082",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "账号清单页按关键字、状态与角色筛选账号，分页展示用户名、姓名、角色、状态与最近登录时间。",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000085": {
+      "id": "n_00000000000000000000000085",
+      "type": "functionPointText",
+      "name": "关键字同时匹配用户名与姓名，大小写不敏感。",
+      "parentId": "n_00000000000000000000000084",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000089": {
+      "id": "n_00000000000000000000000089",
+      "type": "processingInput",
+      "name": "输入参数",
+      "parentId": "n_00000000000000000000000088",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "query: UserQueryForm",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000092": {
+      "id": "n_00000000000000000000000092",
+      "type": "functionPointText",
+      "name": "校验分页参数并限制 pageSize 不超过 100。",
+      "parentId": "n_00000000000000000000000091",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_06H65DDTP27JZ2QFC59P0AST4C": {
+      "id": "n_06H65DDTP27JZ2QFC59P0AST4C",
+      "type": "functionPointText",
+      "name": "新文本",
+      "parentId": "n_00000000000000000000000090",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-11T01:26:46.727Z",
+      "updatedAt": "2026-12-11T01:26:46.727Z"
+    },
+    "n_00000000000000000000000084": {
+      "id": "n_00000000000000000000000084",
+      "type": "acceptanceCriteria",
+      "name": "验收标准",
+      "parentId": "n_00000000000000000000000082",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000086": {
+      "id": "n_00000000000000000000000086",
+      "type": "functionPointText",
+      "name": "默认按最近登录时间倒序，未登录账号排在后面。",
+      "parentId": "n_00000000000000000000000084",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000090": {
+      "id": "n_00000000000000000000000090",
+      "type": "processingOutput",
+      "name": "返回参数",
+      "parentId": "n_00000000000000000000000088",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "items: UserRow[]\ntotal: long",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000093": {
+      "id": "n_00000000000000000000000093",
+      "type": "functionPointText",
+      "name": "组合关键字、状态与角色条件查询 sys_user。",
+      "parentId": "n_00000000000000000000000091",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000087": {
+      "id": "n_00000000000000000000000087",
+      "type": "functionPointText",
+      "name": "分页参数非法时回退为第 1 页、每页 20 条。",
+      "parentId": "n_00000000000000000000000084",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000088": {
+      "id": "n_00000000000000000000000088",
+      "type": "processingLogic",
+      "name": "处理逻辑",
+      "parentId": "n_00000000000000000000000082",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000091": {
+      "id": "n_00000000000000000000000091",
+      "type": "processingStep",
+      "name": "处理步骤",
+      "parentId": "n_00000000000000000000000088",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000094": {
+      "id": "n_00000000000000000000000094",
+      "type": "functionPointText",
+      "name": "关联 sys_role 补充角色名称。",
+      "parentId": "n_00000000000000000000000091",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000095": {
+      "id": "n_00000000000000000000000095",
+      "type": "functionPointText",
+      "name": "按最近登录时间排序并返回分页结果。",
+      "parentId": "n_00000000000000000000000091",
+      "order": 3,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    }
+  },
+  "details": [],
+  "links": {}
+}

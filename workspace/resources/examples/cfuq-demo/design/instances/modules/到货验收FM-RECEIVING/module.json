@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "module",
+  "node": {
+    "id": "n_00000000000000000000000002",
+    "type": "functionModule",
+    "name": "到货验收",
+    "parentId": "n_instances",
+    "order": 0,
+    "fixed": false,
+    "props": {},
+    "meta": {
+      "code": "FM-RECEIVING",
+      "status": "draft",
+      "version": "1.0",
+      "description": "登记到货批次、核对供应商与面料编码，形成收货流水。",
+      "tags": [
+        "收货"
+      ]
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  "nodes": {},
+  "details": [],
+  "links": {
+    "l_20000000000000000000000016": {
+      "id": "l_20000000000000000000000016",
+      "type": "crud",
+      "from": "n_00000000000000000000000002",
+      "to": "n_0000000000000000000000000K",
+      "props": {
+        "create": true,
+        "read": true,
+        "update": true,
+        "delete": false
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    }
+  }
+}

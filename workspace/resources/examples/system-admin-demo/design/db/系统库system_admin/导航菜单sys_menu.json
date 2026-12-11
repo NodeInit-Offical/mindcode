@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "table",
+  "node": {
+    "id": "n_00000000000000000000000026",
+    "type": "table",
+    "name": "导航菜单",
+    "parentId": "n_00000000000000000000000006",
+    "order": 2,
+    "fixed": false,
+    "props": {
+      "physicalName": "sys_menu"
+    },
+    "meta": {
+      "code": "",
+      "status": "draft",
+      "version": "1.0",
+      "description": "后台导航菜单树，保存层级、路由、权限标识与排序。",
+      "tags": [
+        "数据表"
+      ]
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z"
+  },
+  "nodes": {
+    "n_00000000000000000000000027": {
+      "id": "n_00000000000000000000000027",
+      "type": "column",
+      "name": "id",
+      "parentId": "n_00000000000000000000000026",
+      "order": 0,
+      "fixed": false,
+      "props": {
+        "name": "id",
+        "dataType": "bigint",
+        "nullable": false,
+        "primaryKey": true
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000028": {
+      "id": "n_00000000000000000000000028",
+      "type": "column",
+      "name": "parent_id",
+      "parentId": "n_00000000000000000000000026",
+      "order": 1,
+      "fixed": false,
+      "props": {
+        "name": "parent_id",
+        "dataType": "bigint",
+        "nullable": true
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000029": {
+      "id": "n_00000000000000000000000029",
+      "type": "column",
+      "name": "name",
+      "parentId": "n_00000000000000000000000026",
+      "order": 2,
+      "fixed": false,
+      "props": {
+        "name": "name",
+        "dataType": "varchar",
+        "length": 64,
+        "nullable": false,
+        "comment": "菜单名称"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000030": {
+      "id": "n_00000000000000000000000030",
+      "type": "column",
+      "name": "route",
+      "parentId": "n_00000000000000000000000026",
+      "order": 3,
+      "fixed": false,
+      "props": {
+        "name": "route",
+        "dataType": "varchar",
+        "length": 200,
+        "nullable": false,
+        "comment": "前端路由"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000031": {
+      "id": "n_00000000000000000000000031",
+      "type": "column",
+      "name": "permission_code",
+      "parentId": "n_00000000000000000000000026",
+      "order": 4,
+      "fixed": false,
+      "props": {
+        "name": "permission_code",
+        "dataType": "varchar",
+        "length": 100,
+        "nullable": false,
+        "comment": "权限标识"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000032": {
+      "id": "n_00000000000000000000000032",
+      "type": "column",
+      "name": "sort_order",
+      "parentId": "n_00000000000000000000000026",
+      "order": 5,
+      "fixed": false,
+      "props": {
+        "name": "sort_order",
+        "dataType": "int",
+        "nullable": false,
+        "defaultValue": "0"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000033": {
+      "id": "n_00000000000000000000000033",
+      "type": "column",
+      "name": "visible",
+      "parentId": "n_00000000000000000000000026",
+      "order": 6,
+      "fixed": false,
+      "props": {
+        "name": "visible",
+        "dataType": "boolean",
+        "nullable": false,
+        "defaultValue": "1"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000034": {
+      "id": "n_00000000000000000000000034",
+      "type": "column",
+      "name": "created_at",
+      "parentId": "n_00000000000000000000000026",
+      "order": 7,
+      "fixed": false,
+      "props": {
+        "name": "created_at",
+        "dataType": "datetime",
+        "nullable": false
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000035": {
+      "id": "n_00000000000000000000000035",
+      "type": "column",
+      "name": "updated_at",
+      "parentId": "n_00000000000000000000000026",
+      "order": 8,
+      "fixed": false,
+      "props": {
+        "name": "updated_at",
+        "dataType": "datetime",
+        "nullable": false
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000036": {
+      "id": "n_00000000000000000000000036",
+      "type": "index",
+      "name": "idx_menu_parent",
+      "parentId": "n_00000000000000000000000026",
+      "order": 9,
+      "fixed": false,
+      "props": {
+        "name": "idx_menu_parent",
+        "columns": [
+          "parent_id"
+        ]
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    }
+  },
+  "details": [],
+  "links": {
+    "l_00000000000000000000000001": {
+      "id": "l_00000000000000000000000001",
+      "type": "fk",
+      "from": "n_00000000000000000000000026",
+      "to": "n_00000000000000000000000026",
+      "props": {
+        "fromColumns": [
+          "parent_id"
+        ],
+        "toColumns": [
+          "id"
+        ]
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    }
+  }
+}

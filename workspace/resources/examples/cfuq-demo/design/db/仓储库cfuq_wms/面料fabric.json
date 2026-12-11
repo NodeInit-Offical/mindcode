@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "table",
+  "node": {
+    "id": "n_0000000000000000000000000P",
+    "type": "table",
+    "name": "面料",
+    "parentId": "n_0000000000000000000000000J",
+    "order": 4,
+    "fixed": false,
+    "props": {
+      "physicalName": "fabric"
+    },
+    "meta": {
+      "code": "",
+      "status": "draft",
+      "version": "1.0",
+      "description": "面料主数据，包含成分与克重。",
+      "tags": []
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  "nodes": {
+    "n_00000000000000000000000019": {
+      "id": "n_00000000000000000000000019",
+      "type": "column",
+      "name": "主键",
+      "parentId": "n_0000000000000000000000000P",
+      "order": 0,
+      "fixed": false,
+      "props": {
+        "name": "id",
+        "dataType": "bigint",
+        "primaryKey": true,
+        "nullable": false
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    "n_0000000000000000000000001A": {
+      "id": "n_0000000000000000000000001A",
+      "type": "column",
+      "name": "面料编码",
+      "parentId": "n_0000000000000000000000000P",
+      "order": 1,
+      "fixed": false,
+      "props": {
+        "name": "fabric_code",
+        "dataType": "varchar",
+        "length": 32,
+        "nullable": false
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    "n_0000000000000000000000001B": {
+      "id": "n_0000000000000000000000001B",
+      "type": "column",
+      "name": "布料名称",
+      "parentId": "n_0000000000000000000000000P",
+      "order": 2,
+      "fixed": false,
+      "props": {
+        "name": "fabric_name",
+        "dataType": "varchar",
+        "length": 120,
+        "nullable": false
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    "n_0000000000000000000000001C": {
+      "id": "n_0000000000000000000000001C",
+      "type": "column",
+      "name": "纤维成分",
+      "parentId": "n_0000000000000000000000000P",
+      "order": 3,
+      "fixed": false,
+      "props": {
+        "name": "composition",
+        "dataType": "varchar",
+        "length": 120,
+        "nullable": true
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    "n_0000000000000000000000001D": {
+      "id": "n_0000000000000000000000001D",
+      "type": "column",
+      "name": "平方米克重",
+      "parentId": "n_0000000000000000000000000P",
+      "order": 4,
+      "fixed": false,
+      "props": {
+        "name": "gram_weight",
+        "dataType": "integer",
+        "nullable": true
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    }
+  },
+  "details": [],
+  "links": {}
+}

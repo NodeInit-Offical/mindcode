@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "module",
+  "node": {
+    "id": "n_00000000000000000000000004",
+    "type": "functionModule",
+    "name": "订单拣配",
+    "parentId": "n_instances",
+    "order": 2,
+    "fixed": false,
+    "props": {},
+    "meta": {
+      "code": "FM-PICKING",
+      "status": "draft",
+      "version": "1.0",
+      "description": "按出库单拣货、记录发运明细并扣减库存。",
+      "tags": [
+        "出库"
+      ]
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  "nodes": {},
+  "details": [],
+  "links": {
+    "l_20000000000000000000000017": {
+      "id": "l_20000000000000000000000017",
+      "type": "crud",
+      "from": "n_00000000000000000000000004",
+      "to": "n_0000000000000000000000001E",
+      "props": {
+        "create": true,
+        "read": true,
+        "update": true,
+        "delete": false
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    }
+  }
+}

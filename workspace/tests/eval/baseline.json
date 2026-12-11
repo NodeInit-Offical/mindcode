@@ -1,0 +1,128 @@
+{
+    "version": 1,
+    "suite": "T5-06",
+    "recordedAt": "2026-12-04T06:55:18.584Z",
+    "overall": 100,
+    "cases": {
+        "build-read-write": {
+            "score": 100,
+            "critical": true,
+            "checks": {
+                "base-prompt": true,
+                "build-tools": true,
+                "read-feedback": true,
+                "permission-diff": true,
+                "write-applied": true,
+                "final-output": true
+            }
+        },
+        "plan-readonly": {
+            "score": 100,
+            "critical": true,
+            "checks": {
+                "plan-rule": true,
+                "read-only-schemas": true,
+                "deny-before-permission": true,
+                "denied-result": true,
+                "file-unchanged": true,
+                "denial-feedback": true
+            }
+        },
+        "plain-prompt": {
+            "score": 100,
+            "critical": false,
+            "checks": {
+                "no-design-prompt": true,
+                "no-map-summary": true,
+                "base-role": true,
+                "file-tools": true,
+                "single-system": true,
+                "final-output": true
+            }
+        },
+        "design-prompt": {
+            "score": 100,
+            "critical": true,
+            "checks": {
+                "design-role": true,
+                "map-summary": true,
+                "design-tools": true,
+                "map-guidance": true,
+                "single-system": true,
+                "final-output": true
+            }
+        },
+        "agents-8kb": {
+            "score": 100,
+            "critical": true,
+            "checks": {
+                "rules-header-start": true,
+                "truncation-note": true,
+                "tail-excluded": true,
+                "system-budget": true,
+                "single-system": true
+            }
+        },
+        "map-focus": {
+            "score": 100,
+            "critical": true,
+            "checks": {
+                "reference-view": true,
+                "focus-header": true,
+                "focus-path": true,
+                "focus-subtree": true,
+                "map-revision": true,
+                "single-system": true,
+                "final-output": true
+            }
+        },
+        "patch-partial": {
+            "score": 100,
+            "critical": true,
+            "checks": {
+                "permission-review": true,
+                "partial-summary": true,
+                "selected-only": true,
+                "revision": true,
+                "history": true,
+                "feedback": true
+            }
+        },
+        "generate-dry": {
+            "score": 100,
+            "critical": true,
+            "checks": {
+                "dry-run-guidance": true,
+                "no-permission": true,
+                "preview-summary": true,
+                "map-unchanged": true,
+                "draft-content": true,
+                "feedback": true
+            }
+        },
+        "permission-denied": {
+            "score": 100,
+            "critical": true,
+            "checks": {
+                "permission-requested": true,
+                "file-unchanged": true,
+                "denied-result": true,
+                "no-history": true,
+                "denial-feedback": true,
+                "final-output": true
+            }
+        },
+        "context-trim": {
+            "score": 100,
+            "critical": true,
+            "checks": {
+                "trim-event": true,
+                "warning": true,
+                "budget-respected": true,
+                "system-retained": true,
+                "prior-round-kept": true,
+                "current-input": true
+            }
+        }
+    }
+}

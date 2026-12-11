@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "revision": 15,
+  "updatedAt": "2026-12-09T07:19:11.694Z",
+  "root": {
+    "id": "n_root",
+    "type": "project",
+    "name": "CFUQ 晨风面料仓库（示例）",
+    "parentId": null,
+    "order": 0,
+    "fixed": true,
+    "props": {},
+    "meta": {
+      "code": "CFUQ-WMS",
+      "status": "draft",
+      "version": "1.0",
+      "description": "虚构的晨风面料仓库设计示例，用于体验需求转总图、补丁审阅、校验与导出；不含真实企业或客户数据。",
+      "tags": [
+        "示例",
+        "仓储",
+        "面料"
+      ]
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  "graphs": {
+    "function": "model/model.json",
+    "entry": "entry/entry.json",
+    "database": "db/db.json"
+  },
+  "instances": {
+    "branch": {
+      "id": "n_instances",
+      "type": "instanceModel",
+      "name": "设计实例",
+      "parentId": "n_root",
+      "order": 3,
+      "fixed": true,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "items": [
+      {
+        "nodeId": "n_00000000000000000000000002",
+        "file": "instances/modules/到货验收FM-RECEIVING/module.json"
+      },
+      {
+        "nodeId": "n_00000000000000000000000003",
+        "file": "instances/uis/收货入库界面UI-RECEIPT.json"
+      },
+      {
+        "nodeId": "n_00000000000000000000000004",
+        "file": "instances/modules/订单拣配FM-PICKING/module.json"
+      },
+      {
+        "nodeId": "n_00000000000000000000000005",
+        "file": "instances/uis/发运出库界面UI-PICKING.json"
+      },
+      {
+        "nodeId": "n_00000000000000000000000006",
+        "file": "instances/modules/周期盘点FM-STOCKTAKE/module.json"
+      },
+      {
+        "nodeId": "n_00000000000000000000000007",
+        "file": "instances/uis/库存盘点界面UI-STOCKTAKE.json"
+      },
+      {
+        "nodeId": "n_00000000000000000000000009",
+        "file": "instances/modules/供应商档案FM-SUPPLIER/module.json"
+      },
+      {
+        "nodeId": "n_0000000000000000000000000A",
+        "file": "instances/uis/供应商名册界面UI-SUPPLIER.json"
+      },
+      {
+        "nodeId": "n_0000000000000000000000000B",
+        "file": "instances/modules/面料档案FM-FABRIC/module.json"
+      },
+      {
+        "nodeId": "n_0000000000000000000000000C",
+        "file": "instances/uis/面料目录界面UI-FABRIC.json"
+      }
+    ]
+  }
+}

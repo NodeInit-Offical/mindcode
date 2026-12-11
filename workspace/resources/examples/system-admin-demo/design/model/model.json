@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "function",
+  "branch": {
+    "id": "n_func",
+    "type": "functionModel",
+    "name": "功能模型",
+    "parentId": "n_root",
+    "order": 0,
+    "fixed": true,
+    "props": {},
+    "meta": {
+      "code": "",
+      "status": "draft",
+      "version": "1.0",
+      "description": "",
+      "tags": []
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z"
+  },
+  "nodes": {
+    "n_00000000000000000000000318": {
+      "id": "n_00000000000000000000000318",
+      "type": "functionGroup",
+      "name": "系统管理",
+      "parentId": "n_func",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "FG-SYSTEM",
+        "status": "draft",
+        "version": "1.0",
+        "description": "系统管理相关功能入口与后台模块。",
+        "tags": [
+          "功能分组"
+        ]
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000319": {
+      "id": "n_00000000000000000000000319",
+      "type": "functionModuleRef",
+      "name": "用户中心",
+      "parentId": "n_00000000000000000000000318",
+      "order": 0,
+      "fixed": false,
+      "props": {
+        "instanceId": "n_00000000000000000000000001"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": [
+          "引用"
+        ]
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000320": {
+      "id": "n_00000000000000000000000320",
+      "type": "uiRef",
+      "name": "账号清单界面",
+      "parentId": "n_00000000000000000000000318",
+      "order": 1,
+      "fixed": false,
+      "props": {
+        "instanceId": "n_00000000000000000000000002"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": [
+          "引用"
+        ]
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000321": {
+      "id": "n_00000000000000000000000321",
+      "type": "uiRef",
+      "name": "用户资料表单",
+      "parentId": "n_00000000000000000000000318",
+      "order": 2,
+      "fixed": false,
+      "props": {
+        "instanceId": "n_00000000000000000000000003"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": [
+          "引用"
+        ]
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000322": {
+      "id": "n_00000000000000000000000322",
+      "type": "functionModuleRef",
+      "name": "菜单配置",
+      "parentId": "n_00000000000000000000000318",
+      "order": 3,
+      "fixed": false,
+      "props": {
+        "instanceId": "n_00000000000000000000000004"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": [
+          "引用"
+        ]
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000323": {
+      "id": "n_00000000000000000000000323",
+      "type": "uiRef",
+      "name": "菜单树管理页",
+      "parentId": "n_00000000000000000000000318",
+      "order": 4,
+      "fixed": false,
+      "props": {
+        "instanceId": "n_00000000000000000000000005"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": [
+          "引用"
+        ]
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_06H5YXCMD0KHBQADFQWZYQZNRC": {
+      "id": "n_06H5YXCMD0KHBQADFQWZYQZNRC",
+      "type": "functionGroup",
+      "name": "用户管理",
+      "parentId": "n_00000000000000000000000318",
+      "order": 5,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "UserManagement",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T10:17:50.993Z",
+      "updatedAt": "2026-12-10T10:17:50.993Z"
+    }
+  },
+  "details": [],
+  "links": {
+    "l_00000000000000000000000013": {
+      "id": "l_00000000000000000000000013",
+      "type": "navigates",
+      "from": "n_00000000000000000000000320",
+      "to": "n_00000000000000000000000321",
+      "props": {},
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    }
+  }
+}

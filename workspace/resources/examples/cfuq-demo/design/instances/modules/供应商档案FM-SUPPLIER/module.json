@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "module",
+  "node": {
+    "id": "n_00000000000000000000000009",
+    "type": "functionModule",
+    "name": "供应商档案",
+    "parentId": "n_instances",
+    "order": 6,
+    "fixed": false,
+    "props": {},
+    "meta": {
+      "code": "FM-SUPPLIER",
+      "status": "draft",
+      "version": "1.0",
+      "description": "维护供应商编码、企业全称与联系人信息。",
+      "tags": [
+        "主数据"
+      ]
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  "nodes": {},
+  "details": [
+    {
+      "nodeId": "n_06H5152EX9MES5P0APT5ZPT1M0",
+      "file": "instances/modules/供应商档案FM-SUPPLIER/points/供应商档案查询FP-SUPPLIER-SEARCH.json"
+    }
+  ],
+  "links": {
+    "l_20000000000000000000000019": {
+      "id": "l_20000000000000000000000019",
+      "type": "crud",
+      "from": "n_00000000000000000000000009",
+      "to": "n_0000000000000000000000000N",
+      "props": {
+        "create": true,
+        "read": true,
+        "update": true,
+        "delete": false
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    }
+  }
+}

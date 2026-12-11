@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "functionPoint",
+  "node": {
+    "id": "n_00000000000000000000000067",
+    "type": "functionPoint",
+    "name": "修改资料",
+    "parentId": "n_00000000000000000000000001",
+    "order": 2,
+    "fixed": false,
+    "props": {},
+    "meta": {
+      "code": "FP-USER-UPDATE",
+      "status": "draft",
+      "version": "1.0",
+      "description": "修改账号姓名、角色、状态与备注。",
+      "tags": [
+        "功能点"
+      ]
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z"
+  },
+  "nodes": {
+    "n_00000000000000000000000068": {
+      "id": "n_00000000000000000000000068",
+      "type": "functionBrief",
+      "name": "简述",
+      "parentId": "n_00000000000000000000000067",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "<简述>\n管理员在用户资料表单中修改姓名、角色、状态与备注，保存后立即生效。",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-11T01:26:15.088Z"
+    },
+    "n_00000000000000000000000070": {
+      "id": "n_00000000000000000000000070",
+      "type": "functionPointText",
+      "name": "用户 ID 必须存在；修改角色时校验角色状态。",
+      "parentId": "n_00000000000000000000000069",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000074": {
+      "id": "n_00000000000000000000000074",
+      "type": "processingInput",
+      "name": "输入参数",
+      "parentId": "n_00000000000000000000000073",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "userId: long\nform: UserUpdateForm\nversion: int",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000077": {
+      "id": "n_00000000000000000000000077",
+      "type": "functionPointText",
+      "name": "加载 sys_user 并校验版本号。",
+      "parentId": "n_00000000000000000000000076",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_06H65DFHH43CKZDZSNBYHKWJ2R": {
+      "id": "n_06H65DFHH43CKZDZSNBYHKWJ2R",
+      "type": "functionPointText",
+      "name": "新文本",
+      "parentId": "n_00000000000000000000000075",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-11T01:27:00.774Z",
+      "updatedAt": "2026-12-11T01:27:00.774Z"
+    },
+    "n_00000000000000000000000069": {
+      "id": "n_00000000000000000000000069",
+      "type": "acceptanceCriteria",
+      "name": "验收标准",
+      "parentId": "n_00000000000000000000000067",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000071": {
+      "id": "n_00000000000000000000000071",
+      "type": "functionPointText",
+      "name": "用户名不可修改；版本号不一致时提示刷新后重试。",
+      "parentId": "n_00000000000000000000000069",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000075": {
+      "id": "n_00000000000000000000000075",
+      "type": "processingOutput",
+      "name": "返回参数",
+      "parentId": "n_00000000000000000000000073",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "user: UserDetail\nupdatedAt: datetime",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000078": {
+      "id": "n_00000000000000000000000078",
+      "type": "functionPointText",
+      "name": "校验角色与状态取值，禁止停用当前登录管理员自身。",
+      "parentId": "n_00000000000000000000000076",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000072": {
+      "id": "n_00000000000000000000000072",
+      "type": "functionPointText",
+      "name": "停用账号时同步清理在线会话。",
+      "parentId": "n_00000000000000000000000069",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000073": {
+      "id": "n_00000000000000000000000073",
+      "type": "processingLogic",
+      "name": "处理逻辑",
+      "parentId": "n_00000000000000000000000067",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000076": {
+      "id": "n_00000000000000000000000076",
+      "type": "processingStep",
+      "name": "处理步骤",
+      "parentId": "n_00000000000000000000000073",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000079": {
+      "id": "n_00000000000000000000000079",
+      "type": "functionPointText",
+      "name": "更新资料字段并递增版本号。",
+      "parentId": "n_00000000000000000000000076",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000080": {
+      "id": "n_00000000000000000000000080",
+      "type": "functionPointText",
+      "name": "账号停用时清理会话缓存。",
+      "parentId": "n_00000000000000000000000076",
+      "order": 3,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000081": {
+      "id": "n_00000000000000000000000081",
+      "type": "functionPointText",
+      "name": "返回最新用户详情。",
+      "parentId": "n_00000000000000000000000076",
+      "order": 4,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    }
+  },
+  "details": [],
+  "links": {}
+}

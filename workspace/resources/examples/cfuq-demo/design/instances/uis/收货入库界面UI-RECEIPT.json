@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "ui",
+  "node": {
+    "id": "n_00000000000000000000000003",
+    "type": "ui",
+    "name": "收货入库界面",
+    "parentId": "n_instances",
+    "order": 1,
+    "fixed": false,
+    "props": {
+      "route": "/inbound/receipt"
+    },
+    "meta": {
+      "code": "UI-RECEIPT",
+      "status": "draft",
+      "version": "1.0",
+      "description": "收货员录入到货信息的表单页。",
+      "tags": [
+        "界面"
+      ]
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  "nodes": {},
+  "details": [],
+  "links": {
+    "l_00000000000000000000000001": {
+      "id": "l_00000000000000000000000001",
+      "type": "reads",
+      "from": "n_00000000000000000000000003",
+      "to": "n_0000000000000000000000000K",
+      "props": {},
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    }
+  }
+}

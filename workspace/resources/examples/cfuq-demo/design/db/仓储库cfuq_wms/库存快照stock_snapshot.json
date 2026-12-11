@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "table",
+  "node": {
+    "id": "n_0000000000000000000000000M",
+    "type": "table",
+    "name": "库存快照",
+    "parentId": "n_0000000000000000000000000J",
+    "order": 2,
+    "fixed": false,
+    "props": {
+      "physicalName": "stock_snapshot"
+    },
+    "meta": {
+      "code": "",
+      "status": "draft",
+      "version": "1.0",
+      "description": "按面料与仓位记录盘点时点的可用数量。",
+      "tags": []
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  "nodes": {
+    "n_0000000000000000000000000Z": {
+      "id": "n_0000000000000000000000000Z",
+      "type": "column",
+      "name": "主键",
+      "parentId": "n_0000000000000000000000000M",
+      "order": 0,
+      "fixed": false,
+      "props": {
+        "name": "id",
+        "dataType": "bigint",
+        "primaryKey": true,
+        "nullable": false
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    "n_00000000000000000000000010": {
+      "id": "n_00000000000000000000000010",
+      "type": "column",
+      "name": "面料编码",
+      "parentId": "n_0000000000000000000000000M",
+      "order": 1,
+      "fixed": false,
+      "props": {
+        "name": "fabric_code",
+        "dataType": "varchar",
+        "length": 32,
+        "nullable": false
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    "n_00000000000000000000000011": {
+      "id": "n_00000000000000000000000011",
+      "type": "column",
+      "name": "仓位号",
+      "parentId": "n_0000000000000000000000000M",
+      "order": 2,
+      "fixed": false,
+      "props": {
+        "name": "location_no",
+        "dataType": "varchar",
+        "length": 16,
+        "nullable": false
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    "n_00000000000000000000000012": {
+      "id": "n_00000000000000000000000012",
+      "type": "column",
+      "name": "可用数量",
+      "parentId": "n_0000000000000000000000000M",
+      "order": 3,
+      "fixed": false,
+      "props": {
+        "name": "available_qty",
+        "dataType": "decimal",
+        "precision": 12,
+        "scale": 2,
+        "nullable": false
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    "n_00000000000000000000000013": {
+      "id": "n_00000000000000000000000013",
+      "type": "column",
+      "name": "快照日期",
+      "parentId": "n_0000000000000000000000000M",
+      "order": 4,
+      "fixed": false,
+      "props": {
+        "name": "snapshot_date",
+        "dataType": "date",
+        "nullable": false
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    }
+  },
+  "details": [],
+  "links": {
+    "l_00000000000000000000000008": {
+      "id": "l_00000000000000000000000008",
+      "type": "fk",
+      "from": "n_0000000000000000000000000M",
+      "to": "n_0000000000000000000000000P",
+      "props": {
+        "fromColumns": [
+          "fabric_code"
+        ],
+        "toColumns": [
+          "fabric_code"
+        ]
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    }
+  }
+}

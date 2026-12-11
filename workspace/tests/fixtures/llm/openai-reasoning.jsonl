@@ -1,0 +1,8 @@
+{"id":"chatcmpl-mock-2","object":"chat.completion.chunk","created":1764547201,"model":"deepseek-reasoner","choices":[{"index":0,"delta":{"role":"assistant","content":"","reasoning_content":""},"finish_reason":null}]}
+{"id":"chatcmpl-mock-2","object":"chat.completion.chunk","created":1764547201,"model":"deepseek-reasoner","choices":[{"index":0,"delta":{"reasoning_content":"用户想了解"},"finish_reason":null}]}
+{"id":"chatcmpl-mock-2","object":"chat.completion.chunk","created":1764547201,"model":"deepseek-reasoner","choices":[{"index":0,"delta":{"reasoning_content":"工作区结构。"},"finish_reason":null}]}
+{"id":"chatcmpl-mock-2","object":"chat.completion.chunk","created":1764547201,"model":"deepseek-reasoner","choices":[{"index":0,"delta":{"content":"好的，"},"finish_reason":null}]}
+{"id":"chatcmpl-mock-2","object":"chat.completion.chunk","created":1764547201,"model":"deepseek-reasoner","choices":[{"index":0,"delta":{"content":"我先读取说明。"},"finish_reason":null}]}
+{"id":"chatcmpl-mock-2","object":"chat.completion.chunk","created":1764547201,"model":"deepseek-reasoner","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+{"id":"chatcmpl-mock-2","object":"chat.completion.chunk","created":1764547201,"model":"deepseek-reasoner","choices":[],"usage":{"prompt_tokens":64,"completion_tokens":24,"total_tokens":88}}
+"[DONE]"

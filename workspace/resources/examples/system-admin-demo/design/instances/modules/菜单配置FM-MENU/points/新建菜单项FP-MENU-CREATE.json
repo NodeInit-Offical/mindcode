@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "functionPoint",
+  "node": {
+    "id": "n_00000000000000000000000110",
+    "type": "functionPoint",
+    "name": "新建菜单项",
+    "parentId": "n_00000000000000000000000004",
+    "order": 1,
+    "fixed": false,
+    "props": {},
+    "meta": {
+      "code": "FP-MENU-CREATE",
+      "status": "draft",
+      "version": "1.0",
+      "description": "在指定父菜单下创建菜单节点。",
+      "tags": [
+        "功能点"
+      ]
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z"
+  },
+  "nodes": {
+    "n_00000000000000000000000111": {
+      "id": "n_00000000000000000000000111",
+      "type": "functionBrief",
+      "name": "简述",
+      "parentId": "n_00000000000000000000000110",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "管理员在菜单树中选择父节点后新建菜单，配置名称、路由、权限标识与排序。",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000113": {
+      "id": "n_00000000000000000000000113",
+      "type": "functionPointText",
+      "name": "同级菜单名称与路由唯一，权限标识全局唯一。",
+      "parentId": "n_00000000000000000000000112",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000117": {
+      "id": "n_00000000000000000000000117",
+      "type": "processingInput",
+      "name": "输入参数",
+      "parentId": "n_00000000000000000000000116",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "parentId: long\nform: MenuCreateForm",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000120": {
+      "id": "n_00000000000000000000000120",
+      "type": "functionPointText",
+      "name": "校验父节点存在并读取同级最大排序号。",
+      "parentId": "n_00000000000000000000000119",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000112": {
+      "id": "n_00000000000000000000000112",
+      "type": "acceptanceCriteria",
+      "name": "验收标准",
+      "parentId": "n_00000000000000000000000110",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000114": {
+      "id": "n_00000000000000000000000114",
+      "type": "functionPointText",
+      "name": "父节点必须存在且不是自身。",
+      "parentId": "n_00000000000000000000000112",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000118": {
+      "id": "n_00000000000000000000000118",
+      "type": "processingOutput",
+      "name": "返回参数",
+      "parentId": "n_00000000000000000000000116",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "menuId: long",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000121": {
+      "id": "n_00000000000000000000000121",
+      "type": "functionPointText",
+      "name": "校验名称、路由与权限标识唯一性。",
+      "parentId": "n_00000000000000000000000119",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000115": {
+      "id": "n_00000000000000000000000115",
+      "type": "functionPointText",
+      "name": "新菜单默认 visible=true，sort_order 排在同级末尾。",
+      "parentId": "n_00000000000000000000000112",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000116": {
+      "id": "n_00000000000000000000000116",
+      "type": "processingLogic",
+      "name": "处理逻辑",
+      "parentId": "n_00000000000000000000000110",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000119": {
+      "id": "n_00000000000000000000000119",
+      "type": "processingStep",
+      "name": "处理步骤",
+      "parentId": "n_00000000000000000000000116",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000122": {
+      "id": "n_00000000000000000000000122",
+      "type": "functionPointText",
+      "name": "写入 sys_menu 并返回菜单 ID。",
+      "parentId": "n_00000000000000000000000119",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000123": {
+      "id": "n_00000000000000000000000123",
+      "type": "functionPointText",
+      "name": "刷新菜单树并展开新节点所在分支。",
+      "parentId": "n_00000000000000000000000119",
+      "order": 3,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    }
+  },
+  "details": [],
+  "links": {}
+}

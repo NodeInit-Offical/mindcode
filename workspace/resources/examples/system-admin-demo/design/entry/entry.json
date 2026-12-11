@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "entry",
+  "branch": {
+    "id": "n_entry",
+    "type": "entryModel",
+    "name": "入口模型",
+    "parentId": "n_root",
+    "order": 1,
+    "fixed": true,
+    "props": {},
+    "meta": {
+      "code": "",
+      "status": "draft",
+      "version": "1.0",
+      "description": "",
+      "tags": []
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z"
+  },
+  "nodes": {
+    "n_00000000000000000000000324": {
+      "id": "n_00000000000000000000000324",
+      "type": "entryGroup",
+      "name": "用户账号入口",
+      "parentId": "n_entry",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "管理员进入账号清单页的默认入口。",
+        "tags": [
+          "入口"
+        ]
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000326": {
+      "id": "n_00000000000000000000000326",
+      "type": "uiRef",
+      "name": "账号清单界面",
+      "parentId": "n_00000000000000000000000324",
+      "order": 0,
+      "fixed": false,
+      "props": {
+        "instanceId": "n_00000000000000000000000002"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": [
+          "引用"
+        ]
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000327": {
+      "id": "n_00000000000000000000000327",
+      "type": "uiRef",
+      "name": "菜单树管理页",
+      "parentId": "n_00000000000000000000000325",
+      "order": 0,
+      "fixed": false,
+      "props": {
+        "instanceId": "n_00000000000000000000000005"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": [
+          "引用"
+        ]
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000325": {
+      "id": "n_00000000000000000000000325",
+      "type": "entryGroup",
+      "name": "菜单配置入口",
+      "parentId": "n_entry",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "管理员进入菜单树管理页的默认入口。",
+        "tags": [
+          "入口"
+        ]
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    }
+  },
+  "details": [],
+  "links": {}
+}

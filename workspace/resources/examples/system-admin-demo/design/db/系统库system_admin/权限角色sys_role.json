@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "table",
+  "node": {
+    "id": "n_00000000000000000000000018",
+    "type": "table",
+    "name": "权限角色",
+    "parentId": "n_00000000000000000000000006",
+    "order": 1,
+    "fixed": false,
+    "props": {
+      "physicalName": "sys_role"
+    },
+    "meta": {
+      "code": "",
+      "status": "draft",
+      "version": "1.0",
+      "description": "角色定义与状态，用于账号的角色归属。",
+      "tags": [
+        "数据表"
+      ]
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z"
+  },
+  "nodes": {
+    "n_00000000000000000000000019": {
+      "id": "n_00000000000000000000000019",
+      "type": "column",
+      "name": "id",
+      "parentId": "n_00000000000000000000000018",
+      "order": 0,
+      "fixed": false,
+      "props": {
+        "name": "id",
+        "dataType": "bigint",
+        "nullable": false,
+        "primaryKey": true
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000020": {
+      "id": "n_00000000000000000000000020",
+      "type": "column",
+      "name": "code",
+      "parentId": "n_00000000000000000000000018",
+      "order": 1,
+      "fixed": false,
+      "props": {
+        "name": "code",
+        "dataType": "varchar",
+        "length": 32,
+        "nullable": false,
+        "comment": "角色编码"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000021": {
+      "id": "n_00000000000000000000000021",
+      "type": "column",
+      "name": "name",
+      "parentId": "n_00000000000000000000000018",
+      "order": 2,
+      "fixed": false,
+      "props": {
+        "name": "name",
+        "dataType": "varchar",
+        "length": 64,
+        "nullable": false,
+        "comment": "角色名称"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000022": {
+      "id": "n_00000000000000000000000022",
+      "type": "column",
+      "name": "status",
+      "parentId": "n_00000000000000000000000018",
+      "order": 3,
+      "fixed": false,
+      "props": {
+        "name": "status",
+        "dataType": "varchar",
+        "length": 16,
+        "nullable": false,
+        "defaultValue": "enabled"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000023": {
+      "id": "n_00000000000000000000000023",
+      "type": "column",
+      "name": "created_at",
+      "parentId": "n_00000000000000000000000018",
+      "order": 4,
+      "fixed": false,
+      "props": {
+        "name": "created_at",
+        "dataType": "datetime",
+        "nullable": false
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000024": {
+      "id": "n_00000000000000000000000024",
+      "type": "column",
+      "name": "updated_at",
+      "parentId": "n_00000000000000000000000018",
+      "order": 5,
+      "fixed": false,
+      "props": {
+        "name": "updated_at",
+        "dataType": "datetime",
+        "nullable": false
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000025": {
+      "id": "n_00000000000000000000000025",
+      "type": "index",
+      "name": "uk_role_code",
+      "parentId": "n_00000000000000000000000018",
+      "order": 6,
+      "fixed": false,
+      "props": {
+        "name": "uk_role_code",
+        "columns": [
+          "code"
+        ],
+        "unique": true
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    }
+  },
+  "details": [],
+  "links": {}
+}

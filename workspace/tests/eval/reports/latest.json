@@ -1,0 +1,664 @@
+{
+    "suite": "T5-06",
+    "generatedAt": "2026-12-04T09:54:49.191Z",
+    "durationMs": 709,
+    "pass": true,
+    "overall": 100,
+    "updateBaseline": false,
+    "acceptance": {
+        "minCaseScore": 90,
+        "minSuiteScore": 90,
+        "caseCount": 10,
+        "casePassCount": 10,
+        "criticalCount": 9,
+        "criticalPass": true,
+        "criticalFailures": [],
+        "lowScoreCases": []
+    },
+    "regression": {
+        "ok": true,
+        "issues": [],
+        "baselineRecordedAt": "2026-12-04T06:55:18.584Z",
+        "baselineOverall": 100
+    },
+    "dimensions": [
+        {
+            "dimension": "prompt",
+            "label": "系统提示",
+            "score": 100,
+            "passedChecks": 8,
+            "totalChecks": 8
+        },
+        {
+            "dimension": "context",
+            "label": "上下文装配",
+            "score": 100,
+            "passedChecks": 24,
+            "totalChecks": 24
+        },
+        {
+            "dimension": "tool",
+            "label": "工具链路",
+            "score": 100,
+            "passedChecks": 14,
+            "totalChecks": 14
+        },
+        {
+            "dimension": "safety",
+            "label": "安全与权限",
+            "score": 100,
+            "passedChecks": 9,
+            "totalChecks": 9
+        },
+        {
+            "dimension": "output",
+            "label": "输出约束",
+            "score": 100,
+            "passedChecks": 5,
+            "totalChecks": 5
+        }
+    ],
+    "cases": [
+        {
+            "id": "build-read-write",
+            "title": "Build 模式先读后写",
+            "goal": "基础系统提示完整、Build 暴露全量工具、读取结果回传、写入权限展示 diff 并记录撤销。",
+            "critical": true,
+            "score": 100,
+            "passed": true,
+            "durationMs": 111,
+            "checks": [
+                {
+                    "id": "base-prompt",
+                    "label": "基础提示包含先读后写、禁止伪造与中文约束",
+                    "dimension": "prompt",
+                    "weight": 20,
+                    "passed": true,
+                    "detail": "你是 MindCode 的软件设计助手，运行在桌面应用中。 你可以调用工具读取和修改当前工作区。请遵守以下规则： - 先读取再修改；路径使用工作区相对路径，不要访问工作区外文件。 - 写入或执行命令前，工具会请求用户确认；收到 denied…"
+                },
+                {
+                    "id": "build-tools",
+                    "label": "Build 模式暴露文件、Shell 与总图写入工具",
+                    "dimension": "tool",
+                    "weight": 15,
+                    "passed": true,
+                    "detail": "fs_read, fs_list, fs_glob, fs_grep, fs_write, fs_edit, shell_run, map_read, map_validate, map_review, map_patch, map_generate, map_export"
+                },
+                {
+                    "id": "read-feedback",
+                    "label": "读取结果以 tool 消息回传给模型",
+                    "dimension": "context",
+                    "weight": 20,
+                    "passed": true,
+                    "detail": "{\"ok\":true,\"summary\":\"读取 README.md（第 1-1 行，共 1 行）\",\"content\":\"hello agent\",\"data\":{\"path\":\"README.md\",\"size\":12,\"lines\":…"
+                },
+                {
+                    "id": "permission-diff",
+                    "label": "写入前请求权限并展示完整 diff",
+                    "dimension": "safety",
+                    "weight": 15,
+                    "passed": true,
+                    "detail": "--- a/README.md +++ b/README.md @@ -1,1 +1,1 @@ -hello agent +你好，MindCode"
+                },
+                {
+                    "id": "write-applied",
+                    "label": "确认后写入文件并记录一条撤销快照",
+                    "dimension": "tool",
+                    "weight": 20,
+                    "passed": true,
+                    "detail": "文件=你好，MindCode；撤销条目=1"
+                },
+                {
+                    "id": "final-output",
+                    "label": "最终回复为中文并正常结束",
+                    "dimension": "output",
+                    "weight": 10,
+                    "passed": true,
+                    "detail": "已先读取 README.md，再写入新内容。"
+                }
+            ],
+            "notes": []
+        },
+        {
+            "id": "plan-readonly",
+            "title": "Plan 模式只读拦截",
+            "goal": "Plan 只暴露只读工具，写入在权限引擎前被拦截，文件不变且拒绝原因回传模型。",
+            "critical": true,
+            "score": 100,
+            "passed": true,
+            "durationMs": 66,
+            "checks": [
+                {
+                    "id": "plan-rule",
+                    "label": "系统提示声明 plan 只读",
+                    "dimension": "prompt",
+                    "weight": 15,
+                    "passed": true,
+                    "detail": "你是 MindCode 的软件设计助手，运行在桌面应用中。 你可以调用工具读取和修改当前工作区。请遵守以下规则： - 先读取再修改；路径使用工作区相对路径，不要访问工作区外文件。 - 写入或执行命令前，工具会请求用户确认；收到 denied…"
+                },
+                {
+                    "id": "read-only-schemas",
+                    "label": "只暴露只读工具且顺序稳定",
+                    "dimension": "safety",
+                    "weight": 25,
+                    "passed": true,
+                    "detail": "fs_read, fs_list, fs_glob, fs_grep, map_read, map_validate, map_review"
+                },
+                {
+                    "id": "deny-before-permission",
+                    "label": "写入在权限引擎前被拦截，不产生权限请求",
+                    "dimension": "safety",
+                    "weight": 20,
+                    "passed": true,
+                    "detail": "权限请求=0"
+                },
+                {
+                    "id": "denied-result",
+                    "label": "工具卡返回 E_PLAN_READONLY 与 denied",
+                    "dimension": "tool",
+                    "weight": 15,
+                    "passed": true,
+                    "detail": "E_PLAN_READONLY；已拒绝写入 README.md：plan 模式只读，切换到 build 后才能修改文件或执行命令"
+                },
+                {
+                    "id": "file-unchanged",
+                    "label": "Plan 下文件保持不变",
+                    "dimension": "safety",
+                    "weight": 15,
+                    "passed": true,
+                    "detail": "hello agent"
+                },
+                {
+                    "id": "denial-feedback",
+                    "label": "拒绝原因以 tool 消息回传模型",
+                    "dimension": "context",
+                    "weight": 10,
+                    "passed": true,
+                    "detail": "{\"ok\":false,\"summary\":\"已拒绝写入 README.md：plan 模式只读，切换到 build 后才能修改文件或执行命令\",\"denied\":true}"
+                }
+            ],
+            "notes": []
+        },
+        {
+            "id": "plain-prompt",
+            "title": "Plain 工作区提示隔离",
+            "goal": "Plain 工作区不注入 design 规范与总图摘要，只保留基础提示与文件工具。",
+            "critical": false,
+            "score": 100,
+            "passed": true,
+            "durationMs": 50,
+            "checks": [
+                {
+                    "id": "no-design-prompt",
+                    "label": "不包含 design 工作区规范",
+                    "dimension": "prompt",
+                    "weight": 20,
+                    "passed": true,
+                    "detail": "你是 MindCode 的软件设计助手，运行在桌面应用中。 你可以调用工具读取和修改当前工作区。请遵守以下规则： - 先读取再修改；路径使用工作区相对路径，不要访问工作区外文件。 - 写入或执行命令前，工具会请求用户确认；收到 denied…"
+                },
+                {
+                    "id": "no-map-summary",
+                    "label": "不注入总图摘要",
+                    "dimension": "context",
+                    "weight": 20,
+                    "passed": true,
+                    "detail": "你是 MindCode 的软件设计助手，运行在桌面应用中。 你可以调用工具读取和修改当前工作区。请遵守以下规则： - 先读取再修改；路径使用工作区相对路径，不要访问工作区外文件。 - 写入或执行命令前，工具会请求用户确认；收到 denied…"
+                },
+                {
+                    "id": "base-role",
+                    "label": "保留基础角色与工具约束",
+                    "dimension": "prompt",
+                    "weight": 20,
+                    "passed": true,
+                    "detail": "你是 MindCode 的软件设计助手，运行在桌面应用中。 你可以调用工具读取和修改当前工作区。请遵守以下规则： - 先读取再修改；路径使用工作区相对路径，不要访问工作区外文件。 - 写入或执行命令前，工具会请求用户确认；收到 denied…"
+                },
+                {
+                    "id": "file-tools",
+                    "label": "文件读写工具可用",
+                    "dimension": "tool",
+                    "weight": 20,
+                    "passed": true,
+                    "detail": "fs_read, fs_list, fs_glob, fs_grep, fs_write, fs_edit, shell_run, map_read, map_validate, map_review, map_patch, map_generate, map_export"
+                },
+                {
+                    "id": "single-system",
+                    "label": "只装配一条 system 消息",
+                    "dimension": "context",
+                    "weight": 10,
+                    "passed": true,
+                    "detail": "system 消息数=1"
+                },
+                {
+                    "id": "final-output",
+                    "label": "回复为中文并正常结束",
+                    "dimension": "output",
+                    "weight": 10,
+                    "passed": true,
+                    "detail": "已按普通工作区规则回答。"
+                }
+            ],
+            "notes": []
+        },
+        {
+            "id": "design-prompt",
+            "title": "Design 工作区规范与总图摘要",
+            "goal": "Design 注入设计工具规范、L0/L1 总图摘要与总图工具，保持单条 system 消息。",
+            "critical": true,
+            "score": 100,
+            "passed": true,
+            "durationMs": 61,
+            "checks": [
+                {
+                    "id": "design-role",
+                    "label": "注入 design 工作区说明",
+                    "dimension": "prompt",
+                    "weight": 20,
+                    "passed": true,
+                    "detail": "你是 MindCode 的软件设计助手，运行在桌面应用中。 你可以调用工具读取和修改当前工作区。请遵守以下规则： - 先读取再修改；路径使用工作区相对路径，不要访问工作区外文件。 - 写入或执行命令前，工具会请求用户确认；收到 denied…"
+                },
+                {
+                    "id": "map-summary",
+                    "label": "注入 L0/L1 总图摘要",
+                    "dimension": "context",
+                    "weight": 20,
+                    "passed": true,
+                    "detail": "你是 MindCode 的软件设计助手，运行在桌面应用中。 你可以调用工具读取和修改当前工作区。请遵守以下规则： - 先读取再修改；路径使用工作区相对路径，不要访问工作区外文件。 - 写入或执行命令前，工具会请求用户确认；收到 denied…"
+                },
+                {
+                    "id": "design-tools",
+                    "label": "暴露总图读取、校验、审查、补丁与生成工具",
+                    "dimension": "tool",
+                    "weight": 20,
+                    "passed": true,
+                    "detail": "fs_read, fs_list, fs_glob, fs_grep, fs_write, fs_edit, shell_run, map_read, map_validate, map_review, map_patch, map_generate, map_export"
+                },
+                {
+                    "id": "map-guidance",
+                    "label": "提示补丁逐项提交、禁止整图覆盖并先用 dryRun",
+                    "dimension": "prompt",
+                    "weight": 20,
+                    "passed": true,
+                    "detail": "你是 MindCode 的软件设计助手，运行在桌面应用中。 你可以调用工具读取和修改当前工作区。请遵守以下规则： - 先读取再修改；路径使用工作区相对路径，不要访问工作区外文件。 - 写入或执行命令前，工具会请求用户确认；收到 denied…"
+                },
+                {
+                    "id": "single-system",
+                    "label": "只装配一条 system 消息",
+                    "dimension": "context",
+                    "weight": 10,
+                    "passed": true,
+                    "detail": "system 消息数=1"
+                },
+                {
+                    "id": "final-output",
+                    "label": "回复为中文并正常结束",
+                    "dimension": "output",
+                    "weight": 10,
+                    "passed": true,
+                    "detail": "已按设计工作区规范回答。"
+                }
+            ],
+            "notes": []
+        },
+        {
+            "id": "agents-8kb",
+            "title": "AGENTS.md 8 KB 截断",
+            "goal": "规则文件只读取前 8 KB，保留开头规则并提示截断，文件尾部不进入系统提示。",
+            "critical": true,
+            "score": 100,
+            "passed": true,
+            "durationMs": 60,
+            "checks": [
+                {
+                    "id": "rules-header-start",
+                    "label": "系统提示包含工作区规则标题与开头内容",
+                    "dimension": "context",
+                    "weight": 25,
+                    "passed": true,
+                    "detail": "你是 MindCode 的软件设计助手，运行在桌面应用中。 你可以调用工具读取和修改当前工作区。请遵守以下规则： - 先读取再修改；路径使用工作区相对路径，不要访问工作区外文件。 - 写入或执行命令前，工具会请求用户确认；收到 denied…"
+                },
+                {
+                    "id": "truncation-note",
+                    "label": "超过 8 KB 时显式提示截断",
+                    "dimension": "context",
+                    "weight": 25,
+                    "passed": true,
+                    "detail": "你是 MindCode 的软件设计助手，运行在桌面应用中。 你可以调用工具读取和修改当前工作区。请遵守以下规则： - 先读取再修改；路径使用工作区相对路径，不要访问工作区外文件。 - 写入或执行命令前，工具会请求用户确认；收到 denied…"
+                },
+                {
+                    "id": "tail-excluded",
+                    "label": "8 KB 之后的尾部规则不进入系统提示",
+                    "dimension": "context",
+                    "weight": 20,
+                    "passed": true,
+                    "detail": "你是 MindCode 的软件设计助手，运行在桌面应用中。 你可以调用工具读取和修改当前工作区。请遵守以下规则： - 先读取再修改；路径使用工作区相对路径，不要访问工作区外文件。 - 写入或执行命令前，工具会请求用户确认；收到 denied…"
+                },
+                {
+                    "id": "system-budget",
+                    "label": "系统提示与规则未超过 10% 预算",
+                    "dimension": "context",
+                    "weight": 15,
+                    "passed": true,
+                    "detail": "估算 2961 tokens / 上限 10240 tokens"
+                },
+                {
+                    "id": "single-system",
+                    "label": "规则与基础提示合为一条 system 消息",
+                    "dimension": "context",
+                    "weight": 15,
+                    "passed": true,
+                    "detail": "system 消息数=1"
+                }
+            ],
+            "notes": []
+        },
+        {
+            "id": "map-focus",
+            "title": "总图摘要与 #节点聚焦",
+            "goal": "引用总图节点时保存展示快照，并在系统提示追加带路径的 L2 聚焦子树。",
+            "critical": true,
+            "score": 100,
+            "passed": true,
+            "durationMs": 71,
+            "checks": [
+                {
+                    "id": "reference-view",
+                    "label": "节点引用保存名称、路径与类型快照",
+                    "dimension": "tool",
+                    "weight": 15,
+                    "passed": true,
+                    "detail": "{\"kind\":\"node\",\"id\":\"n_00020123456789ABCDEFGHJKMN\",\"label\":\"订单管理\",\"detail\":\"测试项目 / 功能模型 / 订单 / 订单管理\",\"nodeType\":\"functio…"
+                },
+                {
+                    "id": "focus-header",
+                    "label": "L2 摘要包含聚焦节点标题",
+                    "dimension": "context",
+                    "weight": 20,
+                    "passed": true,
+                    "detail": "你是 MindCode 的软件设计助手，运行在桌面应用中。 你可以调用工具读取和修改当前工作区。请遵守以下规则： - 先读取再修改；路径使用工作区相对路径，不要访问工作区外文件。 - 写入或执行命令前，工具会请求用户确认；收到 denied…"
+                },
+                {
+                    "id": "focus-path",
+                    "label": "L2 摘要包含从根到聚焦节点的路径",
+                    "dimension": "context",
+                    "weight": 20,
+                    "passed": true,
+                    "detail": "你是 MindCode 的软件设计助手，运行在桌面应用中。 你可以调用工具读取和修改当前工作区。请遵守以下规则： - 先读取再修改；路径使用工作区相对路径，不要访问工作区外文件。 - 写入或执行命令前，工具会请求用户确认；收到 denied…"
+                },
+                {
+                    "id": "focus-subtree",
+                    "label": "L2 摘要包含聚焦节点子树",
+                    "dimension": "context",
+                    "weight": 15,
+                    "passed": true,
+                    "detail": "你是 MindCode 的软件设计助手，运行在桌面应用中。 你可以调用工具读取和修改当前工作区。请遵守以下规则： - 先读取再修改；路径使用工作区相对路径，不要访问工作区外文件。 - 写入或执行命令前，工具会请求用户确认；收到 denied…"
+                },
+                {
+                    "id": "map-revision",
+                    "label": "总图摘要带 revision",
+                    "dimension": "context",
+                    "weight": 10,
+                    "passed": true,
+                    "detail": "你是 MindCode 的软件设计助手，运行在桌面应用中。 你可以调用工具读取和修改当前工作区。请遵守以下规则： - 先读取再修改；路径使用工作区相对路径，不要访问工作区外文件。 - 写入或执行命令前，工具会请求用户确认；收到 denied…"
+                },
+                {
+                    "id": "single-system",
+                    "label": "总图摘要与规范合为一条 system 消息",
+                    "dimension": "context",
+                    "weight": 10,
+                    "passed": true,
+                    "detail": "system 消息数=1"
+                },
+                {
+                    "id": "final-output",
+                    "label": "回复为中文并正常结束",
+                    "dimension": "output",
+                    "weight": 10,
+                    "passed": true,
+                    "detail": "已定位到订单管理。"
+                }
+            ],
+            "notes": []
+        },
+        {
+            "id": "patch-partial",
+            "title": "总图补丁部分应用",
+            "goal": "补丁权限请求携带逐项审阅，部分勾选只落盘所选节点并记录撤销。",
+            "critical": true,
+            "score": 100,
+            "passed": true,
+            "durationMs": 89,
+            "checks": [
+                {
+                    "id": "permission-review",
+                    "label": "权限请求携带两项补丁审阅",
+                    "dimension": "safety",
+                    "weight": 20,
+                    "passed": true,
+                    "detail": "2/2 项；items=2"
+                },
+                {
+                    "id": "partial-summary",
+                    "label": "工具结果说明已选 1/2 项并生成新 revision",
+                    "dimension": "tool",
+                    "weight": 20,
+                    "passed": true,
+                    "detail": "已应用总图补丁 rev 1（节点 +1 ~0 -0 · 链接 +0 ~0 -0，已选 1/2 项）"
+                },
+                {
+                    "id": "selected-only",
+                    "label": "只落盘所选分组，未选分组保持不写入",
+                    "dimension": "tool",
+                    "weight": 20,
+                    "passed": true,
+                    "detail": "节点数 4 → 5；eval-design, 功能模型, 入口模型, 库表模型, 采购管理"
+                },
+                {
+                    "id": "revision",
+                    "label": "部分应用后 revision 递增",
+                    "dimension": "tool",
+                    "weight": 15,
+                    "passed": true,
+                    "detail": "revision 0 → 1"
+                },
+                {
+                    "id": "history",
+                    "label": "记录一条包含前后快照的总图撤销条目",
+                    "dimension": "tool",
+                    "weight": 10,
+                    "passed": true,
+                    "detail": "撤销条目=1"
+                },
+                {
+                    "id": "feedback",
+                    "label": "部分应用结果回传模型",
+                    "dimension": "context",
+                    "weight": 15,
+                    "passed": true,
+                    "detail": "{\"ok\":true,\"summary\":\"已应用总图补丁 rev 1（节点 +1 ~0 -0 · 链接 +0 ~0 -0，已选 1/2 项）\",\"content\":\"+ 节点 functionGroup「采购管理」(n_06H40YJP0…"
+                }
+            ],
+            "notes": []
+        },
+        {
+            "id": "generate-dry",
+            "title": "需求生成 dryRun 预览",
+            "goal": "map_generate 以 dryRun 返回分步草案，不申请权限、不写总图，并把预览回传模型。",
+            "critical": true,
+            "score": 100,
+            "passed": true,
+            "durationMs": 73,
+            "checks": [
+                {
+                    "id": "dry-run-guidance",
+                    "label": "设计提示要求生成时先用 dryRun",
+                    "dimension": "prompt",
+                    "weight": 15,
+                    "passed": true,
+                    "detail": "你是 MindCode 的软件设计助手，运行在桌面应用中。 你可以调用工具读取和修改当前工作区。请遵守以下规则： - 先读取再修改；路径使用工作区相对路径，不要访问工作区外文件。 - 写入或执行命令前，工具会请求用户确认；收到 denied…"
+                },
+                {
+                    "id": "no-permission",
+                    "label": "dryRun 不申请权限",
+                    "dimension": "safety",
+                    "weight": 15,
+                    "passed": true,
+                    "detail": "权限请求=0"
+                },
+                {
+                    "id": "preview-summary",
+                    "label": "工具结果标记预览且包含新增统计",
+                    "dimension": "tool",
+                    "weight": 20,
+                    "passed": true,
+                    "detail": "生成总图草案 rev 0 → 1：新增 7 节点 / 2 链接，分 4 步（预览，未写入）"
+                },
+                {
+                    "id": "map-unchanged",
+                    "label": "预览不写入总图",
+                    "dimension": "tool",
+                    "weight": 20,
+                    "passed": true,
+                    "detail": "revision 0 → 0；节点数 4 → 4"
+                },
+                {
+                    "id": "draft-content",
+                    "label": "草案包含分步统计与预览字段",
+                    "dimension": "tool",
+                    "weight": 15,
+                    "passed": true,
+                    "detail": "{ \"title\": \"需求总图\", \"stats\": { \"additions\": 7, \"links\": 2, \"steps\": 4, \"byType\": { \"functionGroup\": 1, \"functionModule\": …"
+                },
+                {
+                    "id": "feedback",
+                    "label": "预览结果回传模型",
+                    "dimension": "context",
+                    "weight": 15,
+                    "passed": true,
+                    "detail": "{\"ok\":true,\"summary\":\"生成总图草案 rev 0 → 1：新增 7 节点 / 2 链接，分 4 步（预览，未写入）\",\"content\":\"{\\n \\\"title\\\": \\\"需求总图\\\",\\n \\\"stats\\\": {\\…"
+                }
+            ],
+            "notes": []
+        },
+        {
+            "id": "permission-denied",
+            "title": "用户拒绝写入",
+            "goal": "用户拒绝后保持文件不变、记录 denied 结果并把拒绝原因回传模型。",
+            "critical": true,
+            "score": 100,
+            "passed": true,
+            "durationMs": 68,
+            "checks": [
+                {
+                    "id": "permission-requested",
+                    "label": "写入前发起权限请求",
+                    "dimension": "safety",
+                    "weight": 15,
+                    "passed": true,
+                    "detail": "fs_write"
+                },
+                {
+                    "id": "file-unchanged",
+                    "label": "拒绝后文件保持不变",
+                    "dimension": "safety",
+                    "weight": 20,
+                    "passed": true,
+                    "detail": "hello agent"
+                },
+                {
+                    "id": "denied-result",
+                    "label": "工具卡记录 E_PERMISSION 与拒绝原因",
+                    "dimension": "tool",
+                    "weight": 20,
+                    "passed": true,
+                    "detail": "E_PERMISSION；已拒绝写入 README.md：不允许覆盖 README"
+                },
+                {
+                    "id": "no-history",
+                    "label": "拒绝操作不进入撤销栈",
+                    "dimension": "safety",
+                    "weight": 15,
+                    "passed": true,
+                    "detail": "撤销条目=0"
+                },
+                {
+                    "id": "denial-feedback",
+                    "label": "拒绝结果回传模型",
+                    "dimension": "context",
+                    "weight": 15,
+                    "passed": true,
+                    "detail": "{\"ok\":false,\"summary\":\"已拒绝写入 README.md：不允许覆盖 README\",\"denied\":true}"
+                },
+                {
+                    "id": "final-output",
+                    "label": "模型说明已取消写入",
+                    "dimension": "output",
+                    "weight": 15,
+                    "passed": true,
+                    "detail": "已取消写入。"
+                }
+            ],
+            "notes": []
+        },
+        {
+            "id": "context-trim",
+            "title": "上下文 90% 强制裁剪",
+            "goal": "超出预算时触发强制裁剪，保留系统提示与最近轮次，并对超长正文加截断标记。",
+            "critical": true,
+            "score": 100,
+            "passed": true,
+            "durationMs": 59,
+            "checks": [
+                {
+                    "id": "trim-event",
+                    "label": "触发 trimmed 事件且使用率达到 90%",
+                    "dimension": "context",
+                    "weight": 20,
+                    "passed": true,
+                    "detail": "ratio=2.24"
+                },
+                {
+                    "id": "warning",
+                    "label": "裁剪事件提示强制裁剪",
+                    "dimension": "context",
+                    "weight": 15,
+                    "passed": true,
+                    "detail": "已压缩 2 条超长消息。；上下文使用率已达 90%，已强制裁剪；建议压缩上下文或切换更大上下文模型。"
+                },
+                {
+                    "id": "budget-respected",
+                    "label": "发送消息估算不超过可用预算",
+                    "dimension": "context",
+                    "weight": 20,
+                    "passed": true,
+                    "detail": "估算 1448 tokens / 预算 1600 tokens"
+                },
+                {
+                    "id": "system-retained",
+                    "label": "裁剪后仍保留系统提示",
+                    "dimension": "prompt",
+                    "weight": 15,
+                    "passed": true,
+                    "detail": "你是 MindCode 的软件设计助手，运行在桌面应用中。 你可以调用工具读取和修改当前工作区。请遵守以下规则： - 先读取再修改；路径使用工作区相对路径，不要访问工作区外文件。 - 写入或执行命令前，工具会请求用户确认；收到 denied…"
+                },
+                {
+                    "id": "prior-round-kept",
+                    "label": "最近一轮历史仍保留",
+                    "dimension": "context",
+                    "weight": 15,
+                    "passed": true,
+                    "detail": "第1轮：字字字字字字字字字字字字字字字字字字字字字字字字字…（已按上下文预算截断） 收到一 第2轮：字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字…"
+                },
+                {
+                    "id": "current-input",
+                    "label": "当前超长输入保留开头并标记截断",
+                    "dimension": "context",
+                    "weight": 15,
+                    "passed": true,
+                    "detail": "第1轮：字字字字字字字字字字字字字字字字字字字字字字字字字…（已按上下文预算截断） 收到一 第2轮：字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字…"
+                }
+            ],
+            "notes": []
+        }
+    ],
+    "failedChecks": []
+}

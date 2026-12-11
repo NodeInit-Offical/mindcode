@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "ui",
+  "node": {
+    "id": "n_0000000000000000000000000A",
+    "type": "ui",
+    "name": "供应商名册界面",
+    "parentId": "n_instances",
+    "order": 7,
+    "fixed": false,
+    "props": {
+      "route": "/master/suppliers"
+    },
+    "meta": {
+      "code": "UI-SUPPLIER",
+      "status": "draft",
+      "version": "1.0",
+      "description": "搜索、查看与维护供应商档案。",
+      "tags": [
+        "界面"
+      ]
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-07T12:30:22.275Z"
+  },
+  "nodes": {},
+  "details": [],
+  "links": {
+    "l_00000000000000000000000006": {
+      "id": "l_00000000000000000000000006",
+      "type": "reads",
+      "from": "n_0000000000000000000000000A",
+      "to": "n_0000000000000000000000000N",
+      "props": {},
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    }
+  }
+}

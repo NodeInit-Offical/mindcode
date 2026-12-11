@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "database",
+  "node": {
+    "id": "n_00000000000000000000000006",
+    "type": "database",
+    "name": "系统库",
+    "parentId": "n_db",
+    "order": 0,
+    "fixed": false,
+    "props": {
+      "dbms": "MySQL 8.0",
+      "code": "system_admin",
+      "charset": "utf8mb4"
+    },
+    "meta": {
+      "code": "DB-SYSTEM",
+      "status": "draft",
+      "version": "1.0",
+      "description": "示例系统管理库，包含用户、角色与菜单三张核心表。",
+      "tags": [
+        "数据库"
+      ]
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z"
+  },
+  "nodes": {},
+  "details": [
+    {
+      "nodeId": "n_00000000000000000000000007",
+      "file": "db/系统库system_admin/系统用户sys_user.json"
+    },
+    {
+      "nodeId": "n_00000000000000000000000018",
+      "file": "db/系统库system_admin/权限角色sys_role.json"
+    },
+    {
+      "nodeId": "n_00000000000000000000000026",
+      "file": "db/系统库system_admin/导航菜单sys_menu.json"
+    }
+  ],
+  "links": {}
+}

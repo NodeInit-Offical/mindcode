@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "module",
+  "node": {
+    "id": "n_00000000000000000000000001",
+    "type": "functionModule",
+    "name": "用户中心",
+    "parentId": "n_instances",
+    "order": 0,
+    "fixed": false,
+    "props": {},
+    "meta": {
+      "code": "FM-USER",
+      "status": "draft",
+      "version": "1.0",
+      "description": "维护系统账号、角色归属、登录认证与账号状态。",
+      "tags": [
+        "功能模块",
+        "账号"
+      ]
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z"
+  },
+  "nodes": {},
+  "details": [
+    {
+      "nodeId": "n_00000000000000000000000037",
+      "file": "instances/modules/用户中心FM-USER/points/新增用户FP-USER-CREATE.json"
+    },
+    {
+      "nodeId": "n_00000000000000000000000052",
+      "file": "instances/modules/用户中心FM-USER/points/登录认证FP-USER-LOGIN.json"
+    },
+    {
+      "nodeId": "n_00000000000000000000000067",
+      "file": "instances/modules/用户中心FM-USER/points/修改资料FP-USER-UPDATE.json"
+    },
+    {
+      "nodeId": "n_00000000000000000000000082",
+      "file": "instances/modules/用户中心FM-USER/points/查询列表FP-USER-QUERY.json"
+    }
+  ],
+  "links": {
+    "l_00000000000000000000000010": {
+      "id": "l_00000000000000000000000010",
+      "type": "crud",
+      "from": "n_00000000000000000000000001",
+      "to": "n_00000000000000000000000007",
+      "props": {},
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "l_00000000000000000000000011": {
+      "id": "l_00000000000000000000000011",
+      "type": "crud",
+      "from": "n_00000000000000000000000001",
+      "to": "n_00000000000000000000000018",
+      "props": {},
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+    "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
+    "files": {
+        "ignore": [
+            "node_modules",
+            "out",
+            "dist",
+            "release",
+            "test-results",
+            "playwright-report",
+            "coverage",
+            "tests/perf/reports",
+            ".trash",
+            "resources/examples/*/design",
+            "resources/examples/*/workspace.json",
+            "resources/examples/*/sessions",
+            "resources/examples/*/artifacts",
+            "resources/examples/*/.mindcode"
+        ]
+    },
+    "formatter": {
+        "enabled": true,
+        "indentStyle": "space",
+        "indentWidth": 4,
+        "lineWidth": 120
+    },
+    "linter": {
+        "enabled": true,
+        "rules": {
+            "recommended": true
+        }
+    },
+    "javascript": {
+        "formatter": {
+            "quoteStyle": "double",
+            "semicolons": "always"
+        }
+    },
+    "overrides": [
+        {
+            "include": ["src/renderer/src/shell/MainPanel.tsx"],
+            "linter": {
+                "rules": {
+                    "a11y": {
+                        "useSemanticElements": "off",
+                        "noNoninteractiveElementToInteractiveRole": "off"
+                    }
+                }
+            }
+        }
+    ]
+}

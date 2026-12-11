@@ -1,0 +1,25 @@
+{
+    "version": 1,
+    "recordedAt": "2026-12-04T07:26:27.769Z",
+    "environment": {
+        "platform": "win32",
+        "release": "10.0.26300",
+        "arch": "x64",
+        "electron": "45.6.0",
+        "window": "1280x800",
+        "view": "canvas-spike",
+        "nodeCount": 1000,
+        "edgeCount": 2000
+    },
+    "measurements": {
+        "startupMs": 791,
+        "layoutMs": 2021,
+        "layoutMaxGapMs": 28,
+        "panFps": 55.7,
+        "panMaxGapMs": 134,
+        "zoomFps": 59.7,
+        "fitFps": 53.5,
+        "rssReadyMb": 544,
+        "rssFitMb": 641
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "lib": ["ES2022"],
+        "types": ["node"],
+        "allowJs": true
+    },
+    "include": [
+        "electron.vite.config.ts",
+        "vitest.config.ts",
+        "vitest.eval.config.ts",
+        "vitest.eval.update.config.ts",
+        "playwright.config.ts",
+        "playwright.package.config.ts",
+        "scripts/**/*.mjs",
+        "src/main/**/*.ts",
+        "src/core/**/*.ts",
+        "src/preload/**/*.ts",
+        "src/shared/**/*.ts",
+        "src/util/**/*.ts",
+        "tests/unit/**/*.ts",
+        "tests/integration/**/*.ts",
+        "tests/contract/**/*.ts",
+        "tests/eval/**/*.ts",
+        "tests/e2e/**/*.ts",
+        "tests/package/**/*.ts",
+        "tests/visual/**/*.ts",
+        "tests/perf/**/*.ts"
+    ]
+}

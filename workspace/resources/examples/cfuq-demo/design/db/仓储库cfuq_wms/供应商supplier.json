@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "table",
+  "node": {
+    "id": "n_0000000000000000000000000N",
+    "type": "table",
+    "name": "供应商",
+    "parentId": "n_0000000000000000000000000J",
+    "order": 3,
+    "fixed": false,
+    "props": {
+      "physicalName": "supplier"
+    },
+    "meta": {
+      "code": "",
+      "status": "draft",
+      "version": "1.0",
+      "description": "面料供应商主数据。",
+      "tags": []
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  "nodes": {
+    "n_00000000000000000000000014": {
+      "id": "n_00000000000000000000000014",
+      "type": "column",
+      "name": "主键",
+      "parentId": "n_0000000000000000000000000N",
+      "order": 0,
+      "fixed": false,
+      "props": {
+        "name": "id",
+        "dataType": "bigint",
+        "primaryKey": true,
+        "nullable": false
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    "n_00000000000000000000000015": {
+      "id": "n_00000000000000000000000015",
+      "type": "column",
+      "name": "供应商编码",
+      "parentId": "n_0000000000000000000000000N",
+      "order": 1,
+      "fixed": false,
+      "props": {
+        "name": "supplier_code",
+        "dataType": "varchar",
+        "length": 32,
+        "nullable": false
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    "n_00000000000000000000000016": {
+      "id": "n_00000000000000000000000016",
+      "type": "column",
+      "name": "企业全称",
+      "parentId": "n_0000000000000000000000000N",
+      "order": 2,
+      "fixed": false,
+      "props": {
+        "name": "supplier_name",
+        "dataType": "varchar",
+        "length": 120,
+        "nullable": false
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    "n_00000000000000000000000017": {
+      "id": "n_00000000000000000000000017",
+      "type": "column",
+      "name": "联系人",
+      "parentId": "n_0000000000000000000000000N",
+      "order": 3,
+      "fixed": false,
+      "props": {
+        "name": "contact_name",
+        "dataType": "varchar",
+        "length": 64,
+        "nullable": true
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    "n_00000000000000000000000018": {
+      "id": "n_00000000000000000000000018",
+      "type": "column",
+      "name": "手机号码",
+      "parentId": "n_0000000000000000000000000N",
+      "order": 4,
+      "fixed": false,
+      "props": {
+        "name": "contact_phone",
+        "dataType": "varchar",
+        "length": 32,
+        "nullable": true
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    }
+  },
+  "details": [],
+  "links": {}
+}

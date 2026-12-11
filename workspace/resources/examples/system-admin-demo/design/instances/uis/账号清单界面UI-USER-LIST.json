@@ -1,0 +1,1527 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "ui",
+  "node": {
+    "id": "n_00000000000000000000000002",
+    "type": "ui",
+    "name": "账号清单界面",
+    "parentId": "n_instances",
+    "order": 1,
+    "fixed": false,
+    "props": {
+      "route": "/system/users"
+    },
+    "meta": {
+      "code": "UI-USER-LIST",
+      "status": "draft",
+      "version": "1.0",
+      "description": "带查询条件、操作按钮与分页表格的账号清单页。",
+      "tags": [
+        "界面",
+        "列表"
+      ]
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z"
+  },
+  "nodes": {
+    "n_00000000000000000000000152": {
+      "id": "n_00000000000000000000000152",
+      "type": "uiParams",
+      "name": "参数变量",
+      "parentId": "n_00000000000000000000000002",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000153": {
+      "id": "n_00000000000000000000000153",
+      "type": "uiInputParam",
+      "name": "输入参数",
+      "parentId": "n_00000000000000000000000152",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000156": {
+      "id": "n_00000000000000000000000156",
+      "type": "uiText",
+      "name": "keyword: String = \"\"",
+      "parentId": "n_00000000000000000000000153",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000161": {
+      "id": "n_00000000000000000000000161",
+      "type": "uiText",
+      "name": "items: UserRow[]",
+      "parentId": "n_00000000000000000000000154",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000163": {
+      "id": "n_00000000000000000000000163",
+      "type": "uiText",
+      "name": "selectedRowKeys: String[]",
+      "parentId": "n_00000000000000000000000155",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000167": {
+      "id": "n_00000000000000000000000167",
+      "type": "uiMethod",
+      "name": "加载账号清单",
+      "parentId": "n_00000000000000000000000166",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "按查询条件加载账号分页数据，并刷新表格与总数。",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000168": {
+      "id": "n_00000000000000000000000168",
+      "type": "functionBrief",
+      "name": "简述",
+      "parentId": "n_00000000000000000000000167",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "按查询条件加载账号分页数据，并刷新表格与总数。",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000171": {
+      "id": "n_00000000000000000000000171",
+      "type": "functionPointText",
+      "name": "读取查询表单",
+      "parentId": "n_00000000000000000000000170",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000175": {
+      "id": "n_00000000000000000000000175",
+      "type": "functionBrief",
+      "name": "简述",
+      "parentId": "n_00000000000000000000000174",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "从表格行进入账号资料表单。",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000178": {
+      "id": "n_00000000000000000000000178",
+      "type": "functionPointText",
+      "name": "读取当前行 userId",
+      "parentId": "n_00000000000000000000000177",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000182": {
+      "id": "n_00000000000000000000000182",
+      "type": "functionBrief",
+      "name": "简述",
+      "parentId": "n_00000000000000000000000181",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "清空关键字、状态与角色条件后重新查询。",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000185": {
+      "id": "n_00000000000000000000000185",
+      "type": "functionPointText",
+      "name": "重置 queryForm",
+      "parentId": "n_00000000000000000000000184",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000189": {
+      "id": "n_00000000000000000000000189",
+      "type": "uiLayout",
+      "name": "查询条件区",
+      "parentId": "n_00000000000000000000000188",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000190": {
+      "id": "n_00000000000000000000000190",
+      "type": "uiText",
+      "name": "关键字输入框：用户名 / 姓名",
+      "parentId": "n_00000000000000000000000189",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000196": {
+      "id": "n_00000000000000000000000196",
+      "type": "uiText",
+      "name": "按钮：新建账号",
+      "parentId": "n_00000000000000000000000195",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000201": {
+      "id": "n_00000000000000000000000201",
+      "type": "uiText",
+      "name": "列：用户名",
+      "parentId": "n_00000000000000000000000200",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000208": {
+      "id": "n_00000000000000000000000208",
+      "type": "uiText",
+      "name": "共 N 条 · 每页 20 条",
+      "parentId": "n_00000000000000000000000207",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000375": {
+      "id": "n_00000000000000000000000375",
+      "type": "functionPointText",
+      "name": "查询条件变化后回到第 1 页，并同步刷新总数。",
+      "parentId": "n_00000000000000000000000374",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000377": {
+      "id": "n_00000000000000000000000377",
+      "type": "processingInput",
+      "name": "输入参数",
+      "parentId": "n_00000000000000000000000169",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000379": {
+      "id": "n_00000000000000000000000379",
+      "type": "functionPointText",
+      "name": "queryForm: UserQueryForm · 关键字、状态、角色与分页条件",
+      "parentId": "n_00000000000000000000000377",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000380": {
+      "id": "n_00000000000000000000000380",
+      "type": "functionPointText",
+      "name": "items: UserRow[] · 当前页账号",
+      "parentId": "n_00000000000000000000000378",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000383": {
+      "id": "n_00000000000000000000000383",
+      "type": "functionPointText",
+      "name": "未选择表格行时操作入口禁用，不触发跳转。",
+      "parentId": "n_00000000000000000000000382",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000385": {
+      "id": "n_00000000000000000000000385",
+      "type": "processingInput",
+      "name": "输入参数",
+      "parentId": "n_00000000000000000000000176",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000387": {
+      "id": "n_00000000000000000000000387",
+      "type": "functionPointText",
+      "name": "userId: Long · 当前行账号 ID",
+      "parentId": "n_00000000000000000000000385",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000388": {
+      "id": "n_00000000000000000000000388",
+      "type": "functionPointText",
+      "name": "route: String · /system/users/:id",
+      "parentId": "n_00000000000000000000000386",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000390": {
+      "id": "n_00000000000000000000000390",
+      "type": "functionPointText",
+      "name": "点击重置后清空关键字、状态与角色条件。",
+      "parentId": "n_00000000000000000000000389",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000392": {
+      "id": "n_00000000000000000000000392",
+      "type": "processingInput",
+      "name": "输入参数",
+      "parentId": "n_00000000000000000000000183",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000394": {
+      "id": "n_00000000000000000000000394",
+      "type": "functionPointText",
+      "name": "queryForm: UserQueryForm · 当前查询条件",
+      "parentId": "n_00000000000000000000000392",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000395": {
+      "id": "n_00000000000000000000000395",
+      "type": "functionPointText",
+      "name": "queryForm: UserQueryForm · 重置后的查询条件",
+      "parentId": "n_00000000000000000000000393",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000154": {
+      "id": "n_00000000000000000000000154",
+      "type": "uiOutputParam",
+      "name": "返回参数",
+      "parentId": "n_00000000000000000000000152",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000157": {
+      "id": "n_00000000000000000000000157",
+      "type": "uiText",
+      "name": "status: String = \"\"",
+      "parentId": "n_00000000000000000000000153",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000162": {
+      "id": "n_00000000000000000000000162",
+      "type": "uiText",
+      "name": "total: Long",
+      "parentId": "n_00000000000000000000000154",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000164": {
+      "id": "n_00000000000000000000000164",
+      "type": "uiText",
+      "name": "loading: Boolean",
+      "parentId": "n_00000000000000000000000155",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000172": {
+      "id": "n_00000000000000000000000172",
+      "type": "functionPointText",
+      "name": "调用「查询列表」功能点",
+      "parentId": "n_00000000000000000000000170",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000174": {
+      "id": "n_00000000000000000000000174",
+      "type": "uiMethod",
+      "name": "打开资料表单",
+      "parentId": "n_00000000000000000000000166",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "从表格行进入账号资料表单。",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000179": {
+      "id": "n_00000000000000000000000179",
+      "type": "functionPointText",
+      "name": "跳转 /system/users/:id",
+      "parentId": "n_00000000000000000000000177",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000186": {
+      "id": "n_00000000000000000000000186",
+      "type": "functionPointText",
+      "name": "回到第 1 页",
+      "parentId": "n_00000000000000000000000184",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000188": {
+      "id": "n_00000000000000000000000188",
+      "type": "uiRules",
+      "name": "界面规则",
+      "parentId": "n_00000000000000000000000002",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000191": {
+      "id": "n_00000000000000000000000191",
+      "type": "uiText",
+      "name": "账号状态筛选：全部 / 启用 / 停用",
+      "parentId": "n_00000000000000000000000189",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000195": {
+      "id": "n_00000000000000000000000195",
+      "type": "uiLayout",
+      "name": "操作按钮区",
+      "parentId": "n_00000000000000000000000188",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000197": {
+      "id": "n_00000000000000000000000197",
+      "type": "uiText",
+      "name": "按钮：批量启用",
+      "parentId": "n_00000000000000000000000195",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000202": {
+      "id": "n_00000000000000000000000202",
+      "type": "uiText",
+      "name": "列：姓名",
+      "parentId": "n_00000000000000000000000200",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000209": {
+      "id": "n_00000000000000000000000209",
+      "type": "uiText",
+      "name": "上一页 / 1 / 2 / 3 / 下一页",
+      "parentId": "n_00000000000000000000000207",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000374": {
+      "id": "n_00000000000000000000000374",
+      "type": "acceptanceCriteria",
+      "name": "验收标准",
+      "parentId": "n_00000000000000000000000167",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000376": {
+      "id": "n_00000000000000000000000376",
+      "type": "functionPointText",
+      "name": "请求失败时保留当前表格数据，并提示可重试。",
+      "parentId": "n_00000000000000000000000374",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000378": {
+      "id": "n_00000000000000000000000378",
+      "type": "processingOutput",
+      "name": "返回参数",
+      "parentId": "n_00000000000000000000000169",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000381": {
+      "id": "n_00000000000000000000000381",
+      "type": "functionPointText",
+      "name": "total: Long · 符合条件的账号总数",
+      "parentId": "n_00000000000000000000000378",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000382": {
+      "id": "n_00000000000000000000000382",
+      "type": "acceptanceCriteria",
+      "name": "验收标准",
+      "parentId": "n_00000000000000000000000174",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000384": {
+      "id": "n_00000000000000000000000384",
+      "type": "functionPointText",
+      "name": "跳转后资料表单按路由 userId 加载详情。",
+      "parentId": "n_00000000000000000000000382",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000386": {
+      "id": "n_00000000000000000000000386",
+      "type": "processingOutput",
+      "name": "返回参数",
+      "parentId": "n_00000000000000000000000176",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000389": {
+      "id": "n_00000000000000000000000389",
+      "type": "acceptanceCriteria",
+      "name": "验收标准",
+      "parentId": "n_00000000000000000000000181",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000391": {
+      "id": "n_00000000000000000000000391",
+      "type": "functionPointText",
+      "name": "重置完成后自动按默认条件重新加载账号清单。",
+      "parentId": "n_00000000000000000000000389",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000393": {
+      "id": "n_00000000000000000000000393",
+      "type": "processingOutput",
+      "name": "返回参数",
+      "parentId": "n_00000000000000000000000183",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000155": {
+      "id": "n_00000000000000000000000155",
+      "type": "uiVariable",
+      "name": "界面变量",
+      "parentId": "n_00000000000000000000000152",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000158": {
+      "id": "n_00000000000000000000000158",
+      "type": "uiText",
+      "name": "roleId: Long = null",
+      "parentId": "n_00000000000000000000000153",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000165": {
+      "id": "n_00000000000000000000000165",
+      "type": "uiText",
+      "name": "queryForm: UserQueryForm",
+      "parentId": "n_00000000000000000000000155",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000166": {
+      "id": "n_00000000000000000000000166",
+      "type": "uiEvents",
+      "name": "界面事件",
+      "parentId": "n_00000000000000000000000002",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000169": {
+      "id": "n_00000000000000000000000169",
+      "type": "processingLogic",
+      "name": "处理逻辑",
+      "parentId": "n_00000000000000000000000167",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000170": {
+      "id": "n_00000000000000000000000170",
+      "type": "processingStep",
+      "name": "处理步骤",
+      "parentId": "n_00000000000000000000000169",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000173": {
+      "id": "n_00000000000000000000000173",
+      "type": "functionPointText",
+      "name": "刷新表格、分页与空状态",
+      "parentId": "n_00000000000000000000000170",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000176": {
+      "id": "n_00000000000000000000000176",
+      "type": "processingLogic",
+      "name": "处理逻辑",
+      "parentId": "n_00000000000000000000000174",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000177": {
+      "id": "n_00000000000000000000000177",
+      "type": "processingStep",
+      "name": "处理步骤",
+      "parentId": "n_00000000000000000000000176",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000180": {
+      "id": "n_00000000000000000000000180",
+      "type": "functionPointText",
+      "name": "由资料表单加载详情",
+      "parentId": "n_00000000000000000000000177",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000181": {
+      "id": "n_00000000000000000000000181",
+      "type": "uiMethod",
+      "name": "重置筛选条件",
+      "parentId": "n_00000000000000000000000166",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "清空关键字、状态与角色条件后重新查询。",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000183": {
+      "id": "n_00000000000000000000000183",
+      "type": "processingLogic",
+      "name": "处理逻辑",
+      "parentId": "n_00000000000000000000000181",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000184": {
+      "id": "n_00000000000000000000000184",
+      "type": "processingStep",
+      "name": "处理步骤",
+      "parentId": "n_00000000000000000000000183",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000187": {
+      "id": "n_00000000000000000000000187",
+      "type": "functionPointText",
+      "name": "重新加载账号清单",
+      "parentId": "n_00000000000000000000000184",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000192": {
+      "id": "n_00000000000000000000000192",
+      "type": "uiText",
+      "name": "角色筛选：全部 / 系统管理员 / 运营",
+      "parentId": "n_00000000000000000000000189",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000198": {
+      "id": "n_00000000000000000000000198",
+      "type": "uiText",
+      "name": "按钮：停用所选",
+      "parentId": "n_00000000000000000000000195",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000200": {
+      "id": "n_00000000000000000000000200",
+      "type": "uiLayout",
+      "name": "用户数据表格",
+      "parentId": "n_00000000000000000000000188",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000203": {
+      "id": "n_00000000000000000000000203",
+      "type": "uiText",
+      "name": "列：角色",
+      "parentId": "n_00000000000000000000000200",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000210": {
+      "id": "n_00000000000000000000000210",
+      "type": "uiText",
+      "name": "跳转指定页",
+      "parentId": "n_00000000000000000000000207",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000159": {
+      "id": "n_00000000000000000000000159",
+      "type": "uiText",
+      "name": "page: Int = 1",
+      "parentId": "n_00000000000000000000000153",
+      "order": 3,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000193": {
+      "id": "n_00000000000000000000000193",
+      "type": "uiText",
+      "name": "按钮：查询",
+      "parentId": "n_00000000000000000000000189",
+      "order": 3,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000199": {
+      "id": "n_00000000000000000000000199",
+      "type": "uiText",
+      "name": "按钮：导出清单",
+      "parentId": "n_00000000000000000000000195",
+      "order": 3,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000204": {
+      "id": "n_00000000000000000000000204",
+      "type": "uiText",
+      "name": "列：状态",
+      "parentId": "n_00000000000000000000000200",
+      "order": 3,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000207": {
+      "id": "n_00000000000000000000000207",
+      "type": "uiLayout",
+      "name": "分页工具条",
+      "parentId": "n_00000000000000000000000188",
+      "order": 3,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_06H65C886H27K7GWPCY31TFKT4": {
+      "id": "n_06H65C886H27K7GWPCY31TFKT4",
+      "type": "functionPointText",
+      "name": "新文本",
+      "parentId": "n_00000000000000000000000177",
+      "order": 3,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-11T01:21:38.904Z",
+      "updatedAt": "2026-12-11T01:21:38.904Z"
+    },
+    "n_00000000000000000000000160": {
+      "id": "n_00000000000000000000000160",
+      "type": "uiText",
+      "name": "pageSize: Int = 20",
+      "parentId": "n_00000000000000000000000153",
+      "order": 4,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000194": {
+      "id": "n_00000000000000000000000194",
+      "type": "uiText",
+      "name": "按钮：重置",
+      "parentId": "n_00000000000000000000000189",
+      "order": 4,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000205": {
+      "id": "n_00000000000000000000000205",
+      "type": "uiText",
+      "name": "列：最近登录",
+      "parentId": "n_00000000000000000000000200",
+      "order": 4,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000206": {
+      "id": "n_00000000000000000000000206",
+      "type": "uiText",
+      "name": "列：操作（查看 / 编辑）",
+      "parentId": "n_00000000000000000000000200",
+      "order": 5,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    }
+  },
+  "details": [],
+  "links": {
+    "l_00000000000000000000000003": {
+      "id": "l_00000000000000000000000003",
+      "type": "reads",
+      "from": "n_00000000000000000000000002",
+      "to": "n_00000000000000000000000007",
+      "props": {},
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "l_00000000000000000000000004": {
+      "id": "l_00000000000000000000000004",
+      "type": "reads",
+      "from": "n_00000000000000000000000002",
+      "to": "n_00000000000000000000000018",
+      "props": {},
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    }
+  }
+}

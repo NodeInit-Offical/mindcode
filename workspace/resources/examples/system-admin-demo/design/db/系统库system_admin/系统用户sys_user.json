@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "table",
+  "node": {
+    "id": "n_00000000000000000000000007",
+    "type": "table",
+    "name": "系统用户",
+    "parentId": "n_00000000000000000000000006",
+    "order": 0,
+    "fixed": false,
+    "props": {
+      "physicalName": "sys_user"
+    },
+    "meta": {
+      "code": "",
+      "status": "draft",
+      "version": "1.0",
+      "description": "系统账号主数据，保存登录凭证摘要、角色与状态。",
+      "tags": [
+        "数据表"
+      ]
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z"
+  },
+  "nodes": {
+    "n_00000000000000000000000008": {
+      "id": "n_00000000000000000000000008",
+      "type": "column",
+      "name": "id",
+      "parentId": "n_00000000000000000000000007",
+      "order": 0,
+      "fixed": false,
+      "props": {
+        "name": "id",
+        "dataType": "bigint",
+        "nullable": false,
+        "primaryKey": true
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000009": {
+      "id": "n_00000000000000000000000009",
+      "type": "column",
+      "name": "username",
+      "parentId": "n_00000000000000000000000007",
+      "order": 1,
+      "fixed": false,
+      "props": {
+        "name": "username",
+        "dataType": "varchar",
+        "length": 32,
+        "nullable": false,
+        "comment": "登录用户名"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000010": {
+      "id": "n_00000000000000000000000010",
+      "type": "column",
+      "name": "display_name",
+      "parentId": "n_00000000000000000000000007",
+      "order": 2,
+      "fixed": false,
+      "props": {
+        "name": "display_name",
+        "dataType": "varchar",
+        "length": 64,
+        "nullable": false,
+        "comment": "姓名"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000011": {
+      "id": "n_00000000000000000000000011",
+      "type": "column",
+      "name": "password_hash",
+      "parentId": "n_00000000000000000000000007",
+      "order": 3,
+      "fixed": false,
+      "props": {
+        "name": "password_hash",
+        "dataType": "varchar",
+        "length": 100,
+        "nullable": false,
+        "comment": "BCrypt 摘要"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000012": {
+      "id": "n_00000000000000000000000012",
+      "type": "column",
+      "name": "role_id",
+      "parentId": "n_00000000000000000000000007",
+      "order": 4,
+      "fixed": false,
+      "props": {
+        "name": "role_id",
+        "dataType": "bigint",
+        "nullable": true,
+        "comment": "角色 ID"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000013": {
+      "id": "n_00000000000000000000000013",
+      "type": "column",
+      "name": "status",
+      "parentId": "n_00000000000000000000000007",
+      "order": 5,
+      "fixed": false,
+      "props": {
+        "name": "status",
+        "dataType": "varchar",
+        "length": 16,
+        "nullable": false,
+        "defaultValue": "enabled"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000014": {
+      "id": "n_00000000000000000000000014",
+      "type": "column",
+      "name": "last_login_at",
+      "parentId": "n_00000000000000000000000007",
+      "order": 6,
+      "fixed": false,
+      "props": {
+        "name": "last_login_at",
+        "dataType": "datetime",
+        "nullable": true
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000015": {
+      "id": "n_00000000000000000000000015",
+      "type": "column",
+      "name": "created_at",
+      "parentId": "n_00000000000000000000000007",
+      "order": 7,
+      "fixed": false,
+      "props": {
+        "name": "created_at",
+        "dataType": "datetime",
+        "nullable": false
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000016": {
+      "id": "n_00000000000000000000000016",
+      "type": "column",
+      "name": "updated_at",
+      "parentId": "n_00000000000000000000000007",
+      "order": 8,
+      "fixed": false,
+      "props": {
+        "name": "updated_at",
+        "dataType": "datetime",
+        "nullable": false
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000017": {
+      "id": "n_00000000000000000000000017",
+      "type": "index",
+      "name": "uk_username",
+      "parentId": "n_00000000000000000000000007",
+      "order": 9,
+      "fixed": false,
+      "props": {
+        "name": "uk_username",
+        "columns": [
+          "username"
+        ],
+        "unique": true
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    }
+  },
+  "details": [],
+  "links": {
+    "l_00000000000000000000000002": {
+      "id": "l_00000000000000000000000002",
+      "type": "fk",
+      "from": "n_00000000000000000000000007",
+      "to": "n_00000000000000000000000018",
+      "props": {
+        "fromColumns": [
+          "role_id"
+        ],
+        "toColumns": [
+          "id"
+        ]
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    }
+  }
+}

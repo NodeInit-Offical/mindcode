@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "functionPoint",
+  "node": {
+    "id": "n_06H56NXKT8T2WZA7PF43NA3X4C",
+    "type": "functionPoint",
+    "name": "新功能点 2",
+    "parentId": "n_0000000000000000000000000B",
+    "order": 1,
+    "fixed": false,
+    "props": {},
+    "meta": {
+      "code": "FP-NEW-2",
+      "status": "draft",
+      "version": "",
+      "description": "",
+      "tags": []
+    },
+    "createdAt": "2026-12-08T01:49:46.338Z",
+    "updatedAt": "2026-12-08T01:49:46.338Z"
+  },
+  "nodes": {
+    "n_06H56NXKTDDERKC3Z86SSG6TB4": {
+      "id": "n_06H56NXKTDDERKC3Z86SSG6TB4",
+      "type": "functionPointText",
+      "name": "新文本",
+      "parentId": "n_06H56NXKTE9CF0TXSR4X0SBDZ0",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-08T01:49:46.338Z",
+      "updatedAt": "2026-12-08T01:49:46.338Z"
+    },
+    "n_06H56NXKTFEEJHD6JRNRY9P880": {
+      "id": "n_06H56NXKTFEEJHD6JRNRY9P880",
+      "type": "functionBrief",
+      "name": "简述",
+      "parentId": "n_06H56NXKT8T2WZA7PF43NA3X4C",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "简述测试新功能",
+        "tags": []
+      },
+      "createdAt": "2026-12-08T01:49:46.338Z",
+      "updatedAt": "2026-12-09T06:49:17.198Z"
+    },
+    "n_06H56NXKTFVKB3FQ68YZWEQPP0": {
+      "id": "n_06H56NXKTFVKB3FQ68YZWEQPP0",
+      "type": "processingInput",
+      "name": "输入参数",
+      "parentId": "n_06H56NXKTD2C8AQB3CP2YH2DAC",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-08T01:49:46.338Z",
+      "updatedAt": "2026-12-08T01:49:46.338Z"
+    },
+    "n_06H56NXKTCHASWRCD0X7XA7XBM": {
+      "id": "n_06H56NXKTCHASWRCD0X7XA7XBM",
+      "type": "acceptanceCriteria",
+      "name": "验收标准",
+      "parentId": "n_06H56NXKT8T2WZA7PF43NA3X4C",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-08T01:49:46.338Z",
+      "updatedAt": "2026-12-08T01:49:46.338Z"
+    },
+    "n_06H56NXKTE9CF0TXSR4X0SBDZ0": {
+      "id": "n_06H56NXKTE9CF0TXSR4X0SBDZ0",
+      "type": "processingOutput",
+      "name": "返回参数",
+      "parentId": "n_06H56NXKTD2C8AQB3CP2YH2DAC",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-08T01:49:46.338Z",
+      "updatedAt": "2026-12-08T01:49:46.338Z"
+    },
+    "n_06H56NXKTD2C8AQB3CP2YH2DAC": {
+      "id": "n_06H56NXKTD2C8AQB3CP2YH2DAC",
+      "type": "processingLogic",
+      "name": "处理逻辑",
+      "parentId": "n_06H56NXKT8T2WZA7PF43NA3X4C",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-08T01:49:46.338Z",
+      "updatedAt": "2026-12-08T01:49:46.338Z"
+    },
+    "n_06H56NXKTDVTGDCSRE2WPT77SW": {
+      "id": "n_06H56NXKTDVTGDCSRE2WPT77SW",
+      "type": "processingStep",
+      "name": "处理步骤",
+      "parentId": "n_06H56NXKTD2C8AQB3CP2YH2DAC",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-08T01:49:46.338Z",
+      "updatedAt": "2026-12-08T01:49:46.338Z"
+    }
+  },
+  "details": [],
+  "links": {}
+}

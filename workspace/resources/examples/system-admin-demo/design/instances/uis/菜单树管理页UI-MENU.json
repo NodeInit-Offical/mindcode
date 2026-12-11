@@ -1,0 +1,1545 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "ui",
+  "node": {
+    "id": "n_00000000000000000000000005",
+    "type": "ui",
+    "name": "菜单树管理页",
+    "parentId": "n_instances",
+    "order": 4,
+    "fixed": false,
+    "props": {
+      "route": "/system/menus"
+    },
+    "meta": {
+      "code": "UI-MENU",
+      "status": "draft",
+      "version": "1.0",
+      "description": "以树形结构展示系统菜单，并支持新增、编辑与删除。",
+      "tags": [
+        "界面",
+        "树形"
+      ]
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z"
+  },
+  "nodes": {
+    "n_00000000000000000000000259": {
+      "id": "n_00000000000000000000000259",
+      "type": "uiParams",
+      "name": "参数变量",
+      "parentId": "n_00000000000000000000000005",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000260": {
+      "id": "n_00000000000000000000000260",
+      "type": "uiInputParam",
+      "name": "输入参数",
+      "parentId": "n_00000000000000000000000259",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000263": {
+      "id": "n_00000000000000000000000263",
+      "type": "uiText",
+      "name": "keyword: String = \"\"",
+      "parentId": "n_00000000000000000000000260",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000265": {
+      "id": "n_00000000000000000000000265",
+      "type": "uiText",
+      "name": "tree: MenuNode[]",
+      "parentId": "n_00000000000000000000000261",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000266": {
+      "id": "n_00000000000000000000000266",
+      "type": "uiText",
+      "name": "expandedKeys: String[]",
+      "parentId": "n_00000000000000000000000262",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000270": {
+      "id": "n_00000000000000000000000270",
+      "type": "uiMethod",
+      "name": "加载菜单树",
+      "parentId": "n_00000000000000000000000269",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "加载菜单树并恢复展开状态。",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000271": {
+      "id": "n_00000000000000000000000271",
+      "type": "functionBrief",
+      "name": "简述",
+      "parentId": "n_00000000000000000000000270",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "加载菜单树并恢复展开状态。",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000274": {
+      "id": "n_00000000000000000000000274",
+      "type": "functionPointText",
+      "name": "读取关键字与可见性条件",
+      "parentId": "n_00000000000000000000000273",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000278": {
+      "id": "n_00000000000000000000000278",
+      "type": "functionBrief",
+      "name": "简述",
+      "parentId": "n_00000000000000000000000277",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "根据抽屉模式执行新建或编辑菜单。",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000281": {
+      "id": "n_00000000000000000000000281",
+      "type": "functionPointText",
+      "name": "校验父节点与表单字段",
+      "parentId": "n_00000000000000000000000280",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000285": {
+      "id": "n_00000000000000000000000285",
+      "type": "functionBrief",
+      "name": "简述",
+      "parentId": "n_00000000000000000000000284",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "确认后删除无子节点的菜单。",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000288": {
+      "id": "n_00000000000000000000000288",
+      "type": "functionPointText",
+      "name": "检查是否存在子节点",
+      "parentId": "n_00000000000000000000000287",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000292": {
+      "id": "n_00000000000000000000000292",
+      "type": "uiLayout",
+      "name": "树操作栏",
+      "parentId": "n_00000000000000000000000291",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000293": {
+      "id": "n_00000000000000000000000293",
+      "type": "uiText",
+      "name": "按钮：新建菜单",
+      "parentId": "n_00000000000000000000000292",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000298": {
+      "id": "n_00000000000000000000000298",
+      "type": "uiText",
+      "name": "列：菜单名称",
+      "parentId": "n_00000000000000000000000297",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000308": {
+      "id": "n_00000000000000000000000308",
+      "type": "uiText",
+      "name": "字段：上级菜单",
+      "parentId": "n_00000000000000000000000307",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000316": {
+      "id": "n_00000000000000000000000316",
+      "type": "uiText",
+      "name": "提示：删除后不可恢复，存在子菜单时禁止删除",
+      "parentId": "n_00000000000000000000000315",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000352": {
+      "id": "n_00000000000000000000000352",
+      "type": "functionPointText",
+      "name": "加载完成后恢复 expandedKeys 对应的展开状态。",
+      "parentId": "n_00000000000000000000000351",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000354": {
+      "id": "n_00000000000000000000000354",
+      "type": "processingInput",
+      "name": "输入参数",
+      "parentId": "n_00000000000000000000000272",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000356": {
+      "id": "n_00000000000000000000000356",
+      "type": "functionPointText",
+      "name": "keyword: String · 菜单名称关键字",
+      "parentId": "n_00000000000000000000000354",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000358": {
+      "id": "n_00000000000000000000000358",
+      "type": "functionPointText",
+      "name": "tree: MenuNode[] · 菜单树",
+      "parentId": "n_00000000000000000000000355",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000360": {
+      "id": "n_00000000000000000000000360",
+      "type": "functionPointText",
+      "name": "菜单名称为空或路由重复时阻止保存。",
+      "parentId": "n_00000000000000000000000359",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000362": {
+      "id": "n_00000000000000000000000362",
+      "type": "processingInput",
+      "name": "输入参数",
+      "parentId": "n_00000000000000000000000279",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000364": {
+      "id": "n_00000000000000000000000364",
+      "type": "functionPointText",
+      "name": "mode: String · 新建或编辑",
+      "parentId": "n_00000000000000000000000362",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000366": {
+      "id": "n_00000000000000000000000366",
+      "type": "functionPointText",
+      "name": "menu: MenuNode · 保存后的菜单",
+      "parentId": "n_00000000000000000000000363",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000368": {
+      "id": "n_00000000000000000000000368",
+      "type": "functionPointText",
+      "name": "存在子菜单时禁止删除并说明原因。",
+      "parentId": "n_00000000000000000000000367",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000370": {
+      "id": "n_00000000000000000000000370",
+      "type": "processingInput",
+      "name": "输入参数",
+      "parentId": "n_00000000000000000000000286",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000372": {
+      "id": "n_00000000000000000000000372",
+      "type": "functionPointText",
+      "name": "menuId: Long · 待删除菜单 ID",
+      "parentId": "n_00000000000000000000000370",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000373": {
+      "id": "n_00000000000000000000000373",
+      "type": "functionPointText",
+      "name": "success: Boolean · 是否删除成功",
+      "parentId": "n_00000000000000000000000371",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000261": {
+      "id": "n_00000000000000000000000261",
+      "type": "uiOutputParam",
+      "name": "返回参数",
+      "parentId": "n_00000000000000000000000259",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000264": {
+      "id": "n_00000000000000000000000264",
+      "type": "uiText",
+      "name": "includeHidden: Boolean = true",
+      "parentId": "n_00000000000000000000000260",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000267": {
+      "id": "n_00000000000000000000000267",
+      "type": "uiText",
+      "name": "selectedMenuId: Long | null",
+      "parentId": "n_00000000000000000000000262",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000275": {
+      "id": "n_00000000000000000000000275",
+      "type": "functionPointText",
+      "name": "调用「菜单树查询」功能点",
+      "parentId": "n_00000000000000000000000273",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000277": {
+      "id": "n_00000000000000000000000277",
+      "type": "uiMethod",
+      "name": "提交菜单变更",
+      "parentId": "n_00000000000000000000000269",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "根据抽屉模式执行新建或编辑菜单。",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000282": {
+      "id": "n_00000000000000000000000282",
+      "type": "functionPointText",
+      "name": "新建调用菜单创建，编辑调用菜单修改",
+      "parentId": "n_00000000000000000000000280",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000289": {
+      "id": "n_00000000000000000000000289",
+      "type": "functionPointText",
+      "name": "弹出二次确认",
+      "parentId": "n_00000000000000000000000287",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000291": {
+      "id": "n_00000000000000000000000291",
+      "type": "uiRules",
+      "name": "界面规则",
+      "parentId": "n_00000000000000000000000005",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000294": {
+      "id": "n_00000000000000000000000294",
+      "type": "uiText",
+      "name": "按钮：展开全部",
+      "parentId": "n_00000000000000000000000292",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000297": {
+      "id": "n_00000000000000000000000297",
+      "type": "uiLayout",
+      "name": "菜单树",
+      "parentId": "n_00000000000000000000000291",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000299": {
+      "id": "n_00000000000000000000000299",
+      "type": "uiText",
+      "name": "列：路由",
+      "parentId": "n_00000000000000000000000297",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000309": {
+      "id": "n_00000000000000000000000309",
+      "type": "uiText",
+      "name": "字段：菜单名称",
+      "parentId": "n_00000000000000000000000307",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000317": {
+      "id": "n_00000000000000000000000317",
+      "type": "uiText",
+      "name": "按钮：确认删除 / 取消",
+      "parentId": "n_00000000000000000000000315",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000351": {
+      "id": "n_00000000000000000000000351",
+      "type": "acceptanceCriteria",
+      "name": "验收标准",
+      "parentId": "n_00000000000000000000000270",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000353": {
+      "id": "n_00000000000000000000000353",
+      "type": "functionPointText",
+      "name": "无菜单数据时展示空状态而不是空白树。",
+      "parentId": "n_00000000000000000000000351",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000355": {
+      "id": "n_00000000000000000000000355",
+      "type": "processingOutput",
+      "name": "返回参数",
+      "parentId": "n_00000000000000000000000272",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000357": {
+      "id": "n_00000000000000000000000357",
+      "type": "functionPointText",
+      "name": "includeHidden: Boolean · 是否包含隐藏菜单",
+      "parentId": "n_00000000000000000000000354",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000359": {
+      "id": "n_00000000000000000000000359",
+      "type": "acceptanceCriteria",
+      "name": "验收标准",
+      "parentId": "n_00000000000000000000000277",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000361": {
+      "id": "n_00000000000000000000000361",
+      "type": "functionPointText",
+      "name": "保存成功后关闭抽屉并刷新菜单树。",
+      "parentId": "n_00000000000000000000000359",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000363": {
+      "id": "n_00000000000000000000000363",
+      "type": "processingOutput",
+      "name": "返回参数",
+      "parentId": "n_00000000000000000000000279",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000365": {
+      "id": "n_00000000000000000000000365",
+      "type": "functionPointText",
+      "name": "form: MenuForm · 菜单表单",
+      "parentId": "n_00000000000000000000000362",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000367": {
+      "id": "n_00000000000000000000000367",
+      "type": "acceptanceCriteria",
+      "name": "验收标准",
+      "parentId": "n_00000000000000000000000284",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000369": {
+      "id": "n_00000000000000000000000369",
+      "type": "functionPointText",
+      "name": "删除成功后刷新菜单树并清除选中项。",
+      "parentId": "n_00000000000000000000000367",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000371": {
+      "id": "n_00000000000000000000000371",
+      "type": "processingOutput",
+      "name": "返回参数",
+      "parentId": "n_00000000000000000000000286",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000262": {
+      "id": "n_00000000000000000000000262",
+      "type": "uiVariable",
+      "name": "界面变量",
+      "parentId": "n_00000000000000000000000259",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000268": {
+      "id": "n_00000000000000000000000268",
+      "type": "uiText",
+      "name": "drawerVisible: Boolean",
+      "parentId": "n_00000000000000000000000262",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000269": {
+      "id": "n_00000000000000000000000269",
+      "type": "uiEvents",
+      "name": "界面事件",
+      "parentId": "n_00000000000000000000000005",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000272": {
+      "id": "n_00000000000000000000000272",
+      "type": "processingLogic",
+      "name": "处理逻辑",
+      "parentId": "n_00000000000000000000000270",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000273": {
+      "id": "n_00000000000000000000000273",
+      "type": "processingStep",
+      "name": "处理步骤",
+      "parentId": "n_00000000000000000000000272",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000276": {
+      "id": "n_00000000000000000000000276",
+      "type": "functionPointText",
+      "name": "恢复 expandedKeys 并渲染树",
+      "parentId": "n_00000000000000000000000273",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000279": {
+      "id": "n_00000000000000000000000279",
+      "type": "processingLogic",
+      "name": "处理逻辑",
+      "parentId": "n_00000000000000000000000277",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000280": {
+      "id": "n_00000000000000000000000280",
+      "type": "processingStep",
+      "name": "处理步骤",
+      "parentId": "n_00000000000000000000000279",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000283": {
+      "id": "n_00000000000000000000000283",
+      "type": "functionPointText",
+      "name": "成功后关闭抽屉并刷新树",
+      "parentId": "n_00000000000000000000000280",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000284": {
+      "id": "n_00000000000000000000000284",
+      "type": "uiMethod",
+      "name": "移除菜单节点",
+      "parentId": "n_00000000000000000000000269",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "确认后删除无子节点的菜单。",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000286": {
+      "id": "n_00000000000000000000000286",
+      "type": "processingLogic",
+      "name": "处理逻辑",
+      "parentId": "n_00000000000000000000000284",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000287": {
+      "id": "n_00000000000000000000000287",
+      "type": "processingStep",
+      "name": "处理步骤",
+      "parentId": "n_00000000000000000000000286",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000290": {
+      "id": "n_00000000000000000000000290",
+      "type": "functionPointText",
+      "name": "调用删除并刷新菜单树",
+      "parentId": "n_00000000000000000000000287",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000295": {
+      "id": "n_00000000000000000000000295",
+      "type": "uiText",
+      "name": "按钮：折叠全部",
+      "parentId": "n_00000000000000000000000292",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000300": {
+      "id": "n_00000000000000000000000300",
+      "type": "uiText",
+      "name": "列：权限标识",
+      "parentId": "n_00000000000000000000000297",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000307": {
+      "id": "n_00000000000000000000000307",
+      "type": "uiLayout",
+      "name": "编辑抽屉",
+      "parentId": "n_00000000000000000000000291",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000310": {
+      "id": "n_00000000000000000000000310",
+      "type": "uiText",
+      "name": "字段：路由地址",
+      "parentId": "n_00000000000000000000000307",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000296": {
+      "id": "n_00000000000000000000000296",
+      "type": "uiText",
+      "name": "输入框：搜索菜单名称",
+      "parentId": "n_00000000000000000000000292",
+      "order": 3,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000301": {
+      "id": "n_00000000000000000000000301",
+      "type": "uiText",
+      "name": "列：排序",
+      "parentId": "n_00000000000000000000000297",
+      "order": 3,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000311": {
+      "id": "n_00000000000000000000000311",
+      "type": "uiText",
+      "name": "字段：权限标识",
+      "parentId": "n_00000000000000000000000307",
+      "order": 3,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000315": {
+      "id": "n_00000000000000000000000315",
+      "type": "uiLayout",
+      "name": "删除确认",
+      "parentId": "n_00000000000000000000000291",
+      "order": 3,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_06H65CH9N5RVGQ9J4NSTTRSEWC": {
+      "id": "n_06H65CH9N5RVGQ9J4NSTTRSEWC",
+      "type": "functionPointText",
+      "name": "新文本",
+      "parentId": "n_00000000000000000000000273",
+      "order": 3,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-11T01:22:52.995Z",
+      "updatedAt": "2026-12-11T01:22:52.995Z"
+    },
+    "n_00000000000000000000000302": {
+      "id": "n_00000000000000000000000302",
+      "type": "uiText",
+      "name": "列：可见",
+      "parentId": "n_00000000000000000000000297",
+      "order": 4,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000312": {
+      "id": "n_00000000000000000000000312",
+      "type": "uiText",
+      "name": "字段：排序号",
+      "parentId": "n_00000000000000000000000307",
+      "order": 4,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000303": {
+      "id": "n_00000000000000000000000303",
+      "type": "uiText",
+      "name": "列：操作（新增子项 / 编辑 / 删除）",
+      "parentId": "n_00000000000000000000000297",
+      "order": 5,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000313": {
+      "id": "n_00000000000000000000000313",
+      "type": "uiText",
+      "name": "字段：是否可见",
+      "parentId": "n_00000000000000000000000307",
+      "order": 5,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000304": {
+      "id": "n_00000000000000000000000304",
+      "type": "uiText",
+      "name": "节点：系统管理 /system",
+      "parentId": "n_00000000000000000000000297",
+      "order": 6,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000314": {
+      "id": "n_00000000000000000000000314",
+      "type": "uiText",
+      "name": "按钮：保存 / 取消",
+      "parentId": "n_00000000000000000000000307",
+      "order": 6,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000305": {
+      "id": "n_00000000000000000000000305",
+      "type": "uiText",
+      "name": "节点：用户管理 /system/users",
+      "parentId": "n_00000000000000000000000297",
+      "order": 7,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000306": {
+      "id": "n_00000000000000000000000306",
+      "type": "uiText",
+      "name": "节点：菜单管理 /system/menus",
+      "parentId": "n_00000000000000000000000297",
+      "order": 8,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    }
+  },
+  "details": [],
+  "links": {
+    "l_00000000000000000000000008": {
+      "id": "l_00000000000000000000000008",
+      "type": "reads",
+      "from": "n_00000000000000000000000005",
+      "to": "n_00000000000000000000000026",
+      "props": {},
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "l_00000000000000000000000009": {
+      "id": "l_00000000000000000000000009",
+      "type": "writes",
+      "from": "n_00000000000000000000000005",
+      "to": "n_00000000000000000000000026",
+      "props": {},
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    }
+  }
+}

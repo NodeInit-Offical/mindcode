@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "table",
+  "node": {
+    "id": "n_0000000000000000000000000K",
+    "type": "table",
+    "name": "收货流水",
+    "parentId": "n_0000000000000000000000000J",
+    "order": 0,
+    "fixed": false,
+    "props": {
+      "physicalName": "receipt_flow"
+    },
+    "meta": {
+      "code": "",
+      "status": "draft",
+      "version": "1.0",
+      "description": "每次到货验收生成一条收货记录。",
+      "tags": []
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  "nodes": {
+    "n_0000000000000000000000000Q": {
+      "id": "n_0000000000000000000000000Q",
+      "type": "column",
+      "name": "主键",
+      "parentId": "n_0000000000000000000000000K",
+      "order": 0,
+      "fixed": false,
+      "props": {
+        "name": "id",
+        "dataType": "bigint",
+        "primaryKey": true,
+        "nullable": false
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    "n_0000000000000000000000000R": {
+      "id": "n_0000000000000000000000000R",
+      "type": "column",
+      "name": "收货单号",
+      "parentId": "n_0000000000000000000000000K",
+      "order": 1,
+      "fixed": false,
+      "props": {
+        "name": "receipt_no",
+        "dataType": "varchar",
+        "length": 32,
+        "nullable": false
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    "n_0000000000000000000000000S": {
+      "id": "n_0000000000000000000000000S",
+      "type": "column",
+      "name": "供应商编码",
+      "parentId": "n_0000000000000000000000000K",
+      "order": 2,
+      "fixed": false,
+      "props": {
+        "name": "supplier_code",
+        "dataType": "varchar",
+        "length": 32,
+        "nullable": false
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    "n_0000000000000000000000000T": {
+      "id": "n_0000000000000000000000000T",
+      "type": "column",
+      "name": "到货时间",
+      "parentId": "n_0000000000000000000000000K",
+      "order": 3,
+      "fixed": false,
+      "props": {
+        "name": "received_at",
+        "dataType": "datetime",
+        "nullable": false
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    }
+  },
+  "details": [],
+  "links": {
+    "l_00000000000000000000000009": {
+      "id": "l_00000000000000000000000009",
+      "type": "fk",
+      "from": "n_0000000000000000000000000K",
+      "to": "n_0000000000000000000000000N",
+      "props": {
+        "fromColumns": [
+          "supplier_code"
+        ],
+        "toColumns": [
+          "supplier_code"
+        ]
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    }
+  }
+}

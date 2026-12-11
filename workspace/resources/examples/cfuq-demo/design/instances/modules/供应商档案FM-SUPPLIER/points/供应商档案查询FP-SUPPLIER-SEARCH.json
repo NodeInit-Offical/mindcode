@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "functionPoint",
+  "node": {
+    "id": "n_06H5152EX9MES5P0APT5ZPT1M0",
+    "type": "functionPoint",
+    "name": "供应商档案查询",
+    "parentId": "n_00000000000000000000000009",
+    "order": 0,
+    "fixed": false,
+    "props": {},
+    "meta": {
+      "code": "FP-SUPPLIER-SEARCH",
+      "status": "draft",
+      "version": "",
+      "description": "",
+      "tags": []
+    },
+    "createdAt": "2026-12-07T12:57:06.549Z",
+    "updatedAt": "2026-12-07T13:04:33.261Z"
+  },
+  "nodes": {
+    "n_06H5152EXD97ZY7SAPKV0YHAKM": {
+      "id": "n_06H5152EXD97ZY7SAPKV0YHAKM",
+      "type": "processingInput",
+      "name": "输入参数",
+      "parentId": "n_06H5152EXCK5BQ2J07XXK1057W",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "keyword: string（编码 / 名称 / 联系人）\nstatus: string（合作中 / 暂停 / 已终止，可选）\npage: number（默认 1）\npageSize: number（默认 20）",
+        "tags": []
+      },
+      "createdAt": "2026-12-07T12:57:06.549Z",
+      "updatedAt": "2026-12-07T13:04:33.261Z"
+    },
+    "n_06H5152EXEGMFM84PVAW89AD1R": {
+      "id": "n_06H5152EXEGMFM84PVAW89AD1R",
+      "type": "functionBrief",
+      "name": "简述",
+      "parentId": "n_06H5152EX9MES5P0APT5ZPT1M0",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "<简述>按供应商编码、名称或联系人查询供应商档案，返回合作状态、结算方式与资质有效期。",
+        "tags": []
+      },
+      "createdAt": "2026-12-07T12:57:06.549Z",
+      "updatedAt": "2026-12-09T07:19:11.693Z"
+    },
+    "n_06H516RZXP3QS2CTFMDRGWF3V8": {
+      "id": "n_06H516RZXP3QS2CTFMDRGWF3V8",
+      "type": "functionPointText",
+      "name": "<>输入不存在的供应商编码时返回空列表，并提示「未找到匹配的供应商」。",
+      "parentId": "n_06H5152EXEC9VAEE35300KNZQ8",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-07T13:04:33.261Z",
+      "updatedAt": "2026-12-09T07:18:46.571Z"
+    },
+    "n_06H59SK7ZS493JW0K2T6N7N20R": {
+      "id": "n_06H59SK7ZS493JW0K2T6N7N20R",
+      "type": "functionPointText",
+      "name": "param:TestDto<>",
+      "parentId": "n_06H5152EXD97ZY7SAPKV0YHAKM",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-08T09:05:15.792Z",
+      "updatedAt": "2026-12-09T07:18:31.570Z"
+    },
+    "n_06H5KAE95CEKKG0MTZ052ZXA8R": {
+      "id": "n_06H5KAE95CEKKG0MTZ052ZXA8R",
+      "type": "functionPointText",
+      "name": "123",
+      "parentId": "n_06H5152EXF3ZS5XF5WRTWQRZV8",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-09T07:17:09.041Z",
+      "updatedAt": "2026-12-09T07:17:09.041Z"
+    },
+    "n_06H5152EXEC9VAEE35300KNZQ8": {
+      "id": "n_06H5152EXEC9VAEE35300KNZQ8",
+      "type": "acceptanceCriteria",
+      "name": "验收标准",
+      "parentId": "n_06H5152EX9MES5P0APT5ZPT1M0",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-07T12:57:06.549Z",
+      "updatedAt": "2026-12-07T12:57:06.549Z"
+    },
+    "n_06H5152EXF3ZS5XF5WRTWQRZV8": {
+      "id": "n_06H5152EXF3ZS5XF5WRTWQRZV8",
+      "type": "processingOutput",
+      "name": "返回参数",
+      "parentId": "n_06H5152EXCK5BQ2J07XXK1057W",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "items: SupplierSummary[]\ntotal: number",
+        "tags": []
+      },
+      "createdAt": "2026-12-07T12:57:06.549Z",
+      "updatedAt": "2026-12-07T13:04:33.261Z"
+    },
+    "n_06H5KAC4T21PPAEPV5KEPYVJAW": {
+      "id": "n_06H5KAC4T21PPAEPV5KEPYVJAW",
+      "type": "functionPointText",
+      "name": "123",
+      "parentId": "n_06H5152EXD97ZY7SAPKV0YHAKM",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-09T07:16:51.552Z",
+      "updatedAt": "2026-12-09T07:16:51.552Z"
+    },
+    "n_06H5152EXCK5BQ2J07XXK1057W": {
+      "id": "n_06H5152EXCK5BQ2J07XXK1057W",
+      "type": "processingLogic",
+      "name": "处理逻辑",
+      "parentId": "n_06H5152EX9MES5P0APT5ZPT1M0",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-07T12:57:06.549Z",
+      "updatedAt": "2026-12-07T12:57:06.549Z"
+    },
+    "n_06H5152EXD9GGMX30SDT1586F8": {
+      "id": "n_06H5152EXD9GGMX30SDT1586F8",
+      "type": "processingStep",
+      "name": "处理步骤",
+      "parentId": "n_06H5152EXCK5BQ2J07XXK1057W",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "1. 归一化关键词并校验分页参数\n2. 按编码、名称与联系人模糊匹配\n3. 过滤合作状态并返回分页结果与总数",
+        "tags": []
+      },
+      "createdAt": "2026-12-07T12:57:06.549Z",
+      "updatedAt": "2026-12-07T13:04:33.261Z"
+    }
+  },
+  "details": [],
+  "links": {}
+}

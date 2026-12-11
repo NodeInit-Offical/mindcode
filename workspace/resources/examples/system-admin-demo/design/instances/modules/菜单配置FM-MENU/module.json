@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "module",
+  "node": {
+    "id": "n_00000000000000000000000004",
+    "type": "functionModule",
+    "name": "菜单配置",
+    "parentId": "n_instances",
+    "order": 3,
+    "fixed": false,
+    "props": {},
+    "meta": {
+      "code": "FM-MENU",
+      "status": "draft",
+      "version": "1.0",
+      "description": "维护后台导航菜单树、路由、权限标识、排序与可见状态。",
+      "tags": [
+        "功能模块",
+        "菜单"
+      ]
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z"
+  },
+  "nodes": {},
+  "details": [
+    {
+      "nodeId": "n_00000000000000000000000096",
+      "file": "instances/modules/菜单配置FM-MENU/points/菜单树查询FP-MENU-TREE.json"
+    },
+    {
+      "nodeId": "n_00000000000000000000000110",
+      "file": "instances/modules/菜单配置FM-MENU/points/新建菜单项FP-MENU-CREATE.json"
+    },
+    {
+      "nodeId": "n_00000000000000000000000124",
+      "file": "instances/modules/菜单配置FM-MENU/points/菜单项编辑FP-MENU-UPDATE.json"
+    },
+    {
+      "nodeId": "n_00000000000000000000000138",
+      "file": "instances/modules/菜单配置FM-MENU/points/移除选定菜单FP-MENU-DELETE.json"
+    }
+  ],
+  "links": {
+    "l_00000000000000000000000012": {
+      "id": "l_00000000000000000000000012",
+      "type": "crud",
+      "from": "n_00000000000000000000000004",
+      "to": "n_00000000000000000000000026",
+      "props": {},
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    }
+  }
+}

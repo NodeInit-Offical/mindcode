@@ -1,0 +1,57 @@
+{
+    "mode": "compared",
+    "checkedAt": "2026-12-07T13:49:09.315Z",
+    "environment": {
+        "platform": "win32",
+        "release": "10.0.26300",
+        "arch": "x64",
+        "electron": "45.6.0",
+        "window": "1280x800",
+        "view": "canvas-spike",
+        "nodeCount": 1000,
+        "edgeCount": 2000
+    },
+    "baseline": {
+        "recordedAt": "2026-12-04T07:26:27.769Z",
+        "measurements": {
+            "startupMs": 791,
+            "layoutMs": 2021,
+            "layoutMaxGapMs": 28,
+            "panFps": 55.7,
+            "panMaxGapMs": 134,
+            "zoomFps": 59.7,
+            "fitFps": 53.5,
+            "rssReadyMb": 544,
+            "rssFitMb": 641
+        }
+    },
+    "measurements": {
+        "startupMs": 696,
+        "layoutMs": 2027,
+        "layoutMaxGapMs": 25,
+        "panFps": 56.4,
+        "panMaxGapMs": 117,
+        "zoomFps": 60.2,
+        "fitFps": 53.3,
+        "rssReadyMb": 660,
+        "rssFitMb": 773
+    },
+    "limits": {
+        "startupMs": 1500,
+        "layoutMs": 3000,
+        "layoutMaxGapMs": 100,
+        "panFps": 44.6,
+        "panMaxGapMs": 200,
+        "zoomFps": 47.8,
+        "fitFps": 42.8,
+        "rssReadyMb": 653,
+        "rssFitMb": 769
+    },
+    "tolerance": 0.2,
+    "failures": [
+        "常规视口 RSS 660MB 达到 600MB 上限",
+        "常规视口 RSS 660MB 超过基线阈值 653MB",
+        "全览 RSS 773MB 超过基线阈值 769MB"
+    ],
+    "passed": false
+}

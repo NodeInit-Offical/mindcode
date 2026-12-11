@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "functionPoint",
+  "node": {
+    "id": "n_06H50QHST6XT1VHD0V6WYFVEAR",
+    "type": "functionPoint",
+    "name": "面料档案查询",
+    "parentId": "n_0000000000000000000000000B",
+    "order": 0,
+    "fixed": false,
+    "props": {},
+    "meta": {
+      "code": "FP-FABRIC-SEARCH",
+      "status": "draft",
+      "version": "",
+      "description": "",
+      "tags": []
+    },
+    "createdAt": "2026-12-07T11:58:02.209Z",
+    "updatedAt": "2026-12-07T12:30:22.275Z"
+  },
+  "nodes": {
+    "n_06H50QHST5Q83J2G82HSKBAT9R": {
+      "id": "n_06H50QHST5Q83J2G82HSKBAT9R",
+      "type": "functionBrief",
+      "name": "简述",
+      "parentId": "n_06H50QHST6XT1VHD0V6WYFVEAR",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "按面料编码、名称或纤维成分<简述>查询面料档案，返回克重、成分与供应商信息。",
+        "tags": []
+      },
+      "createdAt": "2026-12-07T11:58:02.209Z",
+      "updatedAt": "2026-12-08T01:20:56.815Z"
+    },
+    "n_06H50QHST7NDVTV77AJG84EH44": {
+      "id": "n_06H50QHST7NDVTV77AJG84EH44",
+      "type": "processingInput",
+      "name": "输入参数",
+      "parentId": "n_06H50QHST7J34FMSVPZCA3Q1X0",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "param:QueryDto",
+        "tags": []
+      },
+      "createdAt": "2026-12-07T11:58:02.209Z",
+      "updatedAt": "2026-12-08T01:19:16.702Z"
+    },
+    "n_06H50YYM8CEBXC7TXG7S1M3C8M": {
+      "id": "n_06H50YYM8CEBXC7TXG7S1M3C8M",
+      "type": "functionPointText",
+      "name": "输入不存在的面料编码时返回空列表，并提示「未找到匹配的面料」。",
+      "parentId": "n_06H50QHST5MJ574AJ6QS6023FW",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-07T12:30:22.275Z",
+      "updatedAt": "2026-12-07T12:30:22.275Z"
+    },
+    "n_06H56NRMWY41KAP09HE748VZEW": {
+      "id": "n_06H56NRMWY41KAP09HE748VZEW",
+      "type": "functionPointText",
+      "name": "新文本",
+      "parentId": "n_06H50QHST6EE653BDK97STDPRC",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-08T01:49:05.658Z",
+      "updatedAt": "2026-12-08T01:49:05.658Z"
+    },
+    "n_06H50QHST5MJ574AJ6QS6023FW": {
+      "id": "n_06H50QHST5MJ574AJ6QS6023FW",
+      "type": "acceptanceCriteria",
+      "name": "验收标准",
+      "parentId": "n_06H50QHST6XT1VHD0V6WYFVEAR",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-07T11:58:02.209Z",
+      "updatedAt": "2026-12-07T11:58:02.209Z"
+    },
+    "n_06H50QHST6EE653BDK97STDPRC": {
+      "id": "n_06H50QHST6EE653BDK97STDPRC",
+      "type": "processingOutput",
+      "name": "返回参数",
+      "parentId": "n_06H50QHST7J34FMSVPZCA3Q1X0",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "items: FabricSummary[]\ntotal: number",
+        "tags": []
+      },
+      "createdAt": "2026-12-07T11:58:02.209Z",
+      "updatedAt": "2026-12-07T12:30:22.275Z"
+    },
+    "n_06H515MPTR207DZM6R847V46GR": {
+      "id": "n_06H515MPTR207DZM6R847V46GR",
+      "type": "functionPointText",
+      "name": "支持按克重范围与纤维成分组合筛选，结果按面料编码升序排列。",
+      "parentId": "n_06H50QHST5MJ574AJ6QS6023FW",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-07T12:59:36.038Z",
+      "updatedAt": "2026-12-07T13:04:33.261Z"
+    },
+    "n_06H50QHST5K3285P1PZ62CF82W": {
+      "id": "n_06H50QHST5K3285P1PZ62CF82W",
+      "type": "processingStep",
+      "name": "处理步骤",
+      "parentId": "n_06H50QHST7J34FMSVPZCA3Q1X0",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-07T11:58:02.209Z",
+      "updatedAt": "2026-12-08T01:19:57.895Z"
+    },
+    "n_06H50QHST7J34FMSVPZCA3Q1X0": {
+      "id": "n_06H50QHST7J34FMSVPZCA3Q1X0",
+      "type": "processingLogic",
+      "name": "处理逻辑",
+      "parentId": "n_06H50QHST6XT1VHD0V6WYFVEAR",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-07T11:58:02.209Z",
+      "updatedAt": "2026-12-07T11:58:02.209Z"
+    },
+    "n_06H56NQBY349VPYCV68KJT298C": {
+      "id": "n_06H56NQBY349VPYCV68KJT298C",
+      "type": "functionPointText",
+      "name": "新文本",
+      "parentId": "n_06H50QHST5MJ574AJ6QS6023FW",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-08T01:48:55.171Z",
+      "updatedAt": "2026-12-08T01:48:55.171Z"
+    }
+  },
+  "details": [],
+  "links": {}
+}

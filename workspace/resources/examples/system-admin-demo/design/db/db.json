@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "database",
+  "branch": {
+    "id": "n_db",
+    "type": "dbModel",
+    "name": "库表模型",
+    "parentId": "n_root",
+    "order": 2,
+    "fixed": true,
+    "props": {},
+    "meta": {
+      "code": "",
+      "status": "draft",
+      "version": "1.0",
+      "description": "",
+      "tags": []
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z"
+  },
+  "nodes": {},
+  "details": [
+    {
+      "nodeId": "n_00000000000000000000000006",
+      "file": "db/系统库system_admin/database.json"
+    }
+  ],
+  "links": {}
+}

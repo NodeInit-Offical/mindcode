@@ -1,0 +1,48 @@
+# 依赖与构建产物
+node_modules/
+out/
+dist/
+release/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+*.tsbuildinfo
+
+# 本地运行数据（仓库根被当作 MindCode 工作区时）
+/sessions/
+/artifacts/
+/design/history/
+/.mindcode/
+/.trash/
+
+# 本地运行数据（代码根被当作 MindCode 工作区时）
+workspace/sessions/
+workspace/artifacts/
+workspace/design/history/
+workspace/.mindcode/
+workspace/.trash/
+
+# 示例工作区的运行数据：只保留 design 示例内容
+workspace/resources/examples/*/sessions/
+workspace/resources/examples/*/artifacts/
+workspace/resources/examples/*/design/history/
+workspace/resources/examples/*/.mindcode/
+
+# 日志与系统文件
+*.log
+*.local
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 本地环境与密钥
+.env
+.env.*
+!.env.example
+*.pem
+!workspace/tests/fixtures/tls/*.pem
+*.key
+!workspace/tests/fixtures/tls/*.key
+*.pfx
+*.p12

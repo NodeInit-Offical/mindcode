@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "ui",
+  "node": {
+    "id": "n_0000000000000000000000000C",
+    "type": "ui",
+    "name": "面料目录界面",
+    "parentId": "n_instances",
+    "order": 9,
+    "fixed": false,
+    "props": {
+      "route": "/master/fabrics"
+    },
+    "meta": {
+      "code": "UI-FABRIC",
+      "status": "draft",
+      "version": "1.0",
+      "description": "搜索、查看与维护面料档案。",
+      "tags": [
+        "界面"
+      ]
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-07T12:30:22.275Z"
+  },
+  "nodes": {},
+  "details": [],
+  "links": {
+    "l_00000000000000000000000007": {
+      "id": "l_00000000000000000000000007",
+      "type": "reads",
+      "from": "n_0000000000000000000000000C",
+      "to": "n_0000000000000000000000000P",
+      "props": {},
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    }
+  }
+}

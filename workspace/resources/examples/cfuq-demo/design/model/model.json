@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "function",
+  "branch": {
+    "id": "n_func",
+    "type": "functionModel",
+    "name": "功能模型",
+    "parentId": "n_root",
+    "order": 0,
+    "fixed": true,
+    "props": {},
+    "meta": {
+      "code": "",
+      "status": "draft",
+      "version": "1.0",
+      "description": "",
+      "tags": []
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  "nodes": {
+    "n_00000000000000000000000001": {
+      "id": "n_00000000000000000000000001",
+      "type": "functionGroup",
+      "name": "仓储作业",
+      "parentId": "n_func",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "FG-WAREHOUSE",
+        "status": "draft",
+        "version": "1.0",
+        "description": "收货、拣配与盘点等日常仓储作业。",
+        "tags": [
+          "仓储"
+        ]
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    "n_20000000000000000000000001": {
+      "id": "n_20000000000000000000000001",
+      "type": "functionModuleRef",
+      "name": "到货验收",
+      "parentId": "n_00000000000000000000000001",
+      "order": 0,
+      "fixed": false,
+      "props": {
+        "instanceId": "n_00000000000000000000000002"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_20000000000000000000000007": {
+      "id": "n_20000000000000000000000007",
+      "type": "functionModuleRef",
+      "name": "供应商档案",
+      "parentId": "n_00000000000000000000000008",
+      "order": 0,
+      "fixed": false,
+      "props": {
+        "instanceId": "n_00000000000000000000000009"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_20000000000000000000000009": {
+      "id": "n_20000000000000000000000009",
+      "type": "functionModuleRef",
+      "name": "面料档案",
+      "parentId": "n_06H50Q4S6NGN7DAQP4EY8DBSQC",
+      "order": 0,
+      "fixed": false,
+      "props": {
+        "instanceId": "n_0000000000000000000000000B"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000008": {
+      "id": "n_00000000000000000000000008",
+      "type": "functionGroup",
+      "name": "基础资料",
+      "parentId": "n_func",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "FG-MASTER",
+        "status": "draft",
+        "version": "1.0",
+        "description": "供应商与面料等主数据维护。",
+        "tags": [
+          "主数据"
+        ]
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    "n_20000000000000000000000002": {
+      "id": "n_20000000000000000000000002",
+      "type": "functionModuleRef",
+      "name": "订单拣配",
+      "parentId": "n_00000000000000000000000001",
+      "order": 1,
+      "fixed": false,
+      "props": {
+        "instanceId": "n_00000000000000000000000004"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_20000000000000000000000008": {
+      "id": "n_20000000000000000000000008",
+      "type": "uiRef",
+      "name": "供应商名册界面",
+      "parentId": "n_00000000000000000000000008",
+      "order": 1,
+      "fixed": false,
+      "props": {
+        "instanceId": "n_0000000000000000000000000A"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_20000000000000000000000010": {
+      "id": "n_20000000000000000000000010",
+      "type": "uiRef",
+      "name": "面料目录界面",
+      "parentId": "n_06H50Q4S6NGN7DAQP4EY8DBSQC",
+      "order": 1,
+      "fixed": false,
+      "props": {
+        "instanceId": "n_0000000000000000000000000C"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_06H50Q4S6NGN7DAQP4EY8DBSQC": {
+      "id": "n_06H50Q4S6NGN7DAQP4EY8DBSQC",
+      "type": "functionGroup",
+      "name": "面料档案管理",
+      "parentId": "n_00000000000000000000000008",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-07T11:56:15.561Z",
+      "updatedAt": "2026-12-07T12:30:22.275Z"
+    },
+    "n_20000000000000000000000003": {
+      "id": "n_20000000000000000000000003",
+      "type": "functionModuleRef",
+      "name": "周期盘点",
+      "parentId": "n_00000000000000000000000001",
+      "order": 2,
+      "fixed": false,
+      "props": {
+        "instanceId": "n_00000000000000000000000006"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_20000000000000000000000004": {
+      "id": "n_20000000000000000000000004",
+      "type": "uiRef",
+      "name": "收货入库界面",
+      "parentId": "n_00000000000000000000000001",
+      "order": 3,
+      "fixed": false,
+      "props": {
+        "instanceId": "n_00000000000000000000000003"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_20000000000000000000000005": {
+      "id": "n_20000000000000000000000005",
+      "type": "uiRef",
+      "name": "发运出库界面",
+      "parentId": "n_00000000000000000000000001",
+      "order": 4,
+      "fixed": false,
+      "props": {
+        "instanceId": "n_00000000000000000000000005"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_20000000000000000000000006": {
+      "id": "n_20000000000000000000000006",
+      "type": "uiRef",
+      "name": "库存盘点界面",
+      "parentId": "n_00000000000000000000000001",
+      "order": 5,
+      "fixed": false,
+      "props": {
+        "instanceId": "n_00000000000000000000000007"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    }
+  },
+  "details": [],
+  "links": {}
+}

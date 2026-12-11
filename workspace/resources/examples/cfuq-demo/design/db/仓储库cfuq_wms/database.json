@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "database",
+  "node": {
+    "id": "n_0000000000000000000000000J",
+    "type": "database",
+    "name": "仓储库",
+    "parentId": "n_db",
+    "order": 0,
+    "fixed": false,
+    "props": {
+      "dbms": "MySQL 8.0",
+      "code": "cfuq_wms",
+      "charset": "utf8mb4"
+    },
+    "meta": {
+      "code": "DB-WMS",
+      "status": "draft",
+      "version": "1.0",
+      "description": "示例仓储业务库，仅用于设计演示。",
+      "tags": [
+        "数据库"
+      ]
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  "nodes": {},
+  "details": [
+    {
+      "nodeId": "n_0000000000000000000000000K",
+      "file": "db/仓储库cfuq_wms/收货流水receipt_flow.json"
+    },
+    {
+      "nodeId": "n_0000000000000000000000001E",
+      "file": "db/仓储库cfuq_wms/发运明细shipment_detail.json"
+    },
+    {
+      "nodeId": "n_0000000000000000000000000M",
+      "file": "db/仓储库cfuq_wms/库存快照stock_snapshot.json"
+    },
+    {
+      "nodeId": "n_0000000000000000000000000N",
+      "file": "db/仓储库cfuq_wms/供应商supplier.json"
+    },
+    {
+      "nodeId": "n_0000000000000000000000000P",
+      "file": "db/仓储库cfuq_wms/面料fabric.json"
+    }
+  ],
+  "links": {}
+}

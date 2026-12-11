@@ -1,0 +1,36 @@
+node_modules/
+out/
+dist/
+release/
+test-results/
+playwright-report/
+blob-report/
+coverage/
+*.tsbuildinfo
+
+# 本地运行数据（仅代码根这一层，避免误伤 src/**/sessions 等源码目录）
+/.trash/
+/.mindcode/
+/sessions/
+/artifacts/
+/design/history/
+
+# 示例工作区的运行数据：只保留 design 示例内容
+resources/examples/*/sessions/
+resources/examples/*/artifacts/
+resources/examples/*/design/history/
+resources/examples/*/.mindcode/
+
+# 日志与系统文件
+*.log
+*.local
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 本地环境与密钥（测试用 TLS 证书除外）
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "module",
+  "node": {
+    "id": "n_00000000000000000000000006",
+    "type": "functionModule",
+    "name": "周期盘点",
+    "parentId": "n_instances",
+    "order": 4,
+    "fixed": false,
+    "props": {},
+    "meta": {
+      "code": "FM-STOCKTAKE",
+      "status": "draft",
+      "version": "1.0",
+      "description": "按仓位生成盘点任务，登记实盘数量并形成库存快照。",
+      "tags": [
+        "盘点"
+      ]
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  "nodes": {},
+  "details": [],
+  "links": {
+    "l_20000000000000000000000018": {
+      "id": "l_20000000000000000000000018",
+      "type": "crud",
+      "from": "n_00000000000000000000000006",
+      "to": "n_0000000000000000000000000M",
+      "props": {
+        "create": true,
+        "read": true,
+        "update": true,
+        "delete": false
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    }
+  }
+}

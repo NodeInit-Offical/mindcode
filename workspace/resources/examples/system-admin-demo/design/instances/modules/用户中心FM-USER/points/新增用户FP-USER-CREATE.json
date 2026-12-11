@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "functionPoint",
+  "node": {
+    "id": "n_00000000000000000000000037",
+    "type": "functionPoint",
+    "name": "新增用户",
+    "parentId": "n_00000000000000000000000001",
+    "order": 0,
+    "fixed": false,
+    "props": {},
+    "meta": {
+      "code": "FP-USER-CREATE",
+      "status": "draft",
+      "version": "1.0",
+      "description": "创建可登录的系统账号，并绑定角色。",
+      "tags": [
+        "功能点"
+      ]
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z"
+  },
+  "nodes": {
+    "n_00000000000000000000000038": {
+      "id": "n_00000000000000000000000038",
+      "type": "functionBrief",
+      "name": "简述",
+      "parentId": "n_00000000000000000000000037",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "管理员在账号清单页点击「新建账号」，填写用户名、姓名、角色与初始密码，保存后生成可登录的账号。",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000040": {
+      "id": "n_00000000000000000000000040",
+      "type": "functionPointText",
+      "name": "用户名在系统内唯一，长度 3–32，仅允许字母、数字与下划线。",
+      "parentId": "n_00000000000000000000000039",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000044": {
+      "id": "n_00000000000000000000000044",
+      "type": "processingInput",
+      "name": "输入参数",
+      "parentId": "n_00000000000000000000000043",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "creatorId: long\nform: UserCreateForm",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000047": {
+      "id": "n_00000000000000000000000047",
+      "type": "functionPointText",
+      "name": "校验操作者具备「用户新增」权限。",
+      "parentId": "n_00000000000000000000000046",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_06H5XZRNT62T9AKP292P0JF9MG": {
+      "id": "n_06H5XZRNT62T9AKP292P0JF9MG",
+      "type": "functionPointText",
+      "name": "CfuqPolinkDto",
+      "parentId": "n_00000000000000000000000045",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T08:08:25.322Z",
+      "updatedAt": "2026-12-10T08:08:40.281Z"
+    },
+    "n_00000000000000000000000039": {
+      "id": "n_00000000000000000000000039",
+      "type": "acceptanceCriteria",
+      "name": "验收标准",
+      "parentId": "n_00000000000000000000000037",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000041": {
+      "id": "n_00000000000000000000000041",
+      "type": "functionPointText",
+      "name": "初始密码至少 8 位并同时包含字母与数字，保存时写入 BCrypt 摘要，不回显明文。",
+      "parentId": "n_00000000000000000000000039",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000045": {
+      "id": "n_00000000000000000000000045",
+      "type": "processingOutput",
+      "name": "返回参数",
+      "parentId": "n_00000000000000000000000043",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "userId: long\ncreatedAt: datetime",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000048": {
+      "id": "n_00000000000000000000000048",
+      "type": "functionPointText",
+      "name": "按用户名查询 sys_user，已存在时返回 E_USERNAME_EXISTS。",
+      "parentId": "n_00000000000000000000000046",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000042": {
+      "id": "n_00000000000000000000000042",
+      "type": "functionPointText",
+      "name": "创建成功后返回用户 ID，并在账号清单中显示新账号。",
+      "parentId": "n_00000000000000000000000039",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000043": {
+      "id": "n_00000000000000000000000043",
+      "type": "processingLogic",
+      "name": "处理逻辑",
+      "parentId": "n_00000000000000000000000037",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000046": {
+      "id": "n_00000000000000000000000046",
+      "type": "processingStep",
+      "name": "处理步骤",
+      "parentId": "n_00000000000000000000000043",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000049": {
+      "id": "n_00000000000000000000000049",
+      "type": "functionPointText",
+      "name": "校验角色存在且状态为启用。",
+      "parentId": "n_00000000000000000000000046",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000050": {
+      "id": "n_00000000000000000000000050",
+      "type": "functionPointText",
+      "name": "生成密码摘要写入 sys_user，同时写入角色归属。",
+      "parentId": "n_00000000000000000000000046",
+      "order": 3,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_00000000000000000000000051": {
+      "id": "n_00000000000000000000000051",
+      "type": "functionPointText",
+      "name": "返回新用户 ID 并记录操作日志。",
+      "parentId": "n_00000000000000000000000046",
+      "order": 4,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_06H5XZBKNA4GTBYGQRNB5EK14R": {
+      "id": "n_06H5XZBKNA4GTBYGQRNB5EK14R",
+      "type": "functionPointText",
+      "name": "新文本",
+      "parentId": "n_00000000000000000000000046",
+      "order": 5,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T08:06:38.268Z",
+      "updatedAt": "2026-12-10T08:06:38.268Z"
+    }
+  },
+  "details": [],
+  "links": {}
+}

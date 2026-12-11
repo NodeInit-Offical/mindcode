@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "module",
+  "node": {
+    "id": "n_0000000000000000000000000B",
+    "type": "functionModule",
+    "name": "面料档案",
+    "parentId": "n_instances",
+    "order": 8,
+    "fixed": false,
+    "props": {},
+    "meta": {
+      "code": "FM-FABRIC",
+      "status": "draft",
+      "version": "1.0",
+      "description": "维护面料编码、名称、成分与克重。",
+      "tags": [
+        "主数据"
+      ]
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-07T12:30:22.275Z"
+  },
+  "nodes": {},
+  "details": [
+    {
+      "nodeId": "n_06H50QHST6XT1VHD0V6WYFVEAR",
+      "file": "instances/modules/面料档案FM-FABRIC/points/面料档案查询FP-FABRIC-SEARCH.json"
+    },
+    {
+      "nodeId": "n_06H56NXKT8T2WZA7PF43NA3X4C",
+      "file": "instances/modules/面料档案FM-FABRIC/points/新功能点2FP-NEW-2.json"
+    }
+  ],
+  "links": {
+    "l_20000000000000000000000020": {
+      "id": "l_20000000000000000000000020",
+      "type": "crud",
+      "from": "n_0000000000000000000000000B",
+      "to": "n_0000000000000000000000000P",
+      "props": {
+        "create": true,
+        "read": true,
+        "update": true,
+        "delete": false
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    }
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 3,
+  "storageVersion": 2,
+  "kind": "entry",
+  "branch": {
+    "id": "n_entry",
+    "type": "entryModel",
+    "name": "入口模型",
+    "parentId": "n_root",
+    "order": 1,
+    "fixed": true,
+    "props": {},
+    "meta": {
+      "code": "",
+      "status": "draft",
+      "version": "1.0",
+      "description": "",
+      "tags": []
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  "nodes": {
+    "n_0000000000000000000000000D": {
+      "id": "n_0000000000000000000000000D",
+      "type": "entryGroup",
+      "name": "收货登记",
+      "parentId": "n_entry",
+      "order": 0,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "仓管员进入收货作业的默认入口。",
+        "tags": [
+          "入口"
+        ]
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    "n_20000000000000000000000011": {
+      "id": "n_20000000000000000000000011",
+      "type": "uiRef",
+      "name": "收货入库界面",
+      "parentId": "n_0000000000000000000000000D",
+      "order": 0,
+      "fixed": false,
+      "props": {
+        "instanceId": "n_00000000000000000000000003"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_20000000000000000000000012": {
+      "id": "n_20000000000000000000000012",
+      "type": "uiRef",
+      "name": "发运出库界面",
+      "parentId": "n_0000000000000000000000000E",
+      "order": 0,
+      "fixed": false,
+      "props": {
+        "instanceId": "n_00000000000000000000000005"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_20000000000000000000000013": {
+      "id": "n_20000000000000000000000013",
+      "type": "uiRef",
+      "name": "库存盘点界面",
+      "parentId": "n_0000000000000000000000000F",
+      "order": 0,
+      "fixed": false,
+      "props": {
+        "instanceId": "n_00000000000000000000000007"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_20000000000000000000000014": {
+      "id": "n_20000000000000000000000014",
+      "type": "uiRef",
+      "name": "供应商名册界面",
+      "parentId": "n_0000000000000000000000000G",
+      "order": 0,
+      "fixed": false,
+      "props": {
+        "instanceId": "n_0000000000000000000000000A"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_20000000000000000000000015": {
+      "id": "n_20000000000000000000000015",
+      "type": "uiRef",
+      "name": "面料目录界面",
+      "parentId": "n_0000000000000000000000000H",
+      "order": 0,
+      "fixed": false,
+      "props": {
+        "instanceId": "n_0000000000000000000000000C"
+      },
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "",
+        "tags": []
+      },
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    "n_0000000000000000000000000E": {
+      "id": "n_0000000000000000000000000E",
+      "type": "entryGroup",
+      "name": "拣货发运",
+      "parentId": "n_entry",
+      "order": 1,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "拣货员进入出库作业的入口。",
+        "tags": [
+          "入口"
+        ]
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    "n_0000000000000000000000000F": {
+      "id": "n_0000000000000000000000000F",
+      "type": "entryGroup",
+      "name": "月度盘点",
+      "parentId": "n_entry",
+      "order": 2,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "盘点任务入口。",
+        "tags": [
+          "入口"
+        ]
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    "n_0000000000000000000000000G": {
+      "id": "n_0000000000000000000000000G",
+      "type": "entryGroup",
+      "name": "供应商名册",
+      "parentId": "n_entry",
+      "order": 3,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "主数据维护人员进入供应商档案的入口。",
+        "tags": [
+          "入口"
+        ]
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    "n_0000000000000000000000000H": {
+      "id": "n_0000000000000000000000000H",
+      "type": "entryGroup",
+      "name": "面料目录",
+      "parentId": "n_entry",
+      "order": 4,
+      "fixed": false,
+      "props": {},
+      "meta": {
+        "code": "",
+        "status": "draft",
+        "version": "1.0",
+        "description": "主数据维护人员进入面料档案的入口。",
+        "tags": [
+          "入口"
+        ]
+      },
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    }
+  },
+  "details": [],
+  "links": {}
+}
