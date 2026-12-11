@@ -9,7 +9,12 @@ import type {
     MapValidationReport,
     MapWriteScope,
 } from "../../../design/types";
-import { type MapImportView, type MapPatchView, unwrapIpcResult } from "../../../shared/ipc";
+import {
+    type MapImportView,
+    type MapPatchView,
+    type MapRevisionSummaryView,
+    unwrapIpcResult,
+} from "../../../shared/ipc";
 import { sameWorkspacePath, toShellError } from "../shell/errors";
 import { type MapViewId, isMapDetailRootType } from "./map-graph";
 
@@ -21,10 +26,25 @@ export interface MapUiNoticeUndo {
     label: string;
 }
 
+export interface MapUiNoticeConfirm {
+    action: "undo" | "redo";
+    label: string;
+}
+
 export interface MapUiNotice {
     tone: "success" | "warning" | "danger" | "info";
     message: string;
     undo?: MapUiNoticeUndo;
+    /** 外部修改后撤销/重做需要二次确认。 */
+    confirm?: MapUiNoticeConfirm;
+}
+
+/** 渲染进程撤销栈条目：记录写入前后 revision，恢复时生成新的 revision。 */
+export interface MapUndoEntry {
+    beforeRevision: number;
+    afterRevision: number;
+    label: string;
+    actor: "user" | "agent" | "system";
 }
 
 export interface MapUiLocate {
@@ -127,6 +147,14 @@ export interface MapUiState {
     reviewOpen: boolean;
     /** AI 补丁审阅期间的总图预览；应用/拒绝后清空。 */
     patchPreview: MapPatchPreviewState | null;
+    /** 本地总图写入的撤销/重做栈；外部修改后标记 stale 并需确认。 */
+    undoStack: MapUndoEntry[];
+    redoStack: MapUndoEntry[];
+    undoStale: boolean;
+    historyOpen: boolean;
+    historyItems: MapRevisionSummaryView[];
+    historyLoading: boolean;
+    historyError: { code: string; message: string } | null;
 }
 
 const initialState: MapUiState = {
@@ -155,11 +183,19 @@ const initialState: MapUiState = {
     exportOpen: false,
     reviewOpen: false,
     patchPreview: null,
+    undoStack: [],
+    redoStack: [],
+    undoStale: false,
+    historyOpen: false,
+    historyItems: [],
+    historyLoading: false,
+    historyError: null,
 };
 
 let state: MapUiState = initialState;
 const listeners = new Set<() => void>();
 let loadSequence = 0;
+let historySequence = 0;
 let locateNonce = 0;
 let renameNonce = 0;
 let inlineEditNonce = 0;
@@ -283,6 +319,16 @@ function requireMapApi() {
     return api;
 }
 
+const MAX_UNDO_STACK = 100;
+
+function appendUndoEntry(entry: MapUndoEntry): void {
+    emit({
+        undoStack: [...state.undoStack.slice(-(MAX_UNDO_STACK - 1)), entry],
+        redoStack: [],
+        undoStale: false,
+    });
+}
+
 function patchUiState(
     result: MapPatchView,
     notice: MapUiNotice,
@@ -367,6 +413,84 @@ function openLeafPreviewInternal(nodeId: string, allowDetailRoots = false): void
         nodeMenu: null,
         nodeDialog: null,
     });
+}
+
+async function restoreUndoEntry(
+    entry: MapUndoEntry,
+    workspacePath: string,
+    options: { popStack: boolean },
+): Promise<void> {
+    emit({ applying: true });
+    try {
+        const result = unwrapIpcResult(
+            await requireMapApi().restore({ workspacePath, revision: entry.beforeRevision }),
+        );
+        emit(
+            patchUiState(
+                result,
+                { tone: "success", message: `已撤销「${entry.label}」 · rev ${result.revision}` },
+                state.selectedId,
+            ),
+        );
+        emit({
+            ...(options.popStack ? { undoStack: state.undoStack.slice(0, -1) } : {}),
+            redoStack: [
+                ...state.redoStack.slice(-(MAX_UNDO_STACK - 1)),
+                {
+                    beforeRevision: result.revision,
+                    afterRevision: entry.afterRevision,
+                    label: entry.label,
+                    actor: entry.actor,
+                },
+            ],
+            undoStale: false,
+        });
+    } catch (caught) {
+        const error = toShellError(caught);
+        emit({
+            notice: { tone: "danger", message: `${error.code}: ${error.message}` },
+            ...(error.code === "E_MAP_CONFLICT" ? { reloadToken: state.reloadToken + 1 } : {}),
+        });
+        throw caught;
+    } finally {
+        emit({ applying: false });
+    }
+}
+
+async function restoreRedoEntry(entry: MapUndoEntry, workspacePath: string): Promise<void> {
+    emit({ applying: true });
+    try {
+        const result = unwrapIpcResult(await requireMapApi().restore({ workspacePath, revision: entry.afterRevision }));
+        emit(
+            patchUiState(
+                result,
+                { tone: "success", message: `已重做「${entry.label}」 · rev ${result.revision}` },
+                state.selectedId,
+            ),
+        );
+        emit({
+            redoStack: state.redoStack.slice(0, -1),
+            undoStack: [
+                ...state.undoStack.slice(-(MAX_UNDO_STACK - 1)),
+                {
+                    beforeRevision: entry.beforeRevision,
+                    afterRevision: result.revision,
+                    label: entry.label,
+                    actor: entry.actor,
+                },
+            ],
+            undoStale: false,
+        });
+    } catch (caught) {
+        const error = toShellError(caught);
+        emit({
+            notice: { tone: "danger", message: `${error.code}: ${error.message}` },
+            ...(error.code === "E_MAP_CONFLICT" ? { reloadToken: state.reloadToken + 1 } : {}),
+        });
+        throw caught;
+    } finally {
+        emit({ applying: false });
+    }
 }
 
 export const mapUiActions = {
@@ -806,6 +930,7 @@ export const mapUiActions = {
                 }),
             );
             const baseMessage = options.notice ?? "已保存";
+            const label = options.notice ?? message ?? "本次修改";
             const notice: MapUiNotice = {
                 tone: "success",
                 message: `${baseMessage} · rev ${result.revision}`,
@@ -814,6 +939,12 @@ export const mapUiActions = {
                     : {}),
             };
             emit(patchUiState(result, notice, options.selectId));
+            appendUndoEntry({
+                beforeRevision,
+                afterRevision: result.revision,
+                label,
+                actor: result.actor,
+            });
             return result;
         } catch (caught) {
             const error = toShellError(caught);
@@ -837,19 +968,151 @@ export const mapUiActions = {
         if (state.readOnly) {
             throw new Error("当前工作区只读，不能撤销总图修改");
         }
-        emit({ applying: true });
+        const top = state.undoStack[state.undoStack.length - 1];
+        const matchesTop = top !== undefined && top.beforeRevision === undo.revision && top.label === undo.label;
+        if (matchesTop) {
+            await mapUiActions.undo();
+            return;
+        }
+        await restoreUndoEntry(
+            {
+                beforeRevision: undo.revision,
+                afterRevision: state.document?.revision ?? undo.revision,
+                label: undo.label,
+                actor: "user",
+            },
+            workspacePath,
+            { popStack: false },
+        );
+    },
+
+    /** 撤销最近一次本地总图写入；外部修改后先提示确认。 */
+    async undo(options: { force?: boolean } = {}): Promise<void> {
+        if (state.readOnly) {
+            throw new Error("当前工作区只读，不能撤销总图修改");
+        }
+        const workspacePath = state.workspacePath;
+        const entry = state.undoStack[state.undoStack.length - 1];
+        if (!workspacePath || !entry) {
+            emit({ notice: { tone: "info", message: "没有可撤销的总图修改" } });
+            return;
+        }
+        if (state.undoStale && !options.force) {
+            emit({
+                notice: {
+                    tone: "warning",
+                    message: "总图已被外部修改，撤销可能覆盖外部修改。",
+                    confirm: { action: "undo", label: entry.label },
+                },
+            });
+            return;
+        }
+        await restoreUndoEntry(entry, workspacePath, { popStack: true });
+    },
+
+    /** 重做最近一次撤销；外部修改后先提示确认。 */
+    async redo(options: { force?: boolean } = {}): Promise<void> {
+        if (state.readOnly) {
+            throw new Error("当前工作区只读，不能重做总图修改");
+        }
+        const workspacePath = state.workspacePath;
+        const entry = state.redoStack[state.redoStack.length - 1];
+        if (!workspacePath || !entry) {
+            emit({ notice: { tone: "info", message: "没有可重做的总图修改" } });
+            return;
+        }
+        if (state.undoStale && !options.force) {
+            emit({
+                notice: {
+                    tone: "warning",
+                    message: "总图已被外部修改，重做可能覆盖外部修改。",
+                    confirm: { action: "redo", label: entry.label },
+                },
+            });
+            return;
+        }
+        await restoreRedoEntry(entry, workspacePath);
+    },
+
+    /** 外部修改到达时保留撤销栈，但要求下一次撤销/重做先确认。 */
+    markUndoStale(): void {
+        if (!state.undoStale && (state.undoStack.length > 0 || state.redoStack.length > 0)) {
+            emit({ undoStale: true });
+        }
+    },
+
+    async openHistory(): Promise<void> {
+        const workspacePath = state.workspacePath;
+        if (!workspacePath) {
+            return;
+        }
+        const sequence = ++historySequence;
+        emit({ historyOpen: true, historyLoading: true, historyError: null });
         try {
-            const result = unwrapIpcResult(await requireMapApi().restore({ workspacePath, revision: undo.revision }));
-            emit(
-                patchUiState(
+            const items = unwrapIpcResult(await requireMapApi().history({ workspacePath, limit: 50 }));
+            if (sequence !== historySequence) {
+                return;
+            }
+            emit({ historyItems: items, historyLoading: false });
+        } catch (caught) {
+            if (sequence !== historySequence) {
+                return;
+            }
+            const error = toShellError(caught);
+            emit({
+                historyLoading: false,
+                historyItems: [],
+                historyError: { code: error.code, message: error.message },
+            });
+        }
+    },
+
+    closeHistory(): void {
+        historySequence += 1;
+        if (state.historyOpen || state.historyError) {
+            emit({ historyOpen: false, historyLoading: false, historyError: null });
+        }
+    },
+
+    /** 从 revision 抽屉恢复任意历史版本；恢复生成新的 revision。 */
+    async restoreRevision(revision: number): Promise<void> {
+        if (state.readOnly) {
+            throw new Error("当前工作区只读，不能恢复历史版本");
+        }
+        const workspacePath = state.workspacePath;
+        const document = state.document;
+        if (!workspacePath || !document) {
+            throw new Error("总图尚未加载");
+        }
+        if (revision === document.revision) {
+            emit({ historyOpen: false, historyError: null });
+            return;
+        }
+        const beforeRevision = document.revision;
+        emit({ applying: true, historyError: null });
+        try {
+            const result = unwrapIpcResult(await requireMapApi().restore({ workspacePath, revision }));
+            emit({
+                ...patchUiState(
                     result,
-                    { tone: "success", message: `已撤销「${undo.label}」 · rev ${result.revision}` },
+                    { tone: "success", message: `已恢复到 rev ${revision} · 当前 rev ${result.revision}` },
                     state.selectedId,
                 ),
-            );
+                historyOpen: false,
+                historyLoading: false,
+            });
+            appendUndoEntry({
+                beforeRevision,
+                afterRevision: result.revision,
+                label: `恢复 rev ${revision}`,
+                actor: result.actor,
+            });
         } catch (caught) {
             const error = toShellError(caught);
-            emit({ notice: { tone: "danger", message: `${error.code}: ${error.message}` } });
+            emit({
+                notice: { tone: "danger", message: `${error.code}: ${error.message}` },
+                historyError: { code: error.code, message: error.message },
+            });
             throw caught;
         } finally {
             emit({ applying: false });

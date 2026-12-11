@@ -27,6 +27,7 @@ import {
     CheckCircle2,
     Database,
     Download,
+    History,
     LoaderCircle,
     LocateFixed,
     Map as MapIcon,
@@ -45,6 +46,7 @@ import type { MapEvent } from "../../../shared/ipc";
 import { sameWorkspacePath, toShellError } from "../shell/errors";
 import { MapErView } from "./MapErView";
 import { MapExportCenter } from "./MapExportCenter";
+import { MapHistoryDrawer } from "./MapHistoryDrawer";
 import { MapLeafDetail } from "./MapLeafDetail";
 import { MapNodeActions } from "./MapNodeActions";
 import { MapReviewCenter } from "./MapReviewCenter";
@@ -810,10 +812,12 @@ function MapCanvasInner({ workspacePath, readOnlyHint = false }: MapCanvasProps)
                 if (event.revision !== null && event.revision === currentRevision) {
                     return;
                 }
+                mapUiActions.markUndoStale();
                 mapUiActions.reload();
                 return;
             }
             if (event.type === "reloaded" && event.revision !== currentRevision) {
+                mapUiActions.markUndoStale();
                 mapUiActions.reload();
             }
         });
@@ -1124,6 +1128,18 @@ function MapCanvasInner({ workspacePath, readOnlyHint = false }: MapCanvasProps)
                     event.preventDefault();
                     search.focus();
                     search.select();
+                }
+                return;
+            }
+            if (mod && !event.altKey && event.key.toLowerCase() === "z") {
+                if (isTypingTarget(event.target) || window.document.querySelector('[role="dialog"]')) {
+                    return;
+                }
+                event.preventDefault();
+                if (event.shiftKey) {
+                    void mapUiActions.redo().catch(() => undefined);
+                } else {
+                    void mapUiActions.undo().catch(() => undefined);
                 }
                 return;
             }
@@ -1487,6 +1503,16 @@ function MapCanvasInner({ workspacePath, readOnlyHint = false }: MapCanvasProps)
                         <Download size={13} aria-hidden="true" />
                         导出
                     </button>
+                    <button
+                        type="button"
+                        className="mc-button mc-button--ghost mc-mapcanvas__history"
+                        onClick={() => void mapUiActions.openHistory()}
+                        data-testid="map-history-open"
+                        title="查看历史版本；恢复会生成新的 revision"
+                    >
+                        <History size={13} aria-hidden="true" />
+                        历史
+                    </button>
                     <span className="mc-mapcanvas__revision">
                         rev {ui.document?.revision ?? "—"} · {graph?.stats.visibleNodes ?? 0} 节点
                     </span>
@@ -1709,6 +1735,25 @@ function MapCanvasInner({ workspacePath, readOnlyHint = false }: MapCanvasProps)
                                     撤销
                                 </button>
                             ) : null}
+                            {ui.notice.confirm ? (
+                                <button
+                                    type="button"
+                                    className="mc-mapcanvas__notice-undo"
+                                    disabled={ui.applying}
+                                    data-testid="map-notice-confirm"
+                                    onClick={() => {
+                                        const action = ui.notice?.confirm?.action;
+                                        if (action === "undo") {
+                                            void mapUiActions.undo({ force: true }).catch(() => undefined);
+                                        } else if (action === "redo") {
+                                            void mapUiActions.redo({ force: true }).catch(() => undefined);
+                                        }
+                                    }}
+                                >
+                                    <RotateCcw size={12} aria-hidden="true" />
+                                    仍要{ui.notice.confirm.action === "undo" ? "撤销" : "重做"}
+                                </button>
+                            ) : null}
                             <button
                                 type="button"
                                 className="mc-icon-button mc-icon-button--small"
@@ -1727,6 +1772,7 @@ function MapCanvasInner({ workspacePath, readOnlyHint = false }: MapCanvasProps)
                             onClose={() => mapUiActions.closeLeafView()}
                         />
                     ) : null}
+                    <MapHistoryDrawer />
                 </div>
             </div>
 
