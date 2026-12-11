@@ -3,7 +3,7 @@
 MindCode 是一个本地优先的 AI 软件设计桌面应用。它以「模型总图」作为可演进的设计真相源，把 AI 对话、图形化设计、补丁审阅、一致性检查与设计稿导出放在同一个工作台里。
 
 - 桌面端：Electron + React + TypeScript，当前验收平台为 Windows 10/11 x64
-- 工作区：`design`（模型总图）与 `plain`（普通文件对话）
+- 工作区：统一为设计项目，每个工作区都包含模型总图、会话与产物
 - 数据：纯本地文件（JSON + JSONL），无自建服务端
 - 模型：OpenAI 兼容协议与 Anthropic 原生适配，密钥只保存在本机
 - 许可证：MIT
@@ -62,7 +62,7 @@ npm run dist:win:unsigned  # Windows 未签名 NSIS 安装包
 
 ## 示例工作区
 
-`workspace/resources/examples/` 下提供两个示例设计工作区：`cfuq-demo` 与 `system-admin-demo`。示例的 `workspace.json` 与 `design/` 内容随仓库提供；首次打开后应用会按需创建 `sessions/`、`artifacts/`、`design/history/`、`.mindcode/` 等运行目录，这些目录不进入仓库。
+`workspace/resources/examples/` 下提供两个示例工作区：`cfuq-demo` 与 `system-admin-demo`。示例的 `workspace.json` 与 `design/` 内容随仓库提供；首次打开后应用会按需创建 `sessions/`、`artifacts/`、`design/history/`、`.mindcode/` 等运行目录，这些目录不进入仓库。
 
 ## 协作
 
