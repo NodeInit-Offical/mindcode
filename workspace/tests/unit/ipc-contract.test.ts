@@ -24,6 +24,7 @@ import {
     sessionGetRequestSchema,
     sessionListRequestSchema,
     sessionSetModelRequestSchema,
+    setPreferencesRequestSchema,
     showItemRequestSchema,
     workspaceCloseRequestSchema,
     workspaceCreateRequestSchema,
@@ -198,6 +199,13 @@ describe("IPC 契约", () => {
         expect(() => chooseFileRequestSchema.parse({ filters: [{ name: "文档", extensions: [".md"] }] })).toThrow();
         expect(() => chooseFileRequestSchema.parse({ filters: [{ name: "", extensions: ["md"] }] })).toThrow();
         expect(() => chooseFileRequestSchema.parse({ filters: [{ name: "全部", extensions: [] }] })).toThrow();
+    });
+
+    it("偏好补丁接受 mapView 并拒绝未知视图", () => {
+        expect(setPreferencesRequestSchema.parse({ mapView: "table" })).toEqual({ mapView: "table" });
+        expect(setPreferencesRequestSchema.parse({})).toEqual({});
+        expect(() => setPreferencesRequestSchema.parse({ mapView: "diagram" })).toThrow();
+        expect(() => setPreferencesRequestSchema.parse({ unknown: true })).toThrow();
     });
 
     it("打开、关闭与撤销信任参数受约束", () => {

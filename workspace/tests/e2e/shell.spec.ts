@@ -152,7 +152,7 @@ test("外壳：三栏、原生菜单、命令面板、主题与响应式", async
             version: number;
             preferences: { theme: string };
         };
-        expect(preferences.version).toBe(1);
+        expect(preferences.version).toBe(2);
         expect(preferences.preferences.theme).toBe("dark");
 
         // 视图 > 界面缩放：覆盖 125%/150%/200% 预设，再恢复 100% 做布局断言。

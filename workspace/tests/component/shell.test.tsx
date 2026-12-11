@@ -101,6 +101,10 @@ describe("设置弹层", () => {
         fireEvent.click(within(dialog).getByRole("button", { name: "紧凑" }));
         await waitFor(() => expect(api.preferenceCalls).toContainEqual({ density: "compact" }));
         expect(document.documentElement.dataset.density).toBe("compact");
+
+        fireEvent.click(within(dialog).getByTestId("settings-map-view-table"));
+        await waitFor(() => expect(api.preferenceCalls).toContainEqual({ mapView: "table" }));
+        expect(api.preferences.mapView).toBe("table");
     });
 
     it("保存模型配置时保留未知字段并提交完整 Provider 补丁", async () => {
@@ -461,6 +465,23 @@ describe("工作区入口", () => {
         await waitFor(() => expect(screen.getAllByText("已加载").length).toBeGreaterThan(0));
         expect(screen.getByRole("tab", { name: /对话/ })).toHaveAttribute("aria-selected", "true");
         expect(screen.getByRole("tab", { name: /总图/ })).toBeInTheDocument();
+    });
+
+    it("打开工作区后按偏好恢复默认总图视图，切换视图写回偏好", async () => {
+        const api = setup({
+            workspaces: [makeWorkspaceSummary()],
+            preferences: { mapView: "table" },
+        });
+        await waitForWelcome();
+
+        fireEvent.doubleClick(screen.getByRole("option", { name: /测试工作区/ }));
+        await waitFor(() => expect(screen.getAllByText("已加载").length).toBeGreaterThan(0));
+        fireEvent.click(screen.getByRole("tab", { name: /总图/ }));
+
+        await waitFor(() => expect(screen.getByTestId("map-view-table")).toHaveAttribute("aria-pressed", "true"));
+        fireEvent.click(screen.getByTestId("map-view-function"));
+        await waitFor(() => expect(api.preferenceCalls).toContainEqual({ mapView: "function" }));
+        expect(screen.getByTestId("map-view-function")).toHaveAttribute("aria-pressed", "true");
     });
 
     it("切换工作区时侧栏保持稳定顺序", async () => {

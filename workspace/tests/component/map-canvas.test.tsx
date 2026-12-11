@@ -4,6 +4,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testi
 import { afterEach, describe, expect, it } from "vitest";
 import type { MapDocument, MapValidationReport } from "../../src/design/types";
 import { MapCanvas } from "../../src/renderer/src/map/MapCanvas";
+import type { MapViewId } from "../../src/renderer/src/map/map-graph";
 import { mapUiActions, resetMapUi } from "../../src/renderer/src/map/map-ui-store";
 import {
     type FakeMindCodeApi,
@@ -76,13 +77,16 @@ function makeDocument(): MapDocument {
     return document;
 }
 
-function setup(options: Parameters<typeof installFakeMindCodeApi>[0] = {}): { fake: FakeMindCodeApi } {
+function setup(
+    options: Parameters<typeof installFakeMindCodeApi>[0] = {},
+    props: { defaultView?: MapViewId; onViewChange?: (view: MapViewId) => void } = {},
+): { fake: FakeMindCodeApi } {
     const fake = installFakeMindCodeApi({
         workspaces: [],
         map: { document: makeDocument(), validation: makeMapValidationReport() },
         ...options,
     });
-    render(<MapCanvas workspacePath={WORKSPACE_PATH} />);
+    render(<MapCanvas workspacePath={WORKSPACE_PATH} {...props} />);
     return { fake };
 }
 
@@ -813,5 +817,24 @@ describe("MapCanvas", () => {
         });
         expect(screen.queryByTestId("map-patch-preview")).not.toBeInTheDocument();
         expect(fake.mapApplyPatchCalls).toHaveLength(0);
+    });
+
+    it("加载完成后应用默认视图，用户切换时回调且只应用一次", async () => {
+        const changes: MapViewId[] = [];
+        setup({}, { defaultView: "table", onViewChange: (view) => changes.push(view) });
+        await waitReady();
+
+        await waitFor(() => expect(screen.getByTestId("map-view-table")).toHaveAttribute("aria-pressed", "true"));
+        expect(window.__mindcodeMapCanvas?.snapshot().view).toBe("table");
+        expect(changes).toEqual([]);
+
+        fireEvent.click(screen.getByTestId("map-view-entry"));
+        await waitFor(() => expect(screen.getByTestId("map-view-entry")).toHaveAttribute("aria-pressed", "true"));
+        expect(changes).toEqual(["entry"]);
+
+        fireEvent.keyDown(window, { key: "2" });
+        await waitFor(() => expect(screen.getByTestId("map-view-function")).toHaveAttribute("aria-pressed", "true"));
+        expect(changes).toEqual(["entry", "function"]);
+        expect(window.__mindcodeMapCanvas?.snapshot().view).toBe("function");
     });
 });
