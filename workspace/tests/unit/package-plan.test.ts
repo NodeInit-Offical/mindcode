@@ -18,6 +18,7 @@ import {
 } from "../../scripts/package-win.mjs";
 
 const root = process.cwd();
+const packageJson = readJson(join(root, "package.json")) as { version: string };
 
 function baseOptions(overrides: Record<string, unknown> = {}) {
     return {
@@ -38,9 +39,9 @@ describe("Windows 打包计划", () => {
     it("默认生成未签名计划并带 -unsigned 后缀", () => {
         const plan = createPackagePlan({ rootDir: root, env: {}, options: baseOptions() });
         expect(plan.appId).toBe("com.mindcode.desktop");
-        expect(plan.version).toBe("0.1.0");
+        expect(plan.version).toBe(packageJson.version);
         expect(plan.signing.mode).toBe("unsigned");
-        expect(plan.artifact.name).toBe("MindCode-Setup-0.1.0-unsigned.exe");
+        expect(plan.artifact.name).toBe(`MindCode-Setup-${packageJson.version}-unsigned.exe`);
         expect(plan.update).toMatchObject({ enabled: false, channel: "latest", expectedFile: "latest.yml" });
         expect(plan.warnings.length).toBeGreaterThan(0);
         const args = buildBuilderArgs({ plan, rootDir: root });
@@ -62,7 +63,7 @@ describe("Windows 打包计划", () => {
         expect(plan.signing.mode).toBe("signed");
         expect(plan.signing.certificateConfigured).toBe(true);
         expect(plan.signing.passwordConfigured).toBe(true);
-        expect(plan.artifact.name).toBe("MindCode-Setup-0.1.0.exe");
+        expect(plan.artifact.name).toBe(`MindCode-Setup-${packageJson.version}.exe`);
         const args = buildBuilderArgs({ plan, rootDir: root });
         expect(args).toContain("--config.win.forceCodeSigning=true");
         expect(args).not.toContain("--config.win.signExecutable=false");
