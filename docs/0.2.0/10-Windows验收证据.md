@@ -107,14 +107,14 @@
 
 | 项 | 结果 | 证据 |
 | --- | --- | --- |
-| 安装包生成 | 待执行 | `dist/` |
-| 安装 | 待执行 | 截图 |
-| 启动 | 待执行 | 截图 |
-| 打开示例 | 待执行 | 截图 |
-| 示例复制路径 | 待填 | 资源管理器截图 |
-| 卸载 | 待执行 | 截图 |
-| 用户数据保留 | 待执行 | 目录截图 |
-| SHA256 | 待填 | 命令输出 |
+| 安装包生成 | 通过（自动冒烟） | `npm run dist:win:unsigned`；`MindCode-Setup-0.1.0-unsigned.exe`，16.8MB |
+| 安装 | 通过（自动冒烟） | `tests/package/installer.spec.ts` 静默安装 |
+| 启动 | 通过（自动冒烟） | 安装目录启动并经 CDP 连接 |
+| 打开示例 | 通过（自动冒烟） | 欢迎页打开 CFUQ 示例 |
+| 示例复制路径 | 通过（自动冒烟） | 临时 `MINDCODE_HOME/documents/MindCode Examples/cfuq-demo` |
+| 卸载 | 通过（自动冒烟） | 静默卸载退出码 0 |
+| 用户数据保留 | 通过（自动冒烟） | `~/.mindcode`、工作区与示例副本保留 |
+| SHA256 | `4d88479532a8887fe0987b0a8feeb274ea3f7395ac69dc6aacfde19f8aa20d2` | 0.1.0 未签名包；0.2.0 发布包待重打 |
 
 ### 6.1 目录包验证（2026-12-11）
 
@@ -123,7 +123,7 @@
 | 目录包构建 | 通过 | `npx electron-builder --dir --config.electronDist=node_modules/electron/dist` |
 | 示例资源 | 通过 | `dist/win-unpacked/resources/examples` 仅含 `cfuq-demo/workspace.json` 与 `design/`（23 个文件，64,354 字节） |
 | 开发环境打开示例 | 通过 | E2E：复制到临时 `documents/MindCode Examples/cfuq-demo`；无 `sessions/`、`artifacts/`、`design/history/`、`.mindcode/`、`docs/`；已有副本不覆盖 |
-| 安装包 | 待执行 | NSIS 安装包待发布前生成 |
+| 安装包 | 通过（自动冒烟） | `MindCode-Setup-0.1.0-unsigned.exe`：静默安装、启动、打开示例、卸载与副本保留 2 用例通过 |
 
 ## 7. 汇总
 
