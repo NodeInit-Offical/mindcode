@@ -5,6 +5,7 @@ import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { basename, join, resolve, sep } from "node:path";
 import { type Browser, type Page, chromium, expect, test } from "@playwright/test";
+import type { MindCodeApi } from "../../src/shared/ipc";
 import { buildEnvironment, removeTemporaryHome } from "../e2e/support/environment";
 
 interface PackageReport {
@@ -224,7 +225,7 @@ test.describe("Windows NSIS 安装包", () => {
             );
 
             const workspaceRoot = join(home, "projects", "smoke-design");
-            const mermaidExport = join(workspaceRoot, "design", "exports", "map-rev1.mmd");
+            const mermaidExport = join(workspaceRoot, "design", "exports", "map-rev1-function.mmd");
             let session: PackagedSession | undefined;
             try {
                 session = await launchPackaged(executablePath, home);
@@ -253,6 +254,9 @@ test.describe("Windows NSIS 安装包", () => {
                 await expect(page.getByTestId("map-canvas")).toContainText("4 个节点 · 树形布局");
                 await expect(page.getByTestId("map-canvas")).toContainText("功能模型");
 
+                // A5 后默认进入只读总览；新增节点前切到可编辑的功能视图。
+                await page.getByTestId("map-view-function").click();
+                await expect(page.getByTestId("map-view-function")).toHaveAttribute("aria-pressed", "true");
                 await page.getByTestId("map-tree-node-n_func").focus();
                 await page.keyboard.press("Tab");
                 await expect(page.getByTestId("map-add-dialog")).toBeVisible();
@@ -269,7 +273,7 @@ test.describe("Windows NSIS 安装包", () => {
                 await page.getByTestId("map-export-format-mermaid").click();
                 await page.getByTestId("map-export-submit").click();
                 await expect(page.getByTestId("map-export-reveal")).toBeVisible({ timeout: 30_000 });
-                await expect(page.getByTestId("map-export-center")).toContainText("map-rev1.mmd");
+                await expect(page.getByTestId("map-export-center")).toContainText("map-rev1-function.mmd");
                 expect(existsSync(mermaidExport), `未找到 Mermaid 导出：${mermaidExport}`).toBe(true);
                 expect(readFileSync(mermaidExport, "utf8")).toContain("flowchart TD");
                 await page.getByRole("button", { name: "完成" }).click();
@@ -283,10 +287,13 @@ test.describe("Windows NSIS 安装包", () => {
 
                 const map = JSON.parse(readFileSync(join(workspaceRoot, "design", "map.json"), "utf8")) as {
                     revision: number;
-                    nodes: Record<string, { name: string }>;
+                    graphs: Record<string, string>;
                 };
                 expect(map.revision).toBe(1);
-                expect(Object.values(map.nodes).some((node) => node.name === "订单查询")).toBe(true);
+                const functionGraph = JSON.parse(
+                    readFileSync(join(workspaceRoot, "design", map.graphs.function ?? "model/model.json"), "utf8"),
+                ) as { nodes: Record<string, { name: string }> };
+                expect(Object.values(functionGraph.nodes).some((node) => node.name === "订单查询")).toBe(true);
 
                 // 重启后主题、最近工作区与总图内容恢复。
                 session = await launchPackaged(executablePath, home);
@@ -297,6 +304,7 @@ test.describe("Windows NSIS 安装包", () => {
                 await expect(reopened.getByTestId("tab-chat")).toHaveAttribute("aria-selected", "true");
                 await reopened.getByTestId("tab-map").click();
                 await expect(reopened.getByTestId("tab-map")).toHaveAttribute("aria-selected", "true");
+                await reopened.getByTestId("map-view-function").click();
                 await expect(reopened.getByTestId("map-canvas")).toContainText("订单查询");
                 await expect(reopened.getByTestId("map-canvas")).toContainText("rev 1");
 
@@ -305,16 +313,29 @@ test.describe("Windows NSIS 安装包", () => {
                 await reopened.getByTestId("workspace-switcher").click();
                 await reopened.getByRole("menuitem", { name: "关闭当前工作区" }).click();
                 await expect(reopened.getByTestId("welcome-page")).toBeVisible({ timeout: 30_000 });
-                await reopened.getByTestId("open-example").click();
-                await expect(reopened.getByTestId("tab-map")).toBeVisible({ timeout: 30_000 });
-                await reopened.getByTestId("tab-map").click();
-                await expect(reopened.getByTestId("map-canvas")).toContainText("功能模型", { timeout: 30_000 });
+
+                // 先准备副本并校验内容；打开工作区后应用会自行创建 sessions/ 与 .mindcode/。
+                const prepared = await reopened.evaluate(async () => {
+                    const api = (window as unknown as { mindcode: MindCodeApi }).mindcode;
+                    return api.app.prepareExample({ name: "cfuq-demo" });
+                });
+                expect(prepared.ok).toBe(true);
+                if (!prepared.ok) {
+                    throw new Error(`准备示例失败：${prepared.error.message}`);
+                }
+                expect(prepared.data).toEqual({ path: exampleCopy, created: true });
                 expect(existsSync(join(exampleCopy, "workspace.json")), "示例应复制到用户文档目录").toBe(true);
                 expect(existsSync(join(exampleCopy, "design", "map.json")), "示例应包含 design/map.json").toBe(true);
                 expect(existsSync(join(exampleCopy, "sessions")), "示例不应包含 sessions/").toBe(false);
                 expect(existsSync(join(exampleCopy, "artifacts")), "示例不应包含 artifacts/").toBe(false);
                 expect(existsSync(join(exampleCopy, "design", "history")), "示例不应包含 design/history/").toBe(false);
                 expect(existsSync(join(exampleCopy, ".mindcode")), "示例不应包含 .mindcode/").toBe(false);
+                expect(existsSync(join(exampleCopy, "docs")), "示例不应包含 docs/").toBe(false);
+
+                await reopened.getByTestId("open-example").click();
+                await expect(reopened.getByTestId("tab-map")).toBeVisible({ timeout: 30_000 });
+                await reopened.getByTestId("tab-map").click();
+                await expect(reopened.getByTestId("map-canvas")).toContainText("功能模型", { timeout: 30_000 });
 
                 await closePackaged(session);
                 session = undefined;
