@@ -46,6 +46,8 @@ npm run dist:win:unsigned  # Windows 未签名 NSIS 安装包
 
 ## 文档入口
 
+文档按版本归档在 `docs/<version>/`；当前 `0.1.0` 为发布归档，`0.2.0` 筹备中。
+
 - [文档索引](docs/README.md)
 - [0.1.0 文档归档](docs/0.1.0/README.md)
 - [项目计划](docs/0.1.0/01-项目计划.md)

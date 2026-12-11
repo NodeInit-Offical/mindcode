@@ -75,6 +75,7 @@ npm run dist:win:unsigned   # 生成未签名 NSIS 安装包
 ## 文档与发布
 
 - 版本号以 `workspace/package.json` 为准；发布说明位于 `docs/0.1.0/12-发布说明-v0.1.0.md`。
+- 每个版本的文档放在 `docs/<version>/`；版本发布后该目录冻结，只做勘误，新版本新建目录并从上一版本派生。
 - 应用版本统一使用 `MAJOR.MINOR.PATCH`（如 `0.1.0`），不使用 `-alpha`、`-beta`、`-rc` 等预发布后缀；`package.json`、`package-lock.json`、安装包文件名、文档中的当前版本与发布标签保持一致。
 - 发布标签使用 `vX.Y.Z`；本仓库首个标签为 `v0.1.0`。
 - Windows 安装包通过 `npm run dist:win:unsigned` 生成，产物在 `workspace/dist/`，不进入仓库。
