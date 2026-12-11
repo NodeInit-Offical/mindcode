@@ -1,6 +1,6 @@
 {
     "mode": "compared",
-    "checkedAt": "2026-12-11T09:20:14.238Z",
+    "checkedAt": "2026-12-11T09:43:31.995Z",
     "environment": {
         "platform": "win32",
         "release": "10.0.26300",
@@ -30,80 +30,80 @@
         }
     },
     "measurements": {
-        "startupMs": 935,
-        "layoutMs": 2250,
-        "layoutMaxGapMs": 53,
-        "panFps": 56.2,
-        "panMaxGapMs": 134,
-        "zoomFps": 60.3,
+        "startupMs": 816,
+        "layoutMs": 2000,
+        "layoutMaxGapMs": 28,
+        "panFps": 56.1,
+        "panMaxGapMs": 150,
+        "zoomFps": 60.1,
         "fitFps": 53.3,
-        "privateReadyMb": 131,
-        "privateFitMb": 158,
-        "totalPrivateReadyMb": 323,
-        "totalPrivateFitMb": 459,
-        "rssReadyMb": 533,
-        "rssFitMb": 637
+        "privateReadyMb": 134,
+        "privateFitMb": 159,
+        "totalPrivateReadyMb": 332,
+        "totalPrivateFitMb": 471,
+        "rssReadyMb": 544,
+        "rssFitMb": 651
     },
     "memory": {
         "ready": {
-            "rendererPrivateMb": 131,
-            "totalPrivateMb": 323,
-            "totalWorkingSetMb": 533,
+            "rendererPrivateMb": 134,
+            "totalPrivateMb": 332,
+            "totalWorkingSetMb": 544,
             "processes": [
                 {
                     "type": "Browser",
-                    "pid": 32704,
-                    "workingSetMb": 126,
-                    "privateMb": 57
+                    "pid": 28272,
+                    "workingSetMb": 129,
+                    "privateMb": 58
                 },
                 {
                     "type": "GPU",
-                    "pid": 6060,
-                    "workingSetMb": 156,
-                    "privateMb": 123
+                    "pid": 16636,
+                    "workingSetMb": 161,
+                    "privateMb": 128
                 },
                 {
                     "type": "Utility",
-                    "pid": 30764,
+                    "pid": 9024,
                     "workingSetMb": 58,
                     "privateMb": 12
                 },
                 {
                     "type": "Tab",
-                    "pid": 29700,
-                    "workingSetMb": 193,
-                    "privateMb": 131
+                    "pid": 6548,
+                    "workingSetMb": 196,
+                    "privateMb": 134
                 }
             ]
         },
         "fit": {
-            "rendererPrivateMb": 158,
-            "totalPrivateMb": 459,
-            "totalWorkingSetMb": 637,
+            "rendererPrivateMb": 159,
+            "totalPrivateMb": 471,
+            "totalWorkingSetMb": 651,
             "processes": [
                 {
                     "type": "Browser",
-                    "pid": 32704,
-                    "workingSetMb": 126,
-                    "privateMb": 56
+                    "pid": 28272,
+                    "workingSetMb": 128,
+                    "privateMb": 58
                 },
                 {
                     "type": "GPU",
-                    "pid": 6060,
-                    "workingSetMb": 234,
-                    "privateMb": 233
+                    "pid": 16636,
+                    "workingSetMb": 245,
+                    "privateMb": 242
                 },
                 {
                     "type": "Utility",
-                    "pid": 30764,
+                    "pid": 9024,
                     "workingSetMb": 58,
                     "privateMb": 12
                 },
                 {
                     "type": "Tab",
-                    "pid": 29700,
-                    "workingSetMb": 219,
-                    "privateMb": 158
+                    "pid": 6548,
+                    "workingSetMb": 220,
+                    "privateMb": 159
                 }
             ]
         }
