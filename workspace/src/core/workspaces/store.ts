@@ -180,9 +180,6 @@ function normalizeStoredEntry(
     const name = normalizeName(raw.name, fallbackName);
     repaired ||= name.repaired;
 
-    const kind = raw.kind === "design" || raw.kind === "plain" ? raw.kind : "plain";
-    repaired ||= kind !== raw.kind;
-
     const description = normalizeDescription(raw.description);
     repaired ||= description.repaired;
 
@@ -205,7 +202,6 @@ function normalizeStoredEntry(
         id,
         name: name.value,
         path: normalizedPath,
-        kind,
         description: description.value,
         tags: tags.value,
         createdAt: createdAt.value,

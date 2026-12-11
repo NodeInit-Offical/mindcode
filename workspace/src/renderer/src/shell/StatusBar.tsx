@@ -8,7 +8,7 @@ interface StatusBarProps {
 
 export function StatusBar({ shell }: StatusBarProps) {
     const { active, activeModel, history, info, online, pending, sessionView } = shell;
-    const revision = active?.kind === "design" ? "rev 0 · 已保存" : "无总图";
+    const revision = "rev 0 · 已保存";
     const snapshot = shell.config?.config;
     const modelLabel = activeModel
         ? `${activeModel.providerId} · ${activeModel.modelId}`
@@ -107,7 +107,7 @@ export function StatusBar({ shell }: StatusBarProps) {
                     <span className="mc-statusbar__item">就绪</span>
                 )}
                 <span className="mc-statusbar__item mc-statusbar__optional">
-                    {active?.kind === "design" ? "总图" : "对话"} · {revision}
+                    {active ? "总图" : "对话"} · {revision}
                 </span>
                 <span className="mc-statusbar__item mc-statusbar__optional">
                     IPC v{info?.ipcVersion ?? "—"} · {info?.version ?? "未连接"}

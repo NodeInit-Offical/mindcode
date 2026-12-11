@@ -21,7 +21,6 @@ import type {
     SessionExportFormat,
     ToolPermissionView,
     WorkspaceCreateRequest,
-    WorkspaceKind,
     WorkspaceTemplateId,
 } from "../../../shared/ipc";
 import { MapPatchReview } from "../map/MapPatchReview";
@@ -64,8 +63,6 @@ export function ShellDialogs({ shell }: DialogsProps) {
             return <OpenWorkspaceDialog shell={shell} />;
         case "trust":
             return <TrustDialog shell={shell} />;
-        case "upgrade":
-            return <UpgradeDialog shell={shell} />;
         case "revoke-trust":
             return <RevokeTrustDialog shell={shell} />;
         case "remove":
@@ -256,7 +253,7 @@ const CREATE_TEMPLATES: CreateTemplateOption[] = [
     },
 ];
 
-const CREATE_STEPS = ["基本信息", "类型与内容", "确认"] as const;
+const CREATE_STEPS = ["基本信息", "内容", "确认"] as const;
 
 const PERMISSION_MODE_LABELS: Record<string, string> = {
     ask: "每次询问",
@@ -269,7 +266,6 @@ function CreateWorkspaceDialog({ shell }: { shell: ShellController }) {
     const [step, setStep] = useState<CreateStep>(0);
     const [name, setName] = useState("");
     const [parent, setParent] = useState("");
-    const [kind, setKind] = useState<WorkspaceKind>("design");
     const [description, setDescription] = useState("");
     const [tags, setTags] = useState<string[]>([]);
     const [tagDraft, setTagDraft] = useState("");
@@ -369,7 +365,7 @@ function CreateWorkspaceDialog({ shell }: { shell: ShellController }) {
             setStep(1);
             return;
         }
-        if (kind === "design" && contentMode === "import" && !importFile.trim()) {
+        if (contentMode === "import" && !importFile.trim()) {
             setError("请选择需求文档，或改为空白总图/模板");
             return;
         }
@@ -394,7 +390,7 @@ function CreateWorkspaceDialog({ shell }: { shell: ShellController }) {
             setStep(0);
             return;
         }
-        if (kind === "design" && contentMode === "import" && !importFile.trim()) {
+        if (contentMode === "import" && !importFile.trim()) {
             setError("请选择需求文档，或改为空白总图/模板");
             setStep(1);
             return;
@@ -402,25 +398,22 @@ function CreateWorkspaceDialog({ shell }: { shell: ShellController }) {
         const request: WorkspaceCreateRequest = {
             path,
             name: name.trim(),
-            kind,
             description: description.trim(),
             tags,
-            ...(kind === "design" ? { template: contentMode === "template" ? templateId : "blank" } : {}),
+            template: contentMode === "template" ? templateId : "blank",
         };
         setError(null);
         void shell.createWorkspace(request, {
-            requirementsFile: kind === "design" && contentMode === "import" ? importFile.trim() : undefined,
+            requirementsFile: contentMode === "import" ? importFile.trim() : undefined,
         });
     }
 
     const contentLabel =
-        kind === "plain"
-            ? "仅会话与文件"
-            : contentMode === "blank"
-              ? "空白总图（根节点 + 三固定分支）"
-              : contentMode === "template"
-                ? `模板：${template.name}（${template.counts}）`
-                : `导入需求文档：@${workspaceFileName(importFile)}`;
+        contentMode === "blank"
+            ? "空白总图（根节点 + 三固定分支）"
+            : contentMode === "template"
+              ? `模板：${template.name}（${template.counts}）`
+              : `导入需求文档：@${workspaceFileName(importFile)}`;
     const designNodesLabel =
         contentMode === "blank"
             ? "根节点 + 3 固定分支"
@@ -431,7 +424,7 @@ function CreateWorkspaceDialog({ shell }: { shell: ShellController }) {
     return (
         <Modal
             title="新建工作区"
-            subtitle="三步完成：基本信息、类型与内容、确认；创建后直接进入工作区。"
+            subtitle="三步完成：基本信息、内容、确认；创建后直接进入工作区。"
             icon={<FolderOpen size={18} aria-hidden="true" />}
             onClose={shell.closeOverlay}
             width="xl"
@@ -571,137 +564,96 @@ function CreateWorkspaceDialog({ shell }: { shell: ShellController }) {
                         ) : null}
 
                         {step === 1 ? (
-                            <>
-                                <fieldset className="mc-choice-group">
-                                    <legend>工作区类型</legend>
-                                    <label className={`mc-choice${kind === "design" ? " is-selected" : ""}`}>
-                                        <input
-                                            type="radio"
-                                            name="mc-wizard-kind"
-                                            value="design"
-                                            checked={kind === "design"}
-                                            onChange={() => setKind("design")}
-                                            data-step-focus
-                                        />
-                                        <span>
-                                            <strong>设计工作区</strong>
-                                            <span>初始化功能 / 入口 / 库表三个固定分支，适合项目设计管理。</span>
-                                        </span>
-                                    </label>
-                                    <label className={`mc-choice${kind === "plain" ? " is-selected" : ""}`}>
-                                        <input
-                                            type="radio"
-                                            name="mc-wizard-kind"
-                                            value="plain"
-                                            checked={kind === "plain"}
-                                            onChange={() => setKind("plain")}
-                                        />
-                                        <span>
-                                            <strong>普通工作区</strong>
-                                            <span>只有会话与文件能力，之后可一键升级为设计工作区。</span>
-                                        </span>
-                                    </label>
-                                </fieldset>
-
-                                {kind === "design" ? (
-                                    <fieldset className="mc-choice-group">
-                                        <legend>初始内容</legend>
-                                        <label className={`mc-choice${contentMode === "blank" ? " is-selected" : ""}`}>
-                                            <input
-                                                type="radio"
-                                                name="mc-wizard-content"
-                                                value="blank"
-                                                checked={contentMode === "blank"}
-                                                onChange={() => setContentMode("blank")}
-                                            />
-                                            <span>
-                                                <strong>空白总图（推荐）</strong>
-                                                <span>只创建根节点与三个固定分支，之后用对话或模板补充。</span>
-                                            </span>
+                            <fieldset className="mc-choice-group">
+                                <legend>初始内容</legend>
+                                <label className={`mc-choice${contentMode === "blank" ? " is-selected" : ""}`}>
+                                    <input
+                                        type="radio"
+                                        name="mc-wizard-content"
+                                        value="blank"
+                                        checked={contentMode === "blank"}
+                                        onChange={() => setContentMode("blank")}
+                                        data-step-focus
+                                    />
+                                    <span>
+                                        <strong>空白总图（推荐）</strong>
+                                        <span>只创建根节点与三个固定分支，之后用对话或模板补充。</span>
+                                    </span>
+                                </label>
+                                <label className={`mc-choice${contentMode === "template" ? " is-selected" : ""}`}>
+                                    <input
+                                        type="radio"
+                                        name="mc-wizard-content"
+                                        value="template"
+                                        checked={contentMode === "template"}
+                                        onChange={() => setContentMode("template")}
+                                    />
+                                    <span>
+                                        <strong>从模板创建</strong>
+                                        <span>预置一组功能、入口与库表节点，创建后仍可修改。</span>
+                                    </span>
+                                </label>
+                                {contentMode === "template" ? (
+                                    <div className="mc-wizard__sub">
+                                        <label className="mc-field">
+                                            <span>模板</span>
+                                            <select
+                                                aria-label="总图模板"
+                                                value={templateId}
+                                                onChange={(event) =>
+                                                    setTemplateId(event.target.value as DesignTemplateId)
+                                                }
+                                            >
+                                                {CREATE_TEMPLATES.map((item) => (
+                                                    <option key={item.id} value={item.id}>
+                                                        {item.name} · {item.counts}
+                                                    </option>
+                                                ))}
+                                            </select>
                                         </label>
-                                        <label
-                                            className={`mc-choice${contentMode === "template" ? " is-selected" : ""}`}
-                                        >
+                                        <p className="mc-hint">
+                                            <Info size={13} aria-hidden="true" />
+                                            {template.description}
+                                        </p>
+                                    </div>
+                                ) : null}
+                                <label className={`mc-choice${contentMode === "import" ? " is-selected" : ""}`}>
+                                    <input
+                                        type="radio"
+                                        name="mc-wizard-content"
+                                        value="import"
+                                        checked={contentMode === "import"}
+                                        onChange={() => setContentMode("import")}
+                                    />
+                                    <span>
+                                        <strong>导入需求文档</strong>
+                                        <span>创建后进入对话并保留一条 plan 消息，由 AI 生成草案。</span>
+                                    </span>
+                                </label>
+                                {contentMode === "import" ? (
+                                    <div className="mc-wizard__sub">
+                                        <div className="mc-input-row">
                                             <input
-                                                type="radio"
-                                                name="mc-wizard-content"
-                                                value="template"
-                                                checked={contentMode === "template"}
-                                                onChange={() => setContentMode("template")}
+                                                value={importFile}
+                                                readOnly
+                                                placeholder="尚未选择文件"
+                                                aria-label="需求文档"
                                             />
-                                            <span>
-                                                <strong>从模板创建</strong>
-                                                <span>预置一组功能、入口与库表节点，创建后仍可修改。</span>
-                                            </span>
-                                        </label>
-                                        {contentMode === "template" ? (
-                                            <div className="mc-wizard__sub">
-                                                <label className="mc-field">
-                                                    <span>模板</span>
-                                                    <select
-                                                        aria-label="总图模板"
-                                                        value={templateId}
-                                                        onChange={(event) =>
-                                                            setTemplateId(event.target.value as DesignTemplateId)
-                                                        }
-                                                    >
-                                                        {CREATE_TEMPLATES.map((item) => (
-                                                            <option key={item.id} value={item.id}>
-                                                                {item.name} · {item.counts}
-                                                            </option>
-                                                        ))}
-                                                    </select>
-                                                </label>
-                                                <p className="mc-hint">
-                                                    <Info size={13} aria-hidden="true" />
-                                                    {template.description}
-                                                </p>
-                                            </div>
-                                        ) : null}
-                                        <label className={`mc-choice${contentMode === "import" ? " is-selected" : ""}`}>
-                                            <input
-                                                type="radio"
-                                                name="mc-wizard-content"
-                                                value="import"
-                                                checked={contentMode === "import"}
-                                                onChange={() => setContentMode("import")}
-                                            />
-                                            <span>
-                                                <strong>导入需求文档</strong>
-                                                <span>创建后进入对话并保留一条 plan 消息，由 AI 生成草案。</span>
-                                            </span>
-                                        </label>
-                                        {contentMode === "import" ? (
-                                            <div className="mc-wizard__sub">
-                                                <div className="mc-input-row">
-                                                    <input
-                                                        value={importFile}
-                                                        readOnly
-                                                        placeholder="尚未选择文件"
-                                                        aria-label="需求文档"
-                                                    />
-                                                    <button
-                                                        type="button"
-                                                        className="mc-button mc-button--ghost"
-                                                        onClick={() => void chooseRequirements()}
-                                                    >
-                                                        选择文件…
-                                                    </button>
-                                                </div>
-                                                <p className="mc-hint">
-                                                    <FileText size={13} aria-hidden="true" />
-                                                    仅记录路径，不上传、不读取内容；M2 接入会话后再自动读取文档。
-                                                </p>
-                                            </div>
-                                        ) : null}
-                                    </fieldset>
-                                ) : (
-                                    <p className="mc-hint">
-                                        <Info size={13} aria-hidden="true" />
-                                        普通工作区不创建总图；创建后可在工作区设置中升级为设计工作区。
-                                    </p>
-                                )}
-                            </>
+                                            <button
+                                                type="button"
+                                                className="mc-button mc-button--ghost"
+                                                onClick={() => void chooseRequirements()}
+                                            >
+                                                选择文件…
+                                            </button>
+                                        </div>
+                                        <p className="mc-hint">
+                                            <FileText size={13} aria-hidden="true" />
+                                            仅记录路径，不上传、不读取内容；M2 接入会话后再自动读取文档。
+                                        </p>
+                                    </div>
+                                ) : null}
+                            </fieldset>
                         ) : null}
 
                         {step === 2 ? (
@@ -716,10 +668,6 @@ function CreateWorkspaceDialog({ shell }: { shell: ShellController }) {
                                         <dd>
                                             <code>{path}</code>
                                         </dd>
-                                    </div>
-                                    <div>
-                                        <dt>类型</dt>
-                                        <dd>{kind === "design" ? "设计工作区" : "普通工作区"}</dd>
                                     </div>
                                     <div>
                                         <dt>初始内容</dt>
@@ -760,24 +708,22 @@ function CreateWorkspaceDialog({ shell }: { shell: ShellController }) {
                                 <FolderOpen size={12} aria-hidden="true" />
                                 <span>workspace.json</span>
                             </li>
-                            {kind === "design" ? (
-                                <li>
-                                    <FolderOpen size={12} aria-hidden="true" />
-                                    <span>design/</span>
-                                    <ul>
-                                        <li>
-                                            <span>map.json</span>
-                                            <em>{designNodesLabel}</em>
-                                        </li>
-                                        <li>
-                                            <span>history/</span>
-                                        </li>
-                                        <li>
-                                            <span>exports/</span>
-                                        </li>
-                                    </ul>
-                                </li>
-                            ) : null}
+                            <li>
+                                <FolderOpen size={12} aria-hidden="true" />
+                                <span>design/</span>
+                                <ul>
+                                    <li>
+                                        <span>map.json</span>
+                                        <em>{designNodesLabel}</em>
+                                    </li>
+                                    <li>
+                                        <span>history/</span>
+                                    </li>
+                                    <li>
+                                        <span>exports/</span>
+                                    </li>
+                                </ul>
+                            </li>
                             <li>
                                 <FolderOpen size={12} aria-hidden="true" />
                                 <span>sessions/</span>
@@ -876,7 +822,6 @@ function OpenWorkspaceDialog({ shell }: { shell: ShellController }) {
                                     className="mc-dialog-list__item"
                                     onClick={() => void shell.openWorkspace(workspace.path)}
                                 >
-                                    <span className={`mc-kind-dot mc-kind-dot--${workspace.kind}`} aria-hidden="true" />
                                     <span className="mc-dialog-list__body">
                                         <strong>{workspace.name}</strong>
                                         <span>{workspace.path}</span>
@@ -961,57 +906,6 @@ function TrustDialog({ shell }: { shell: ShellController }) {
             <p className="mc-hint">
                 <Info size={13} aria-hidden="true" />
                 信任只解除打开门槛，不改变工具权限：每次文件写入与命令执行仍需确认。
-            </p>
-        </Modal>
-    );
-}
-
-function UpgradeDialog({ shell }: { shell: ShellController }) {
-    const active = shell.active;
-    if (!active) {
-        return null;
-    }
-    const busy = shell.pending === "升级为设计工作区";
-
-    return (
-        <Modal
-            title="升级为设计工作区"
-            subtitle="会先备份 workspace.json，再创建总图与三个固定分支。"
-            icon={<TriangleAlert size={18} aria-hidden="true" />}
-            onClose={shell.closeOverlay}
-            width="sm"
-            testId="upgrade-dialog"
-            footer={
-                <>
-                    <button type="button" className="mc-button mc-button--ghost" onClick={shell.closeOverlay}>
-                        取消
-                    </button>
-                    <button
-                        type="button"
-                        className="mc-button mc-button--primary"
-                        onClick={() => void shell.upgradeWorkspace()}
-                        disabled={busy}
-                    >
-                        {busy ? "正在升级…" : "确认升级"}
-                    </button>
-                </>
-            }
-        >
-            <p>
-                <strong>{active.name}</strong> 当前是普通工作区。
-            </p>
-            <ul className="mc-plain-list">
-                <li>
-                    写入 <code>workspace.json.bak</code> 备份。
-                </li>
-                <li>
-                    创建 <code>design/map.json</code> 与功能 / 入口 / 库表三个分支。
-                </li>
-                <li>元数据版本保持不变；当前没有自动降级。</li>
-            </ul>
-            <p className="mc-hint">
-                <Info size={13} aria-hidden="true" />
-                升级后总图进入 revision 0，可以继续在 M3 使用 AI 生成内容。
             </p>
         </Modal>
     );

@@ -417,7 +417,7 @@ export function useShell() {
 
     const searchNodes = useCallback(async (query: string): Promise<WorkspaceNodeEntryView[]> => {
         const current = activeRef.current;
-        if (!current || current.kind !== "design") {
+        if (!current) {
             return [];
         }
         return unwrapIpcResult(await bridge().workspace.searchNodes({ workspacePath: current.path, query, limit: 80 }));
@@ -450,7 +450,7 @@ export function useShell() {
         (detail: WorkspaceDetail, tab: "chat" | "map" = "chat", nextSeed: WorkspaceSeed | null = null): void => {
             setActive(detail);
             setSessionModel(null);
-            setRoute({ view: "workspace", tab: detail.kind === "plain" ? "chat" : tab });
+            setRoute({ view: "workspace", tab });
             setDialogWorkspace(null);
             setSeed(nextSeed);
             setOverlay(detail.needsTrust ? "trust" : null);
@@ -679,7 +679,7 @@ export function useShell() {
                 if (event.type === "tool-call") {
                     const current = activeRef.current;
                     const focusNodeId = mapToolFocusNodeId(event.tool);
-                    if (current?.kind === "design" && focusNodeId) {
+                    if (current && focusNodeId) {
                         mapUiActions.focusFromTool(focusNodeId, current.path);
                     }
                 }
@@ -1475,19 +1475,6 @@ export function useShell() {
         });
     }, [perform, refreshWorkspaces]);
 
-    const upgradeWorkspace = useCallback(async (): Promise<void> => {
-        const current = activeRef.current;
-        if (!current) {
-            return;
-        }
-        await perform("升级为设计工作区", async () => {
-            const detail = unwrapIpcResult(await bridge().workspace.upgrade({ target: current.path, confirmed: true }));
-            adopt(detail, "map");
-            setOverlay(null);
-            await refreshWorkspaces();
-        });
-    }, [adopt, perform, refreshWorkspaces]);
-
     const openRemoveDialog = useCallback((workspace?: WorkspaceSummary | null): void => {
         setDialogWorkspace(workspace ?? activeRef.current?.workspace ?? null);
         setOverlay("remove");
@@ -1572,16 +1559,6 @@ export function useShell() {
         const current = activeRef.current;
         if (!current) {
             setNotice({ tone: "info", title: "先打开一个工作区", detail: "总图属于工作区，打开后可在这里查看。" });
-            return;
-        }
-        if (current.kind === "plain") {
-            setNotice({
-                tone: "warning",
-                title: "普通工作区没有总图",
-                detail: "升级为设计工作区后会生成根节点与功能 / 入口 / 库表三个固定分支。",
-                actionLabel: "升级为设计工作区",
-                action: () => setOverlay("upgrade"),
-            });
             return;
         }
         setRoute({ view: "workspace", tab: "map" });
@@ -1694,7 +1671,6 @@ export function useShell() {
 
     const commands = useMemo<ShellCommand[]>(() => {
         const hasWorkspace = Boolean(active);
-        const isDesign = active?.kind === "design";
         const findAliasTarget = (reference?: ModelReferenceView): ModelCatalogEntryView | undefined =>
             reference
                 ? config?.models.entries.find(
@@ -1737,11 +1713,7 @@ export function useShell() {
                 title: "总图",
                 hint: "Ctrl+2",
                 keywords: ["map", "画布", "设计"],
-                disabledReason: !hasWorkspace
-                    ? "先打开一个工作区"
-                    : isDesign
-                      ? undefined
-                      : "普通工作区没有总图，可先升级",
+                disabledReason: hasWorkspace ? undefined : "先打开一个工作区",
                 run: showMap,
             },
             {
@@ -1749,7 +1721,7 @@ export function useShell() {
                 group: "工作区",
                 title: "新建工作区…",
                 hint: "Ctrl+N",
-                keywords: ["new", "design", "plain", "创建"],
+                keywords: ["new", "design", "创建"],
                 run: () => setOverlay("create"),
             },
             {
@@ -1759,14 +1731,6 @@ export function useShell() {
                 hint: "Ctrl+O",
                 keywords: ["open", "folder", "目录"],
                 run: () => setOverlay("open"),
-            },
-            {
-                id: "workspace.upgrade",
-                group: "工作区",
-                title: "升级为设计工作区…",
-                keywords: ["upgrade", "design", "总图"],
-                disabledReason: !hasWorkspace ? "先打开一个工作区" : isDesign ? "当前已是设计工作区" : undefined,
-                run: () => setOverlay("upgrade"),
             },
             {
                 id: "workspace.trust",
@@ -2049,7 +2013,6 @@ export function useShell() {
         closeWorkspace,
         trustWorkspace,
         revokeTrust,
-        upgradeWorkspace,
         removeWorkspace,
         renameWorkspace,
         openRemoveDialog,

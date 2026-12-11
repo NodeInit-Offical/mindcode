@@ -1514,7 +1514,7 @@ function MapCanvasInner({ workspacePath, readOnlyHint = false }: MapCanvasProps)
                         </span>
                     ) : null}
                     {previewActive ? (
-                        <span className="mc-badge mc-badge--design" data-testid="map-patch-preview">
+                        <span className="mc-badge mc-badge--accent" data-testid="map-patch-preview">
                             补丁预览
                         </span>
                     ) : !editable ? (

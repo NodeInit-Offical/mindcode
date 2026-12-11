@@ -38,7 +38,6 @@ const api: MindCodeApi = {
         close: (request) => invoke(IPC_CHANNELS.workspaceClose, request),
         remove: (request) => invoke(IPC_CHANNELS.workspaceRemove, request),
         rename: (request) => invoke(IPC_CHANNELS.workspaceRename, request),
-        upgrade: (request) => invoke(IPC_CHANNELS.workspaceUpgrade, request),
         revokeTrust: (request) => invoke(IPC_CHANNELS.workspaceRevokeTrust, request),
         searchFiles: (request) => invoke(IPC_CHANNELS.workspaceSearchFiles, request),
         searchNodes: (request) => invoke(IPC_CHANNELS.workspaceSearchNodes, request),

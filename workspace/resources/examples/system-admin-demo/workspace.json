@@ -1,6 +1,5 @@
 {
   "schemaVersion": 1,
-  "kind": "design",
   "name": "系统管理后台（示例）",
   "description": "虚构的系统管理示例，包含用户管理、菜单管理与账号清单、资料表单、菜单树三个界面。",
   "tags": [

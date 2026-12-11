@@ -124,9 +124,6 @@ function toCompaction(compaction: SessionDetail["compactions"][number]): Session
 }
 
 function readMapRevision(workspace: OpenWorkspaceInfo): number | undefined {
-    if (workspace.kind !== "design") {
-        return undefined;
-    }
     try {
         return readMapStorage(resolveMapPaths(workspace.path)).document.revision;
     } catch {

@@ -102,9 +102,6 @@ async function runMap(
     ctx: ToolContext,
     action: (service: MapService) => Promise<ToolResult> | ToolResult,
 ): Promise<ToolResult> {
-    if (ctx.workspace.kind !== "design") {
-        return failureResult("当前工作区不是设计工作区，不能读写总图", "E_MAP_READ_ONLY");
-    }
     try {
         return await action(new MapService(ctx.workspace.path));
     } catch (error) {

@@ -415,19 +415,14 @@ function ChatErrorBanner({
     );
 }
 
-function EmptyState({ active, disabledReason }: { active: WorkspaceDetail; disabledReason: string | null }) {
+function EmptyState({ disabledReason }: { disabledReason: string | null }) {
     return (
         <div className="mc-chat__intro mc-chat__empty" data-testid="chat-empty">
             <span className="mc-chat__spark" aria-hidden="true">
                 <Sparkles size={24} />
             </span>
             <h2>对话还没有开始</h2>
-            <p>
-                {disabledReason ??
-                    (active.kind === "design"
-                        ? "描述要设计的系统，MindCode 会先梳理功能、入口与库表草案，再按确认结果写入总图。"
-                        : "描述你想整理的文档、笔记或代码任务；普通工作区不会生成总图。")}
-            </p>
+            <p>{disabledReason ?? "描述要设计的系统，MindCode 会先梳理功能、入口与库表草案，再按确认结果写入总图。"}</p>
             <ul className="mc-chat__features">
                 <li>
                     <Sparkles size={15} aria-hidden="true" />
@@ -1193,7 +1188,7 @@ export function ChatPanel({ shell, active }: ChatPanelProps) {
                     {latestCompaction ? <CompactionCard compaction={latestCompaction} /> : null}
 
                     {messages.length === 0 && !liveTurn && !sessionLoading ? (
-                        <EmptyState active={active} disabledReason={blockedReason} />
+                        <EmptyState disabledReason={blockedReason} />
                     ) : null}
 
                     {sessionLoading && !sessionView ? <div className="mc-chat__loading">正在准备会话…</div> : null}
@@ -1375,10 +1370,7 @@ export function ChatPanel({ shell, active }: ChatPanelProps) {
                             })}
                             {!pickerLoading && pickerResults.length === 0 ? (
                                 <div className="mc-ref-picker__empty">
-                                    {pickerError ??
-                                        (picker.kind === "node" && active.kind !== "design"
-                                            ? "普通工作区没有总图节点。"
-                                            : "没有匹配项，继续输入可缩小范围。")}
+                                    {pickerError ?? "没有匹配项，继续输入可缩小范围。"}
                                 </div>
                             ) : null}
                         </div>
@@ -1487,8 +1479,8 @@ export function ChatPanel({ shell, active }: ChatPanelProps) {
                             type="button"
                             className="mc-icon-button mc-icon-button--small"
                             aria-label="引用总图节点"
-                            title={active.kind === "design" ? "引用总图节点（#）" : "普通工作区没有总图节点"}
-                            disabled={composerDisabled || active.kind !== "design"}
+                            title="引用总图节点（#）"
+                            disabled={composerDisabled}
                             onClick={() => openPicker("node")}
                         >
                             <Hash size={13} aria-hidden="true" />

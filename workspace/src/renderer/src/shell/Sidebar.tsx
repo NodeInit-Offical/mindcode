@@ -16,8 +16,8 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { MouseEvent as ReactMouseEvent } from "react";
-import type { SessionSummaryView, WorkspaceSummary } from "../../../shared/ipc";
-import { formatRelativeTime, kindLabel } from "./format";
+import type { SessionSummaryView } from "../../../shared/ipc";
+import { formatRelativeTime } from "./format";
 import type { ShellController } from "./use-shell";
 
 interface SidebarProps {
@@ -41,12 +41,11 @@ interface WorkspaceCardProps {
     workspaceId?: string;
     name: string;
     path: string;
-    kind: WorkspaceSummary["kind"];
     readOnly?: boolean;
     lockLost?: boolean;
 }
 
-function WorkspaceCard({ workspaceId, name, path, kind, readOnly, lockLost }: WorkspaceCardProps) {
+function WorkspaceCard({ workspaceId, name, path, readOnly, lockLost }: WorkspaceCardProps) {
     return (
         <div
             className="mc-workspace-card"
@@ -55,9 +54,7 @@ function WorkspaceCard({ workspaceId, name, path, kind, readOnly, lockLost }: Wo
             aria-current="true"
         >
             <div className="mc-workspace-card__top">
-                <span className={`mc-kind-dot mc-kind-dot--${kind}`} aria-hidden="true" />
                 <strong>{name}</strong>
-                <span className={`mc-badge mc-badge--${kind}`}>{kindLabel(kind)}</span>
             </div>
             <p className="mc-workspace-card__path" title={path}>
                 {path}
@@ -164,9 +161,7 @@ export function Sidebar({ shell }: SidebarProps) {
                         <button
                             key={workspace.id}
                             type="button"
-                            className={`mc-rail-avatar mc-rail-avatar--${workspace.kind}${
-                                active?.path === workspace.path ? " is-active" : ""
-                            }`}
+                            className={`mc-rail-avatar${active?.path === workspace.path ? " is-active" : ""}`}
                             aria-label={`打开工作区 ${workspace.name}`}
                             title={workspace.name}
                             onClick={() => void shell.openWorkspace(workspace.path)}
@@ -225,7 +220,6 @@ export function Sidebar({ shell }: SidebarProps) {
                             workspaceId={active.workspace?.id}
                             name={active.name}
                             path={active.path}
-                            kind={active.kind}
                             readOnly={active.readOnly}
                             lockLost={active.lockLost}
                         />
@@ -238,7 +232,6 @@ export function Sidebar({ shell }: SidebarProps) {
                                 workspaceId={workspace.id}
                                 name={active.name}
                                 path={active.path}
-                                kind={active.kind}
                                 readOnly={active.readOnly}
                                 lockLost={active.lockLost}
                             />
@@ -252,11 +245,10 @@ export function Sidebar({ shell }: SidebarProps) {
                                 onClick={() => void shell.openWorkspace(workspace.path)}
                                 title={workspace.path}
                             >
-                                <span className={`mc-kind-dot mc-kind-dot--${workspace.kind}`} aria-hidden="true" />
                                 <span className="mc-workspace-row__body">
                                     <span className="mc-workspace-row__name">{workspace.name}</span>
                                     <span className="mc-workspace-row__meta">
-                                        {kindLabel(workspace.kind)} · {formatRelativeTime(workspace.lastOpenedAt)}
+                                        {formatRelativeTime(workspace.lastOpenedAt)}
                                     </span>
                                 </span>
                             </button>

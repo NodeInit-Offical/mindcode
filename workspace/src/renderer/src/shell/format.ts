@@ -1,4 +1,4 @@
-import type { WorkspaceKind, WorkspaceSort, WorkspaceSummary } from "../../../shared/ipc";
+import type { WorkspaceSort, WorkspaceSummary } from "../../../shared/ipc";
 
 export function greeting(now: Date = new Date()): string {
     const hour = now.getHours();
@@ -14,15 +14,8 @@ export function greeting(now: Date = new Date()): string {
     return "晚上好";
 }
 
-export function kindLabel(kind: WorkspaceKind): string {
-    return kind === "design" ? "设计" : "普通";
-}
-
-export type WorkspaceKindFilter = "all" | WorkspaceKind;
-
 export interface WorkspaceListFilter {
     query?: string;
-    kind?: WorkspaceKindFilter;
     sort?: WorkspaceSort;
 }
 
@@ -44,12 +37,8 @@ export function filterWorkspaces(
     options: WorkspaceListFilter = {},
 ): WorkspaceSummary[] {
     const tokens = (options.query ?? "").trim().toLowerCase().replaceAll("\\", "/").split(/\s+/).filter(Boolean);
-    const kind = options.kind ?? "all";
 
     const filtered = items.filter((item) => {
-        if (kind !== "all" && item.kind !== kind) {
-            return false;
-        }
         if (tokens.length === 0) {
             return true;
         }

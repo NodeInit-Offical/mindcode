@@ -2,16 +2,14 @@ import { copyFileSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 import { atomicWriteFile } from "../../util/atomic-write";
-import { detectWorkspaceKind, resolveWorkspaceLayout } from "./layout";
+import { resolveWorkspaceLayout } from "./layout";
 import { defaultWorkspaceName } from "./paths";
 import {
     WORKSPACE_METADATA_VERSION,
-    type WorkspaceKind,
     type WorkspaceWarning,
     isoDateTimeSchema,
     normalizeTags,
     workspaceDescriptionSchema,
-    workspaceKindSchema,
     workspaceNameSchema,
     workspaceTagsSchema,
     workspaceWarning,
@@ -20,7 +18,6 @@ import { stripControlCharacters } from "./text";
 
 export const workspaceMetadataSchema = z.object({
     schemaVersion: z.literal(WORKSPACE_METADATA_VERSION),
-    kind: workspaceKindSchema,
     name: workspaceNameSchema,
     description: workspaceDescriptionSchema.default(""),
     tags: workspaceTagsSchema.default([]),
@@ -158,10 +155,6 @@ export function readWorkspaceMetadata(
     let repaired = version !== WORKSPACE_METADATA_VERSION;
     const fallbackTime = now.toISOString();
 
-    const kind: WorkspaceKind =
-        parsed.kind === "design" || parsed.kind === "plain" ? parsed.kind : detectWorkspaceKind(root);
-    repaired ||= kind !== parsed.kind;
-
     const name = (() => {
         if (typeof parsed.name === "string") {
             const trimmed = stripControlCharacters(parsed.name).trim().slice(0, 120);
@@ -207,7 +200,6 @@ export function readWorkspaceMetadata(
 
     const candidate = {
         schemaVersion: WORKSPACE_METADATA_VERSION,
-        kind,
         name: name.value,
         description: description.value,
         tags: tags.value,

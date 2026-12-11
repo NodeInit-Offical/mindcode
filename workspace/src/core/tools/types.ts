@@ -52,7 +52,6 @@ export interface ToolPermissionView extends ToolPermissionRequest {
 
 export interface ToolWorkspace {
     path: string;
-    kind: "design" | "plain";
 }
 
 /** 需求 → 提纲的模型请求；由主进程注入真实 Provider，工具本身不持有密钥。 */

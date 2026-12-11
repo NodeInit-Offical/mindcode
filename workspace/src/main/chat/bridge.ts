@@ -576,14 +576,10 @@ export class ChatBridge {
             const access = this.sessions.access(turn.workspacePath, { write: true });
             let detail = access.store.read(turn.sessionId);
             const contextWindow = this.resolveContextWindow(request);
-            const systemPrompt =
-                access.workspace.kind === "design" ? `${SYSTEM_PROMPT}\n${DESIGN_PROMPT}` : SYSTEM_PROMPT;
+            const systemPrompt = `${SYSTEM_PROMPT}\n${DESIGN_PROMPT}`;
             let contextFiles = EMPTY_CONTEXT_FILES;
             try {
-                contextFiles = this.loadContext(
-                    { path: turn.workspacePath, kind: access.workspace.kind },
-                    turn.focusNodeIds,
-                );
+                contextFiles = this.loadContext({ path: turn.workspacePath }, turn.focusNodeIds);
             } catch {
                 // 上下文文件读取失败不阻断对话，按无规则/无总图摘要处理。
             }
@@ -853,7 +849,7 @@ export class ChatBridge {
                     break;
                 }
 
-                const results = await this.executeCalls(turn, access, calls, output);
+                const results = await this.executeCalls(turn, calls, output);
                 for (const item of results) {
                     const persisted = access.store.append(turn.sessionId, "tool.result", {
                         id: item.call.id,
@@ -965,7 +961,6 @@ export class ChatBridge {
 
     private async executeCalls(
         turn: ActiveTurn,
-        access: ReturnType<SessionBridge["access"]>,
         calls: readonly ParsedCall[],
         output: TurnOutput,
     ): Promise<Array<{ call: ParsedCall; result: ToolResult }>> {
@@ -988,13 +983,11 @@ export class ChatBridge {
                     batch.push(next);
                     index += 1;
                 }
-                const batchResults = await Promise.all(
-                    batch.map((item) => this.executeCall(turn, access, item, output)),
-                );
+                const batchResults = await Promise.all(batch.map((item) => this.executeCall(turn, item, output)));
                 results.push(...batchResults);
                 continue;
             }
-            results.push(await this.executeCall(turn, access, call, output));
+            results.push(await this.executeCall(turn, call, output));
             index += 1;
         }
         return results;
@@ -1002,7 +995,6 @@ export class ChatBridge {
 
     private async executeCall(
         turn: ActiveTurn,
-        access: ReturnType<SessionBridge["access"]>,
         call: ParsedCall,
         output: TurnOutput,
     ): Promise<{ call: ParsedCall; result: ToolResult }> {
@@ -1018,7 +1010,7 @@ export class ChatBridge {
             };
         }
         const context: ToolContext = {
-            workspace: { path: turn.workspacePath, kind: access.workspace.kind },
+            workspace: { path: turn.workspacePath },
             ...(this.allowPaths ? { allowPaths: this.allowPaths() } : {}),
             artifactsDir: resolveWorkspaceLayout(turn.workspacePath).artifactsDir,
             signal: turn.controller.signal,

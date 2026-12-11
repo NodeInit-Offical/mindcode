@@ -16,7 +16,6 @@ import {
     type TrashEntry,
     type WorkspaceAddInput,
     type WorkspaceEntry,
-    type WorkspaceKind,
     type WorkspaceUpdateInput,
     type WorkspaceWarning,
     createWorkspaceId,
@@ -46,7 +45,6 @@ export type WorkspaceSort = "recent" | "name" | "created";
 export interface ListWorkspacesOptions {
     query?: string;
     tag?: string;
-    kind?: WorkspaceKind;
     sort?: WorkspaceSort;
     limit?: number;
 }
@@ -250,9 +248,6 @@ export class WorkspaceRegistry {
 
         const filtered: WorkspaceListItem[] = [];
         for (const item of state.items) {
-            if (options.kind && item.kind !== options.kind) {
-                continue;
-            }
             if (tagFilter && !item.tags.some((tag) => tag.toLowerCase() === tagFilter)) {
                 continue;
             }
@@ -337,7 +332,6 @@ export class WorkspaceRegistry {
                 id,
                 name,
                 path: normalizedPath,
-                kind: parsed.data.kind,
                 description,
                 tags,
                 createdAt: now.toISOString(),
@@ -370,10 +364,6 @@ export class WorkspaceRegistry {
             }
             if (parsed.data.description !== undefined && parsed.data.description !== current.description) {
                 next.description = parsed.data.description;
-                changed = true;
-            }
-            if (parsed.data.kind !== undefined && parsed.data.kind !== current.kind) {
-                next.kind = parsed.data.kind;
                 changed = true;
             }
             if (parsed.data.tags !== undefined) {

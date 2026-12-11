@@ -35,7 +35,6 @@ export const IPC_CHANNELS = {
     workspaceClose: "workspace:close",
     workspaceRemove: "workspace:remove",
     workspaceRename: "workspace:rename",
-    workspaceUpgrade: "workspace:upgrade",
     workspaceRevokeTrust: "workspace:revoke-trust",
     workspaceEvent: "workspace:event",
     workspaceSearchFiles: "workspace:search-files",
@@ -272,7 +271,6 @@ export type AppMenuAction =
     | "settings"
     | "help";
 
-export type WorkspaceKind = "design" | "plain";
 export type WorkspaceTemplateId = "blank" | "web-admin" | "mobile-app";
 export type WorkspaceOpenReason = "uninitialized" | "metadata" | "trust" | "lock";
 export type WorkspaceMetadataStatus = "missing" | "loaded" | "repaired" | "corrupt" | "future";
@@ -299,7 +297,6 @@ export interface WorkspaceSummary {
     id: string;
     name: string;
     path: string;
-    kind: WorkspaceKind;
     description: string;
     tags: string[];
     createdAt: string;
@@ -308,9 +305,9 @@ export interface WorkspaceSummary {
     pathExists: boolean;
     nameConflict: boolean;
     pathHint: string;
-    /** design 工作区从 map.json 统计的总节点数；普通工作区或总图缺失时为 null。 */
+    /** 从 map.json 统计的总节点数；总图缺失时为 null。 */
     nodeCount: number | null;
-    /** sessions/ 下可识别的会话文件数；普通工作区也适用。 */
+    /** sessions/ 下可识别的会话文件数。 */
     sessionCount: number;
 }
 
@@ -318,7 +315,6 @@ export interface WorkspaceDetail {
     /** 未初始化目录没有注册项时为 null。 */
     workspace: WorkspaceSummary | null;
     path: string;
-    kind: WorkspaceKind;
     name: string;
     metadataStatus: WorkspaceMetadataStatus;
     readOnly: boolean;
@@ -331,7 +327,7 @@ export interface WorkspaceDetail {
     signals: WorkspaceSignals;
     lockHolder: WorkspaceLockHolder | null;
     warnings: WorkspaceWarning[];
-    /** design 工作区的总图节点统计；普通工作区或总图缺失时为 null。 */
+    /** 总图节点统计；总图缺失时为 null。 */
     mapOverview: WorkspaceMapOverview | null;
 }
 
@@ -346,7 +342,6 @@ export interface WorkspaceMapOverview {
 export interface WorkspaceListRequest {
     query?: string;
     tag?: string;
-    kind?: WorkspaceKind;
     sort?: WorkspaceSort;
     limit?: number;
 }
@@ -354,11 +349,10 @@ export interface WorkspaceListRequest {
 export interface WorkspaceCreateRequest {
     path: string;
     name?: string;
-    kind: WorkspaceKind;
     description?: string;
     tags?: string[];
     settings?: Record<string, unknown>;
-    /** 仅 design 生效；缺省为 blank。 */
+    /** 初始总图模板；缺省为 blank。 */
     template?: WorkspaceTemplateId;
 }
 
@@ -381,11 +375,6 @@ export interface WorkspaceRemoveRequest {
 export interface WorkspaceRenameRequest {
     id: string;
     name: string;
-}
-
-export interface WorkspaceUpgradeRequest {
-    target: string;
-    confirmed: boolean;
 }
 
 export interface WorkspaceRevokeTrustRequest {
@@ -918,7 +907,6 @@ export interface IpcContract {
     "workspace:close": { request: WorkspaceCloseRequest; response: undefined };
     "workspace:remove": { request: WorkspaceRemoveRequest; response: WorkspaceRemoveResult };
     "workspace:rename": { request: WorkspaceRenameRequest; response: WorkspaceSummary };
-    "workspace:upgrade": { request: WorkspaceUpgradeRequest; response: WorkspaceDetail };
     "workspace:revoke-trust": { request: WorkspaceRevokeTrustRequest; response: WorkspaceRevokeTrustResult };
     "workspace:search-files": { request: WorkspaceSearchFilesRequest; response: WorkspaceFileEntryView[] };
     "workspace:search-nodes": { request: WorkspaceSearchNodesRequest; response: WorkspaceNodeEntryView[] };
@@ -1023,7 +1011,6 @@ export interface MindCodeApi {
         close(request: WorkspaceCloseRequest): Promise<IpcResult<undefined>>;
         remove(request: WorkspaceRemoveRequest): Promise<IpcResult<WorkspaceRemoveResult>>;
         rename(request: WorkspaceRenameRequest): Promise<IpcResult<WorkspaceSummary>>;
-        upgrade(request: WorkspaceUpgradeRequest): Promise<IpcResult<WorkspaceDetail>>;
         revokeTrust(request: WorkspaceRevokeTrustRequest): Promise<IpcResult<WorkspaceRevokeTrustResult>>;
         searchFiles(request: WorkspaceSearchFilesRequest): Promise<IpcResult<WorkspaceFileEntryView[]>>;
         searchNodes(request: WorkspaceSearchNodesRequest): Promise<IpcResult<WorkspaceNodeEntryView[]>>;

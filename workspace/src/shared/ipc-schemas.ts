@@ -16,8 +16,6 @@ const ipcPathSchema = z
 
 const workspaceIdSchema = z.string().regex(/^ws_[0-9A-HJKMNP-TV-Z]{26}$/, "工作区 id 必须是 ws_ 前缀的 26 位 ULID");
 
-const workspaceKindSchema = z.enum(["design", "plain"]);
-
 const workspaceDisplayNameSchema = z
     .string()
     .trim()
@@ -181,7 +179,6 @@ export const workspaceListRequestSchema = z
     .object({
         query: z.string().trim().max(200).optional(),
         tag: z.string().trim().max(40).optional(),
-        kind: workspaceKindSchema.optional(),
         sort: z.enum(["recent", "name", "created"]).optional(),
         limit: z.number().int().min(1).max(1000).optional(),
     })
@@ -192,7 +189,6 @@ export const workspaceCreateRequestSchema = z
     .object({
         path: ipcPathSchema,
         name: z.string().trim().min(1, "名称不能为空").max(120, "名称过长").optional(),
-        kind: workspaceKindSchema,
         description: z.string().trim().max(2000, "说明过长").default(""),
         tags: workspaceTagsSchema.default([]),
         settings: z.record(z.string(), z.unknown()).default({}),
@@ -224,13 +220,6 @@ export const workspaceRenameRequestSchema = z
     .object({
         id: workspaceIdSchema,
         name: workspaceDisplayNameSchema,
-    })
-    .strict();
-
-export const workspaceUpgradeRequestSchema = z
-    .object({
-        target: ipcPathSchema,
-        confirmed: z.boolean(),
     })
     .strict();
 

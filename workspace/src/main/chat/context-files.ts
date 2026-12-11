@@ -5,7 +5,7 @@ import { MapService, buildMapContextSummary, validateMapDocument } from "../../d
 /**
  * 主进程侧工作区上下文读取（T5-01）：
  * - AGENTS.md 只读取前 8 KB，超出部分截断并显式提示；
- * - design 工作区读取总图并生成 L0/L1 摘要，聚焦节点追加 L2；
+ * - 读取总图并生成 L0/L1 摘要，聚焦节点追加 L2；
  * - 读取失败不阻断对话，只返回空摘要与错误说明。
  */
 export const AGENTS_MAX_BYTES = 8 * 1_024;
@@ -13,7 +13,6 @@ export const MAX_CONTEXT_FOCUS_NODES = 5;
 
 export interface WorkspaceContextTarget {
     path: string;
-    kind: "design" | "plain";
 }
 
 export interface WorkspaceContextFiles {
@@ -92,9 +91,6 @@ export function readWorkspaceContext(
         mapErrors: 0,
         mapWarnings: 0,
     };
-    if (target.kind !== "design") {
-        return result;
-    }
     try {
         const service = new MapService(target.path);
         const snapshot = service.load();

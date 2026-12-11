@@ -2,33 +2,29 @@ import { existsSync, mkdirSync, readdirSync, rmSync, statSync } from "node:fs";
 import type { Dirent } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
-import { readMapStorage, resolveMapPaths, writeMapStorage } from "../../design";
+import { resolveMapPaths, writeMapStorage } from "../../design";
 import { WorkspaceError } from "./errors";
-import { detectWorkspaceKind, isDirectory, resolveWorkspaceLayout } from "./layout";
-import type { WorkspaceLayout } from "./layout";
+import { isDirectory, resolveWorkspaceLayout } from "./layout";
 import {
     type FileLockHandle,
     type FileLockHolder,
     type FileLockOptions,
     readFileLockHolder,
     tryAcquireFileLock,
-    withFileLock,
 } from "./lock";
 import { createInitialMapDocument, validateInitialMapDocument } from "./map-bootstrap";
-import { backupWorkspaceMetadata, readWorkspaceMetadata, writeWorkspaceMetadata } from "./metadata";
+import { readWorkspaceMetadata, writeWorkspaceMetadata } from "./metadata";
 import type { WorkspaceMetadata, WorkspaceMetadataStatus } from "./metadata";
 import { assertWorkspacePathAllowed, defaultWorkspaceName, normalizeWorkspacePath } from "./paths";
 import { WorkspaceRegistry } from "./registry";
 import {
     WORKSPACE_METADATA_VERSION,
     type WorkspaceEntry,
-    type WorkspaceKind,
     type WorkspaceTemplateId,
     type WorkspaceWarning,
     formatWorkspaceIssues,
     normalizeTags,
     workspaceDescriptionSchema,
-    workspaceKindSchema,
     workspaceNameSchema,
     workspacePathSchema,
     workspaceTagsSchema,
@@ -49,7 +45,6 @@ export type WorkspaceOpenReason = "uninitialized" | "metadata" | "trust" | "lock
 
 export interface WorkspaceSession {
     path: string;
-    kind: WorkspaceKind;
     metadata: WorkspaceMetadata | null;
     metadataStatus: WorkspaceMetadataStatus;
     trusted: boolean;
@@ -71,11 +66,10 @@ export interface WorkspaceSession {
 export interface CreateWorkspaceInput {
     path: string;
     name?: string;
-    kind: WorkspaceKind;
     description?: string;
     tags?: string[];
     settings?: Record<string, unknown>;
-    /** 仅 design 生效；默认 blank。 */
+    /** 初始总图模板；默认 blank。 */
     template?: WorkspaceTemplateId;
 }
 
@@ -95,20 +89,6 @@ export interface OpenWorkspaceOptions {
     register?: boolean;
 }
 
-export interface UpgradeWorkspaceOptions {
-    /** 必须显式为 true，对应 GUI 的二次确认。 */
-    confirmed: boolean;
-}
-
-export interface UpgradeWorkspaceResult {
-    changed: boolean;
-    metadata: WorkspaceMetadata;
-    entry: WorkspaceEntry | null;
-    backupFile: string | null;
-    createdMap: boolean;
-    warnings: WorkspaceWarning[];
-}
-
 export interface WorkspaceLifecycleOptions {
     now?: () => Date;
     platform?: NodeJS.Platform;
@@ -123,7 +103,6 @@ const createWorkspaceInputSchema = z
     .object({
         path: workspacePathSchema,
         name: workspaceNameSchema.optional(),
-        kind: workspaceKindSchema,
         description: workspaceDescriptionSchema.default(""),
         tags: workspaceTagsSchema.default([]),
         settings: z.record(z.string(), z.unknown()).default({}),
@@ -237,7 +216,6 @@ function cleanupCreatedWorkspace(root: string, createdDirectory: boolean): void 
 
 interface SessionState {
     path: string;
-    kind: WorkspaceKind;
     metadata: WorkspaceMetadata | null;
     metadataStatus: WorkspaceMetadataStatus;
     trusted: boolean;
@@ -255,7 +233,6 @@ function buildSession(state: SessionState): WorkspaceSession {
     let closed = false;
     return {
         path: state.path,
-        kind: state.kind,
         metadata: state.metadata,
         metadataStatus: state.metadataStatus,
         trusted: state.trusted,
@@ -350,18 +327,6 @@ export class WorkspaceLifecycle {
         return this.resolvePath(target, { mustExist: true });
     }
 
-    /**
-     * 升级需要独占工作区。若当前进程已经通过打开的工作区会话持有同一把锁，
-     * 则直接复用（生命周期操作均为同步）；否则走跨进程阻塞锁。
-     */
-    private withWorkspaceLock<T>(layout: WorkspaceLayout, action: () => T): T {
-        const holder = readFileLockHolder(layout.workspaceLockFile);
-        if (holder?.pid === process.pid) {
-            return action();
-        }
-        return withFileLock(layout.workspaceLockFile, action, this.lockOptions);
-    }
-
     create(input: CreateWorkspaceInput): CreateWorkspaceResult {
         const parsed = createWorkspaceInputSchema.safeParse(input);
         if (!parsed.success) {
@@ -394,7 +359,6 @@ export class WorkspaceLifecycle {
         const tags = normalizeTags(parsed.data.tags);
         const metadata: WorkspaceMetadata = {
             schemaVersion: WORKSPACE_METADATA_VERSION,
-            kind: parsed.data.kind,
             name,
             description: parsed.data.description,
             tags,
@@ -418,15 +382,12 @@ export class WorkspaceLifecycle {
             ensureDirectory(layout.sessionsDir);
             ensureDirectory(layout.artifactsDir);
             ensureDirectory(layout.localTmpDir);
-            if (metadata.kind === "design") {
-                writeInitialMap(root, metadata, now, parsed.data.template);
-            }
+            writeInitialMap(root, metadata, now, parsed.data.template);
             // workspace.json 最后写入，作为“初始化完成”的标记。
             writeWorkspaceMetadata(root, metadata);
             entry = this.registry.add({
                 path: root,
                 name,
-                kind: metadata.kind,
                 description: metadata.description,
                 tags: metadata.tags,
             });
@@ -455,7 +416,6 @@ export class WorkspaceLifecycle {
         return {
             session: buildSession({
                 path: root,
-                kind: metadata.kind,
                 metadata,
                 metadataStatus: "loaded",
                 trusted: true,
@@ -527,20 +487,14 @@ export class WorkspaceLifecycle {
 
         if (metadataState.metadata && options.register !== false) {
             try {
-                const stored =
+                const entry =
                     this.registry.findByPath(root) ??
                     this.registry.add({
                         path: root,
                         name: metadataState.metadata.name,
-                        kind: metadataState.metadata.kind,
                         description: metadataState.metadata.description,
                         tags: metadataState.metadata.tags,
                     });
-                // workspace.json 是类型真相源；注册表只补齐显示字段，不动用户改过的名称。
-                const entry =
-                    stored.kind === metadataState.metadata.kind
-                        ? stored
-                        : this.registry.update(stored.id, { kind: metadataState.metadata.kind });
                 this.registry.recordOpened(entry.id);
             } catch (error) {
                 warnings.push(
@@ -553,10 +507,8 @@ export class WorkspaceLifecycle {
             }
         }
 
-        const kind = metadataState.metadata?.kind ?? detectWorkspaceKind(root);
         return buildSession({
             path: root,
-            kind,
             metadata: metadataState.metadata,
             metadataStatus: metadataState.status,
             trusted,
@@ -568,152 +520,6 @@ export class WorkspaceLifecycle {
             lockHolder,
             warnings,
             lock,
-        });
-    }
-
-    upgrade(target: string, options: UpgradeWorkspaceOptions): UpgradeWorkspaceResult {
-        if (options.confirmed !== true) {
-            throw new WorkspaceError("E_WS_CONFIRM_REQUIRED", "升级工作区需要用户二次确认");
-        }
-        const root = this.resolveTarget(target);
-        const layout = resolveWorkspaceLayout(root);
-        const initialState = readWorkspaceMetadata(root, { now: this.now() });
-        if (initialState.readOnly) {
-            throw new WorkspaceError("E_WS_READ_ONLY", initialState.warnings[0]?.message ?? "工作区当前为只读", root);
-        }
-        if (!initialState.metadata) {
-            throw new WorkspaceError("E_WS_INVALID", `workspace.json 不存在或不可用：${root}`, root);
-        }
-        if (initialState.metadata.kind === "design") {
-            return {
-                changed: false,
-                metadata: initialState.metadata,
-                entry: this.registry.findByPath(root),
-                backupFile: null,
-                createdMap: false,
-                warnings: [],
-            };
-        }
-
-        const signals = scanWorkspaceSignals(root);
-        if (signals.hasSignals && !this.trustStore.isTrusted(root)) {
-            throw new WorkspaceError("E_WS_TRUST_REQUIRED", "工作区尚未信任，不能升级", root);
-        }
-
-        return this.withWorkspaceLock(layout, () => {
-            const current = readWorkspaceMetadata(root, { now: this.now() });
-            if (current.readOnly) {
-                throw new WorkspaceError("E_WS_READ_ONLY", current.warnings[0]?.message ?? "工作区当前为只读", root);
-            }
-            if (!current.metadata) {
-                throw new WorkspaceError("E_WS_INVALID", `workspace.json 不存在或不可用：${root}`, root);
-            }
-            if (current.metadata.kind === "design") {
-                return {
-                    changed: false,
-                    metadata: current.metadata,
-                    entry: this.registry.findByPath(root),
-                    backupFile: null,
-                    createdMap: false,
-                    warnings: [],
-                };
-            }
-
-            let backupFile: string;
-            try {
-                backupFile = backupWorkspaceMetadata(root);
-            } catch (error) {
-                throw new WorkspaceError(
-                    "E_WS_BACKUP_FAILED",
-                    `升级前备份 workspace.json 失败：${(error as Error).message}`,
-                    root,
-                );
-            }
-
-            const now = this.now();
-            const designExisted = existsSync(layout.designDir);
-            let createdMap = false;
-            if (existsSync(layout.mapFile)) {
-                try {
-                    const snapshot = readMapStorage(resolveMapPaths(root));
-                    const errors = validateInitialMapDocument(snapshot.document);
-                    if (errors.length > 0) {
-                        throw new WorkspaceError(
-                            "E_WS_MAP_INVALID",
-                            `design/map.json 固定结构非法：${errors.join("; ")}`,
-                            layout.mapFile,
-                        );
-                    }
-                } catch (error) {
-                    if (error instanceof WorkspaceError) {
-                        throw error;
-                    }
-                    throw new WorkspaceError(
-                        "E_WS_MAP_INVALID",
-                        `design/map.json 不是受支持的三图存储：${(error as Error).message}`,
-                        layout.mapFile,
-                    );
-                }
-            } else {
-                writeInitialMap(root, current.metadata, now, "blank");
-                createdMap = true;
-            }
-
-            const upgraded: WorkspaceMetadata = {
-                ...current.metadata,
-                kind: "design",
-                updatedAt: now.toISOString(),
-            };
-            try {
-                writeWorkspaceMetadata(root, upgraded, { extra: current.raw });
-            } catch (error) {
-                if (createdMap) {
-                    try {
-                        rmSync(layout.mapFile, { force: true });
-                    } catch {
-                        // 保留文件也不影响回滚元数据。
-                    }
-                }
-                if (!designExisted) {
-                    try {
-                        rmSync(layout.designDir, { recursive: true, force: true });
-                    } catch {
-                        // 同上。
-                    }
-                }
-                throw error;
-            }
-
-            const warnings: WorkspaceWarning[] = [];
-            let entry = this.registry.findByPath(root);
-            try {
-                entry = entry
-                    ? this.registry.update(entry.id, { kind: "design" })
-                    : this.registry.add({
-                          path: root,
-                          name: upgraded.name,
-                          kind: "design",
-                          description: upgraded.description,
-                          tags: upgraded.tags,
-                      });
-            } catch (error) {
-                warnings.push(
-                    workspaceWarning(
-                        "WS_REGISTRY_WRITE_FAILED",
-                        `升级后更新工作区注册表失败：${(error as Error).message}`,
-                        this.registry.paths.registryFile,
-                    ),
-                );
-            }
-
-            return {
-                changed: true,
-                metadata: upgraded,
-                entry,
-                backupFile,
-                createdMap,
-                warnings,
-            };
         });
     }
 

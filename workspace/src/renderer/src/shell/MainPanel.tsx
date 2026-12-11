@@ -28,7 +28,7 @@ import { MapCanvas } from "../map/MapCanvas";
 import { MapCatalogPanel } from "../map/MapCatalogPanel";
 import { mapUiActions } from "../map/map-ui-store";
 import { ChatPanel } from "./chat/ChatPanel";
-import { type WorkspaceKindFilter, filterWorkspaces, formatRelativeTime, greeting, kindLabel } from "./format";
+import { filterWorkspaces, formatRelativeTime, greeting } from "./format";
 import type { ShellController } from "./use-shell";
 
 interface MainPanelProps {
@@ -64,12 +64,6 @@ const SORT_OPTIONS: Array<{ value: WorkspaceSort; label: string }> = [
     { value: "created", label: "创建时间" },
 ];
 
-const KIND_FILTERS: Array<{ value: WorkspaceKindFilter; label: string }> = [
-    { value: "all", label: "全部" },
-    { value: "design", label: "设计" },
-    { value: "plain", label: "普通" },
-];
-
 interface WorkspaceMenuState {
     workspace: WorkspaceSummary;
     x: number;
@@ -82,15 +76,14 @@ function usageLabel(workspace: WorkspaceSummary): string {
     if (!workspace.pathExists) {
         return "目录缺失";
     }
-    if (workspace.kind === "design") {
-        return workspace.nodeCount === null ? "节点待统计" : `${workspace.nodeCount} 节点`;
+    if (workspace.nodeCount === null) {
+        return `${workspace.sessionCount} 会话`;
     }
-    return `${workspace.sessionCount} 会话`;
+    return `${workspace.nodeCount} 节点 · ${workspace.sessionCount} 会话`;
 }
 
 function Welcome({ shell }: { shell: ShellController }) {
     const [query, setQuery] = useState("");
-    const [kindFilter, setKindFilter] = useState<WorkspaceKindFilter>("all");
     const [sort, setSort] = useState<WorkspaceSort>("recent");
     const [showAll, setShowAll] = useState(false);
     const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -99,11 +92,11 @@ function Welcome({ shell }: { shell: ShellController }) {
     const listRef = useRef<HTMLUListElement>(null);
 
     const filtered = useMemo(
-        () => filterWorkspaces(shell.workspaces, { query, kind: kindFilter, sort }),
-        [kindFilter, query, shell.workspaces, sort],
+        () => filterWorkspaces(shell.workspaces, { query, sort }),
+        [query, shell.workspaces, sort],
     );
     const searching = query.trim().length > 0;
-    const filteredByToolbar = searching || kindFilter !== "all";
+    const filteredByToolbar = searching;
     const canExpand = !searching && filtered.length > RECENT_PAGE_SIZE;
     const limited = canExpand && !showAll;
     const visible = limited ? filtered.slice(0, RECENT_PAGE_SIZE) : filtered;
@@ -198,7 +191,7 @@ function Welcome({ shell }: { shell: ShellController }) {
 
                 <header className="mc-welcome__header">
                     <p className="mc-eyebrow">{greeting()} · 本地优先</p>
-                    <h1>开始一个设计工作区</h1>
+                    <h1>开始一个工作区</h1>
                     <p className="mc-welcome__lead">
                         用对话梳理需求，把功能、入口与库表沉淀成一张可演进的总图。所有文件留在本地，可以直接纳入 Git。
                     </p>
@@ -214,7 +207,7 @@ function Welcome({ shell }: { shell: ShellController }) {
                             <Plus size={22} />
                         </span>
                         <span className="mc-action-card__body">
-                            <strong>新建设计工作区</strong>
+                            <strong>新建工作区</strong>
                             <span>初始化功能 / 入口 / 库表三个固定分支</span>
                         </span>
                         <ArrowRight size={18} aria-hidden="true" />
@@ -289,19 +282,6 @@ function Welcome({ shell }: { shell: ShellController }) {
                                         ) : null}
                                     </span>
                                 </label>
-                                <fieldset className="mc-segmented mc-segmented--compact" aria-label="工作区类型">
-                                    {KIND_FILTERS.map((option) => (
-                                        <button
-                                            key={option.value}
-                                            type="button"
-                                            className={`mc-segmented__item${kindFilter === option.value ? " is-active" : ""}`}
-                                            aria-pressed={kindFilter === option.value}
-                                            onClick={() => setKindFilter(option.value)}
-                                        >
-                                            {option.label}
-                                        </button>
-                                    ))}
-                                </fieldset>
                                 <label className="mc-sort">
                                     <span>排序</span>
                                     <select
@@ -321,14 +301,11 @@ function Welcome({ shell }: { shell: ShellController }) {
                             {filtered.length === 0 ? (
                                 <div className="mc-empty-panel" data-testid="welcome-empty-search">
                                     <Search size={22} aria-hidden="true" />
-                                    <p>没有匹配的工作区。换个关键词，或查看全部类型。</p>
+                                    <p>没有匹配的工作区。换个关键词试试。</p>
                                     <button
                                         type="button"
                                         className="mc-button mc-button--ghost"
-                                        onClick={() => {
-                                            setQuery("");
-                                            setKindFilter("all");
-                                        }}
+                                        onClick={() => setQuery("")}
                                     >
                                         清空筛选
                                     </button>
@@ -361,22 +338,12 @@ function Welcome({ shell }: { shell: ShellController }) {
                                             }}
                                             onKeyDown={(event) => handleRowKeyDown(event, workspace)}
                                         >
-                                            <span
-                                                className={`mc-recent-item__icon mc-recent-item__icon--${workspace.kind}`}
-                                                aria-hidden="true"
-                                            >
-                                                {workspace.kind === "design" ? (
-                                                    <Network size={18} />
-                                                ) : (
-                                                    <MessageSquare size={18} />
-                                                )}
+                                            <span className="mc-recent-item__icon" aria-hidden="true">
+                                                <Network size={18} />
                                             </span>
                                             <span className="mc-recent-item__body">
                                                 <span className="mc-recent-item__title">
                                                     <strong>{workspace.name}</strong>
-                                                    <span className={`mc-badge mc-badge--${workspace.kind}`}>
-                                                        {kindLabel(workspace.kind)}
-                                                    </span>
                                                     {workspace.nameConflict ? (
                                                         <span className="mc-recent-item__hint" title={workspace.path}>
                                                             {workspace.pathHint}
@@ -440,7 +407,7 @@ function Welcome({ shell }: { shell: ShellController }) {
                             <Sparkles size={16} aria-hidden="true" />
                             <span>
                                 <strong>查看示例结构</strong>
-                                <span>CFUQ 设计工作区的三分支</span>
+                                <span>CFUQ 示例工作区的三分支</span>
                             </span>
                         </button>
                         <button type="button" className="mc-example" onClick={() => shell.setOverlay("help")}>
@@ -461,7 +428,7 @@ function Welcome({ shell }: { shell: ShellController }) {
                     {showExample ? (
                         <div className="mc-example-preview" data-testid="welcome-example">
                             <div>
-                                <p className="mc-eyebrow">CFUQ 示例 · 设计工作区</p>
+                                <p className="mc-eyebrow">CFUQ 示例 · 工作区结构</p>
                                 <strong>根节点下固定三个分支</strong>
                                 <p>
                                     功能模型、入口模型与库表模型各自承载节点；后续由对话生成补丁，逐项确认后写入总图。
@@ -625,8 +592,7 @@ function ConnectionBanner({ shell }: { shell: ShellController }) {
 }
 
 function WorkspaceShell({ shell, active }: { shell: ShellController; active: WorkspaceDetail }) {
-    const tab = active.kind === "plain" ? "chat" : shell.route.tab;
-    const needsUpgrade = active.kind === "plain";
+    const tab = shell.route.tab;
     const openCatalogNode = useCallback(
         (nodeId: string): void => {
             // 目录页与总图分处不同路由；先记下详情根节点，画布挂载加载后再打开。
@@ -655,36 +621,20 @@ function WorkspaceShell({ shell, active }: { shell: ShellController; active: Wor
                         type="button"
                         role="tab"
                         aria-selected={tab === "map"}
-                        aria-disabled={needsUpgrade ? "true" : undefined}
-                        className={`mc-tab${tab === "map" ? " is-active" : ""}${needsUpgrade ? " is-disabled" : ""}`}
-                        title={needsUpgrade ? "普通工作区没有总图，可先升级" : undefined}
-                        onClick={() => {
-                            if (needsUpgrade) {
-                                shell.setOverlay("upgrade");
-                                return;
-                            }
-                            shell.setRoute({ view: "workspace", tab: "map" });
-                        }}
+                        className={`mc-tab${tab === "map" ? " is-active" : ""}`}
+                        onClick={() => shell.setRoute({ view: "workspace", tab: "map" })}
                         data-testid="tab-map"
                     >
                         <MapIcon size={15} aria-hidden="true" />
                         总图
-                        {needsUpgrade ? <span className="mc-tab__hint">升级后可用</span> : null}
                     </button>
                     <button
                         type="button"
                         role="tab"
                         aria-selected={tab === "modules"}
-                        aria-disabled={needsUpgrade ? "true" : undefined}
-                        className={`mc-tab${tab === "modules" ? " is-active" : ""}${needsUpgrade ? " is-disabled" : ""}`}
-                        title={needsUpgrade ? "普通工作区没有功能模块，可先升级" : "查看全部功能模块"}
-                        onClick={() => {
-                            if (needsUpgrade) {
-                                shell.setOverlay("upgrade");
-                                return;
-                            }
-                            shell.setRoute({ view: "workspace", tab: "modules" });
-                        }}
+                        className={`mc-tab${tab === "modules" ? " is-active" : ""}`}
+                        title="查看全部功能模块"
+                        onClick={() => shell.setRoute({ view: "workspace", tab: "modules" })}
                         data-testid="tab-modules"
                     >
                         <Boxes size={15} aria-hidden="true" />
@@ -694,16 +644,9 @@ function WorkspaceShell({ shell, active }: { shell: ShellController; active: Wor
                         type="button"
                         role="tab"
                         aria-selected={tab === "uis"}
-                        aria-disabled={needsUpgrade ? "true" : undefined}
-                        className={`mc-tab${tab === "uis" ? " is-active" : ""}${needsUpgrade ? " is-disabled" : ""}`}
-                        title={needsUpgrade ? "普通工作区没有用户界面，可先升级" : "查看全部用户界面"}
-                        onClick={() => {
-                            if (needsUpgrade) {
-                                shell.setOverlay("upgrade");
-                                return;
-                            }
-                            shell.setRoute({ view: "workspace", tab: "uis" });
-                        }}
+                        className={`mc-tab${tab === "uis" ? " is-active" : ""}`}
+                        title="查看全部用户界面"
+                        onClick={() => shell.setRoute({ view: "workspace", tab: "uis" })}
                         data-testid="tab-uis"
                     >
                         <AppWindow size={15} aria-hidden="true" />
@@ -721,19 +664,19 @@ function WorkspaceShell({ shell, active }: { shell: ShellController; active: Wor
                 <>
                     <ReadOnlyBanner shell={shell} active={active} />
                     <WarningDetails warnings={active.warnings} />
-                    {tab === "map" && active.kind === "design" ? (
+                    {tab === "map" ? (
                         <MapCanvas
                             workspacePath={active.path}
                             readOnlyHint={active.readOnly || active.lockLost || active.needsTrust}
                         />
-                    ) : tab === "modules" && active.kind === "design" ? (
+                    ) : tab === "modules" ? (
                         <MapCatalogPanel
                             key={`modules:${active.path}`}
                             workspacePath={active.path}
                             kind="functionModule"
                             onOpen={openCatalogNode}
                         />
-                    ) : tab === "uis" && active.kind === "design" ? (
+                    ) : tab === "uis" ? (
                         <MapCatalogPanel
                             key={`uis:${active.path}`}
                             workspacePath={active.path}
@@ -763,7 +706,7 @@ function ReadOnlyBanner({ shell, active }: { shell: ShellController; active: Wor
         ? "当前会话已降级为只读，请关闭后重新打开，避免覆盖其他人的修改。"
         : active.needsTrust
           ? "这个目录包含 AGENTS.md 或脚本。确认信任前不会读取文件内容，也不会执行命令。"
-          : "元数据损坏或版本过新，MindCode 不会覆盖未知内容；请先备份或升级工作区。";
+          : "元数据损坏或版本过新，MindCode 不会覆盖未知内容；请先备份或重建工作区。";
 
     return (
         <output className={`mc-banner mc-banner--${lockLost ? "danger" : "warning"}`}>
@@ -828,10 +771,10 @@ function UninitializedState({ shell, active }: { shell: ShellController; active:
                 <button
                     type="button"
                     className="mc-button mc-button--primary"
-                    onClick={() => void shell.createWorkspace({ path: active.path, kind: "design" })}
+                    onClick={() => void shell.createWorkspace({ path: active.path })}
                 >
                     <Plus size={15} aria-hidden="true" />
-                    初始化为设计工作区
+                    初始化工作区
                 </button>
                 <button
                     type="button"

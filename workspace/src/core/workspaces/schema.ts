@@ -50,10 +50,7 @@ function noControlCharacters(value: string): boolean {
     return !hasControlCharacters(value);
 }
 
-export const workspaceKindSchema = z.enum(["design", "plain"]);
-export type WorkspaceKind = z.output<typeof workspaceKindSchema>;
-
-/** 新建 design 工作区时可选的初始总图模板；plain 工作区忽略该字段。 */
+/** 新建工作区时可选的初始总图模板。 */
 export const workspaceTemplateIdSchema = z.enum(["blank", "web-admin", "mobile-app"]);
 export type WorkspaceTemplateId = z.output<typeof workspaceTemplateIdSchema>;
 
@@ -97,7 +94,6 @@ export const workspaceEntrySchema = z.object({
     id: workspaceIdSchema,
     name: workspaceNameSchema,
     path: workspacePathSchema,
-    kind: workspaceKindSchema,
     description: workspaceDescriptionSchema.default(""),
     tags: workspaceTagsSchema.default([]),
     createdAt: isoDateTimeSchema,
@@ -110,7 +106,6 @@ export const workspaceAddInputSchema = z
     .object({
         path: workspacePathSchema,
         name: workspaceNameSchema.optional(),
-        kind: workspaceKindSchema.default("plain"),
         description: workspaceDescriptionSchema.default(""),
         tags: workspaceTagsSchema.default([]),
     })
@@ -122,7 +117,6 @@ export const workspaceUpdateInputSchema = z
         name: workspaceNameSchema,
         description: workspaceDescriptionSchema,
         tags: workspaceTagsSchema,
-        kind: workspaceKindSchema,
     })
     .partial()
     .strict();

@@ -14,7 +14,6 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { ModelSwitcher } from "./ModelSwitcher";
-import { kindLabel } from "./format";
 import { themeLabel } from "./theme";
 import type { ShellController } from "./use-shell";
 
@@ -74,11 +73,7 @@ export function TopBar({ shell }: TopBarProps) {
                     data-testid="workspace-switcher"
                 >
                     <span className="mc-workspace-switcher__name">{active ? active.name : "选择工作区"}</span>
-                    {active ? (
-                        <span className={`mc-badge mc-badge--${active.kind}`}>{kindLabel(active.kind)}</span>
-                    ) : (
-                        <span className="mc-workspace-switcher__hint">未打开</span>
-                    )}
+                    {active ? null : <span className="mc-workspace-switcher__hint">未打开</span>}
                     <ChevronDown size={14} aria-hidden="true" />
                 </button>
 
@@ -97,12 +92,7 @@ export function TopBar({ shell }: TopBarProps) {
                                         aria-current={active && active.path === workspace.path ? "true" : undefined}
                                         onClick={() => pickWorkspace(workspace.path)}
                                     >
-                                        <span
-                                            className={`mc-kind-dot mc-kind-dot--${workspace.kind}`}
-                                            aria-hidden="true"
-                                        />
                                         <span className="mc-menu__item-name">{workspace.name}</span>
-                                        <span className="mc-menu__item-meta">{kindLabel(workspace.kind)}</span>
                                         {active && active.path === workspace.path ? (
                                             <Check size={14} aria-hidden="true" />
                                         ) : null}

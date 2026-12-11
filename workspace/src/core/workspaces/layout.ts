@@ -1,6 +1,5 @@
-import { existsSync, statSync } from "node:fs";
+import { statSync } from "node:fs";
 import { join } from "node:path";
-import type { WorkspaceKind } from "./schema";
 
 export interface WorkspaceLayout {
     root: string;
@@ -19,7 +18,7 @@ export interface WorkspaceLayout {
     mapExportsDir: string;
 }
 
-/** 工作区目录布局（03 §9.2）。design 相关路径仅在 design 工作区使用。 */
+/** 工作区目录布局（03 §9.2）。每个工作区都包含 design/ 总图目录。 */
 export function resolveWorkspaceLayout(root: string): WorkspaceLayout {
     const designDir = join(root, "design");
     return {
@@ -38,11 +37,6 @@ export function resolveWorkspaceLayout(root: string): WorkspaceLayout {
         mapHistoryDir: join(designDir, "history"),
         mapExportsDir: join(designDir, "exports"),
     };
-}
-
-/** 已有目录没有 workspace.json 时，用 design/map.json 是否存在推断形态。 */
-export function detectWorkspaceKind(root: string): WorkspaceKind {
-    return existsSync(join(root, "design", "map.json")) ? "design" : "plain";
 }
 
 export function isDirectory(pathValue: string): boolean {

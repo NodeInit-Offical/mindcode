@@ -4,7 +4,6 @@ import type {
     ChatUsageView,
     SessionToolView,
     ThemePreference,
-    WorkspaceDetail,
 } from "../../../shared/ipc";
 
 export type ShellView = "welcome" | "workspace";
@@ -22,7 +21,6 @@ export type Overlay =
     | "create"
     | "open"
     | "trust"
-    | "upgrade"
     | "revoke-trust"
     | "remove"
     | "rename"
@@ -75,13 +73,6 @@ export interface ChatErrorNotice {
     code: string;
     message: string;
     retryable: boolean;
-}
-
-export interface CreateWorkspaceDraft {
-    path: string;
-    name: string;
-    kind: WorkspaceDetail["kind"];
-    description: string;
 }
 
 /** 新建向导里选择“导入需求文档”后，在对话页保留的待发送引用。 */

@@ -27,7 +27,6 @@ import type {
     WorkspaceSearchFilesRequest,
     WorkspaceSearchNodesRequest,
     WorkspaceSummary,
-    WorkspaceUpgradeRequest,
 } from "../../shared/ipc";
 import { describeWorkspaceFiles, readDesignMapDocument, searchWorkspaceFiles, searchWorkspaceNodes } from "./search";
 
@@ -58,10 +57,10 @@ function readMapOverview(mapFile: string): WorkspaceMapOverview | null {
     return document ? summarizeMapOverview(document) : null;
 }
 
-function readMetrics(root: string, kind: WorkspaceSummary["kind"]): WorkspaceMetrics {
+function readMetrics(root: string): WorkspaceMetrics {
     const layout = resolveWorkspaceLayout(root);
     return {
-        nodeCount: kind === "design" ? countMapNodes(layout.mapFile) : null,
+        nodeCount: countMapNodes(layout.mapFile),
         sessionCount: countSessions(layout.sessionsDir),
     };
 }
@@ -69,7 +68,6 @@ function readMetrics(root: string, kind: WorkspaceSummary["kind"]): WorkspaceMet
 /** 已打开工作区的只读快照，供会话/对话服务校验渲染进程传入的路径。 */
 export interface OpenWorkspaceInfo {
     path: string;
-    kind: WorkspaceSummary["kind"];
     readOnly: boolean;
     lockLost: boolean;
     trusted: boolean;
@@ -120,19 +118,15 @@ export class WorkspaceBridge {
             .list({
                 query: request.query,
                 tag: request.tag,
-                kind: request.kind,
                 sort: request.sort,
                 limit: request.limit,
             })
             .map((item) => {
-                const metrics = item.pathExists
-                    ? readMetrics(item.path, item.kind)
-                    : { nodeCount: null, sessionCount: 0 };
+                const metrics = item.pathExists ? readMetrics(item.path) : { nodeCount: null, sessionCount: 0 };
                 return {
                     id: item.id,
                     name: item.name,
                     path: item.path,
-                    kind: item.kind,
                     description: item.description,
                     tags: [...item.tags],
                     createdAt: item.createdAt,
@@ -151,7 +145,6 @@ export class WorkspaceBridge {
         const result = this.lifecycle.create({
             path: request.path,
             name: request.name,
-            kind: request.kind,
             description: request.description,
             tags: request.tags,
             settings: request.settings,
@@ -204,7 +197,6 @@ export class WorkspaceBridge {
         }
         return {
             path: session.path,
-            kind: session.kind,
             readOnly: session.readOnly,
             lockLost: session.lockLost,
             trusted: session.trusted,
@@ -245,23 +237,6 @@ export class WorkspaceBridge {
         return summary;
     }
 
-    upgrade(request: WorkspaceUpgradeRequest): WorkspaceDetail {
-        const targetPath = this.resolvePath(request.target);
-        const key = workspacePathKey(targetPath, this.platform);
-        const existing = this.sessions.get(key);
-
-        // 同进程升级会复用已持有的工作区锁；成功后换成新会话，失败则保留原会话。
-        this.lifecycle.upgrade(request.target, { confirmed: request.confirmed });
-        if (existing) {
-            this.release(existing);
-        }
-
-        const session = this.lifecycle.open(targetPath);
-        this.remember(session);
-        this.emitOpened(session, this.summaryFor(session)?.id ?? null);
-        return this.detail(session);
-    }
-
     revokeTrust(request: WorkspaceRevokeTrustRequest): WorkspaceRevokeTrustResult {
         const targetPath = this.resolvePath(request.path);
         const key = workspacePathKey(targetPath, this.platform);
@@ -285,12 +260,9 @@ export class WorkspaceBridge {
         return searchWorkspaceFiles(workspace.path, request.query ?? "", request.limit ?? 50);
     }
 
-    /** `#` 节点选择器；普通工作区没有总图，返回空列表。 */
+    /** `#` 节点选择器；只搜索当前进程已打开的工作区总图。 */
     searchNodes(request: WorkspaceSearchNodesRequest): WorkspaceNodeEntryView[] {
         const workspace = this.requireOpenWorkspace(request.workspacePath);
-        if (workspace.kind !== "design") {
-            return [];
-        }
         return searchWorkspaceNodes(
             resolveWorkspaceLayout(workspace.path).mapFile,
             request.query ?? "",
@@ -318,7 +290,6 @@ export class WorkspaceBridge {
         return {
             workspace: summary,
             path: session.path,
-            kind: session.kind,
             name: summary?.name ?? session.metadata?.name ?? basename(session.path),
             metadataStatus: session.metadataStatus,
             readOnly: session.readOnly,
@@ -333,7 +304,7 @@ export class WorkspaceBridge {
             },
             lockHolder: session.lockHolder ? { ...session.lockHolder } : null,
             warnings: session.warnings.map((warning) => ({ ...warning })),
-            mapOverview: session.kind === "design" ? readMapOverview(layout.mapFile) : null,
+            mapOverview: readMapOverview(layout.mapFile),
         };
     }
 

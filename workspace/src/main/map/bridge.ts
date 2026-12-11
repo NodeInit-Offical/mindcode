@@ -191,9 +191,6 @@ export class MapBridge {
         if (!open) {
             throw new MapError("E_MAP_LOCKED", "工作区未打开或锁已被其他实例接管");
         }
-        if (open.kind !== "design") {
-            throw new MapError("E_MAP_READ_ONLY", "当前工作区不是设计工作区，不能读写总图");
-        }
         return open;
     }
 

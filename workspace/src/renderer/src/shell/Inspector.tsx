@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 import type { WorkspaceDetail } from "../../../shared/ipc";
 import { MapNodeInspector } from "../map/MapNodeInspector";
-import { kindLabel } from "./format";
 import type { ShellController } from "./use-shell";
 
 interface InspectorProps {
@@ -30,7 +29,7 @@ const STATUS_LABEL: Record<WorkspaceDetail["metadataStatus"], string> = {
 
 export function Inspector({ shell }: InspectorProps) {
     const active = shell.active;
-    const isMap = active?.kind === "design" && shell.route.tab === "map";
+    const isMap = Boolean(active) && shell.route.tab === "map";
 
     return (
         <aside className="mc-inspector" data-testid="inspector" aria-label="上下文与检查器">
@@ -112,7 +111,6 @@ function WorkspaceInspector({ shell, active }: { shell: ShellController; active:
             <section className="mc-inspector__section">
                 <div className="mc-inspector__section-head">
                     <h3>工作区</h3>
-                    <span className={`mc-badge mc-badge--${active.kind}`}>{kindLabel(active.kind)}</span>
                 </div>
                 <div className="mc-inspector__name">{active.name}</div>
                 <dl className="mc-kv">
@@ -183,52 +181,34 @@ function MapInspector({ active }: { active: WorkspaceDetail }) {
 }
 
 function MapSummary({ shell, active }: { shell: ShellController; active: WorkspaceDetail }) {
-    if (active.kind === "plain") {
-        return (
-            <section className="mc-inspector__section">
-                <h3>总图</h3>
-                <p className="mc-inspector__empty">
-                    <Route size={15} aria-hidden="true" />
-                    普通工作区没有总图。升级后会备份 metadata，并创建三个固定分支。
-                </p>
-                <button
-                    type="button"
-                    className="mc-button mc-button--ghost mc-button--block"
-                    onClick={() => shell.setOverlay("upgrade")}
-                >
-                    升级为设计工作区
-                </button>
-            </section>
-        );
-    }
-
+    const overview = active.mapOverview;
     return (
         <section className="mc-inspector__section">
             <h3>总图摘要</h3>
             <dl className="mc-kv">
-                <dt>Revision</dt>
-                <dd>0 · 已保存</dd>
+                <dt>节点</dt>
+                <dd>{overview ? overview.nodeCount : "—"}</dd>
                 <dt>根节点</dt>
-                <dd>1</dd>
+                <dd>{overview ? 1 : "—"}</dd>
             </dl>
             <ul className="mc-branch-summary">
                 <li>
                     <span className="mc-kind-dot mc-kind-dot--function" aria-hidden="true" />
                     <LayoutGrid size={13} aria-hidden="true" />
                     功能模型
-                    <strong>0</strong>
+                    <strong>{overview?.functionCount ?? 0}</strong>
                 </li>
                 <li>
                     <span className="mc-kind-dot mc-kind-dot--entry" aria-hidden="true" />
                     <Route size={13} aria-hidden="true" />
                     入口模型
-                    <strong>0</strong>
+                    <strong>{overview?.entryCount ?? 0}</strong>
                 </li>
                 <li>
                     <span className="mc-kind-dot mc-kind-dot--table" aria-hidden="true" />
                     <Database size={13} aria-hidden="true" />
                     库表模型
-                    <strong>0</strong>
+                    <strong>{overview?.tableCount ?? 0}</strong>
                 </li>
             </ul>
             <button

@@ -78,7 +78,6 @@ import {
     workspaceRevokeTrustRequestSchema,
     workspaceSearchFilesRequestSchema,
     workspaceSearchNodesRequestSchema,
-    workspaceUpgradeRequestSchema,
 } from "../../shared/ipc-schemas";
 import type { ChatBridge } from "../chat";
 import type { ConfigBridge } from "../config/bridge";
@@ -179,10 +178,6 @@ export function registerIpc(services: IpcServices): IpcRouter {
 
     router.handle(IPC_CHANNELS.workspaceRename, workspaceRenameRequestSchema, (request) => {
         return services.workspace.rename(request);
-    });
-
-    router.handle(IPC_CHANNELS.workspaceUpgrade, workspaceUpgradeRequestSchema, (request) => {
-        return services.workspace.upgrade(request);
     });
 
     router.handle(IPC_CHANNELS.workspaceRevokeTrust, workspaceRevokeTrustRequestSchema, (request) => {
