@@ -7,6 +7,15 @@ directories:
 files:
     - out/**/*
     - package.json
+extraResources:
+    - from: resources/examples
+      to: examples
+      filter:
+          - "cfuq-demo/workspace.json"
+          - "cfuq-demo/design/**"
+          - "!cfuq-demo/design/history/**"
+          - "!cfuq-demo/design/.mindcode/**"
+          - "!cfuq-demo/design/.trash/**"
 asar: true
 electronFuses:
     runAsNode: false

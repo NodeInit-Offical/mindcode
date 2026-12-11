@@ -20,6 +20,8 @@ import {
     type MapRestoreRequest,
     type MapValidateRequest,
     type PingResponse,
+    type PrepareExampleRequest,
+    type PrepareExampleResult,
     type ProviderTestRequest,
     type ProviderTestResult,
     type SessionCompactRequest,
@@ -59,6 +61,7 @@ import {
     mapRestoreRequestSchema,
     mapValidateRequestSchema,
     pingRequestSchema,
+    prepareExampleRequestSchema,
     sessionCompactRequestSchema,
     sessionCreateRequestSchema,
     sessionExportRequestSchema,
@@ -105,6 +108,7 @@ export interface IpcServices {
     chooseFile(request: ChooseFileRequest): Promise<string | null>;
     showItem(request: ShowItemRequest): void;
     exportDiagnostics(): Promise<string | null>;
+    prepareExample(request: PrepareExampleRequest): PrepareExampleResult;
     exportSession(request: SessionExportRequest): Promise<SessionExportResult | null>;
 }
 
@@ -155,6 +159,10 @@ export function registerIpc(services: IpcServices): IpcRouter {
 
     router.handle(IPC_CHANNELS.exportDiagnostics, exportDiagnosticsRequestSchema, () => {
         return services.exportDiagnostics();
+    });
+
+    router.handle(IPC_CHANNELS.prepareExample, prepareExampleRequestSchema, (request) => {
+        return services.prepareExample(request);
     });
 
     router.handle(IPC_CHANNELS.workspaceList, workspaceListRequestSchema, (request) => {

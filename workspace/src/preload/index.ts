@@ -28,6 +28,7 @@ const api: MindCodeApi = {
     app: {
         showItem: (request) => invoke(IPC_CHANNELS.showItem, request),
         exportDiagnostics: () => invoke(IPC_CHANNELS.exportDiagnostics),
+        prepareExample: (request) => invoke(IPC_CHANNELS.prepareExample, request),
         getPathForFile: (file) => webUtils.getPathForFile(file as File),
         onMenuAction: (listener) => subscribeIpcEvent(ipcRenderer, IPC_CHANNELS.menuAction, listener),
     },

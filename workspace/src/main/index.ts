@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { release as osRelease } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -11,12 +11,15 @@ import {
     type ChooseFileRequest,
     IPC_CHANNELS,
     IPC_VERSION,
+    type PrepareExampleRequest,
+    type PrepareExampleResult,
     type SessionExportRequest,
     type SessionExportResult,
     type ShowItemRequest,
 } from "../shared/ipc";
 import { ChatBridge } from "./chat";
 import { ConfigBridge } from "./config/bridge";
+import { prepareExample } from "./examples";
 import { HistoryBridge } from "./history";
 import { registerIpc } from "./ipc";
 import { MapBridge } from "./map";
@@ -312,6 +315,22 @@ if (!hasSingleInstanceLock) {
         shell.showItemInFolder(request.path);
     }
 
+    function prepareExampleForUser(request: PrepareExampleRequest): PrepareExampleResult {
+        const examplesRoot = app.isPackaged
+            ? join(process.resourcesPath, "examples")
+            : ([join(app.getAppPath(), "resources", "examples"), join(process.cwd(), "resources", "examples")].find(
+                  (candidate) => existsSync(candidate),
+              ) ?? join(process.cwd(), "resources", "examples"));
+        // 自动化测试隔离到临时 MINDCODE_HOME，避免把示例写进真实“文档”目录。
+        const documentsDirectory =
+            process.env.MINDCODE_TEST === "1" ? join(mindCodeHome, "documents") : app.getPath("documents");
+        return prepareExample({
+            name: request.name,
+            examplesRoot,
+            documentsDirectory,
+        });
+    }
+
     async function exportDiagnostics(): Promise<string | null> {
         const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
         const archive = createDiagnosticsArchive({
@@ -380,6 +399,7 @@ if (!hasSingleInstanceLock) {
         chooseFile,
         showItem,
         exportDiagnostics,
+        prepareExample: prepareExampleForUser,
         exportSession,
     });
 

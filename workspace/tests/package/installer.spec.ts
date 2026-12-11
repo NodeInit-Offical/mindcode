@@ -299,6 +299,23 @@ test.describe("Windows NSIS 安装包", () => {
                 await expect(reopened.getByTestId("tab-map")).toHaveAttribute("aria-selected", "true");
                 await expect(reopened.getByTestId("map-canvas")).toContainText("订单查询");
                 await expect(reopened.getByTestId("map-canvas")).toContainText("rev 1");
+
+                // 关闭当前工作区后从欢迎页打开随包示例；测试环境复制到临时 MINDCODE_HOME。
+                const exampleCopy = join(home, "documents", "MindCode Examples", "cfuq-demo");
+                await reopened.getByTestId("workspace-switcher").click();
+                await reopened.getByRole("menuitem", { name: "关闭当前工作区" }).click();
+                await expect(reopened.getByTestId("welcome-page")).toBeVisible({ timeout: 30_000 });
+                await reopened.getByTestId("open-example").click();
+                await expect(reopened.getByTestId("tab-map")).toBeVisible({ timeout: 30_000 });
+                await reopened.getByTestId("tab-map").click();
+                await expect(reopened.getByTestId("map-canvas")).toContainText("功能模型", { timeout: 30_000 });
+                expect(existsSync(join(exampleCopy, "workspace.json")), "示例应复制到用户文档目录").toBe(true);
+                expect(existsSync(join(exampleCopy, "design", "map.json")), "示例应包含 design/map.json").toBe(true);
+                expect(existsSync(join(exampleCopy, "sessions")), "示例不应包含 sessions/").toBe(false);
+                expect(existsSync(join(exampleCopy, "artifacts")), "示例不应包含 artifacts/").toBe(false);
+                expect(existsSync(join(exampleCopy, "design", "history")), "示例不应包含 design/history/").toBe(false);
+                expect(existsSync(join(exampleCopy, ".mindcode")), "示例不应包含 .mindcode/").toBe(false);
+
                 await closePackaged(session);
                 session = undefined;
             } finally {
@@ -323,6 +340,10 @@ test.describe("Windows NSIS 安装包", () => {
             expect(existsSync(userDataSentinel), "卸载不应删除 ~/.mindcode 用户数据").toBe(true);
             expect(existsSync(join(workspaceRoot, "design", "map.json")), "卸载不应删除工作区总图").toBe(true);
             expect(existsSync(mermaidExport), "卸载不应删除工作区导出文件").toBe(true);
+            expect(
+                existsSync(join(home, "documents", "MindCode Examples", "cfuq-demo", "workspace.json")),
+                "卸载不应删除示例副本",
+            ).toBe(true);
         } finally {
             if (installed && existsSync(uninstallerPath)) {
                 spawnSync(uninstallerPath, ["/S"], { timeout: 120_000, windowsHide: true });

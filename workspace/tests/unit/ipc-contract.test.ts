@@ -20,6 +20,7 @@ import {
     mapRestoreRequestSchema,
     mapValidateRequestSchema,
     pingRequestSchema,
+    prepareExampleRequestSchema,
     sessionCreateRequestSchema,
     sessionGetRequestSchema,
     sessionListRequestSchema,
@@ -206,6 +207,13 @@ describe("IPC 契约", () => {
         expect(setPreferencesRequestSchema.parse({})).toEqual({});
         expect(() => setPreferencesRequestSchema.parse({ mapView: "diagram" })).toThrow();
         expect(() => setPreferencesRequestSchema.parse({ unknown: true })).toThrow();
+    });
+
+    it("示例准备只接受随包示例标识", () => {
+        expect(prepareExampleRequestSchema.parse({ name: "cfuq-demo" })).toEqual({ name: "cfuq-demo" });
+        expect(() => prepareExampleRequestSchema.parse({ name: "system-admin-demo" })).toThrow();
+        expect(() => prepareExampleRequestSchema.parse({ name: "../escape" })).toThrow();
+        expect(() => prepareExampleRequestSchema.parse({ name: "cfuq-demo", extra: true })).toThrow();
     });
 
     it("打开、关闭与撤销信任参数受约束", () => {

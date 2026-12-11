@@ -11,6 +11,7 @@ import {
     type ConfigSnapshot,
     type ConfigUpdateRequest,
     DEFAULT_APP_PREFERENCES,
+    type ExampleWorkspaceId,
     type HistoryStateView,
     type MindCodeApi,
     type PermissionDecisionView,
@@ -1515,6 +1516,31 @@ export function useShell() {
         [adopt, perform, refreshWorkspaces],
     );
 
+    const openExample = useCallback(
+        async (name: ExampleWorkspaceId): Promise<void> => {
+            await perform("打开示例", async () => {
+                const prepared = unwrapIpcResult(await bridge().app.prepareExample({ name }));
+                const previous = activeRef.current;
+                const detail = unwrapIpcResult(
+                    await bridge().workspace.open({ target: prepared.path, trust: "prompt" }),
+                );
+                if (previous && !sameWorkspacePath(previous.path, detail.path)) {
+                    await bridge()
+                        .workspace.close({ path: previous.path })
+                        .catch(() => undefined);
+                }
+                adopt(detail);
+                await refreshWorkspaces();
+                setNotice({
+                    tone: "success",
+                    title: prepared.created ? "示例已复制并打开" : "已打开示例副本",
+                    detail: prepared.path,
+                });
+            });
+        },
+        [adopt, perform, refreshWorkspaces],
+    );
+
     const createWorkspace = useCallback(
         async (request: WorkspaceCreateRequest, options: { requirementsFile?: string } = {}): Promise<void> => {
             await perform("创建工作区", async () => {
@@ -2164,6 +2190,7 @@ export function useShell() {
         exportDiagnostics,
         showDataDir,
         openWorkspace,
+        openExample,
         createWorkspace,
         closeWorkspace,
         trustWorkspace,

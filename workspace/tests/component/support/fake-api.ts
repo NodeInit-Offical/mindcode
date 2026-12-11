@@ -32,6 +32,7 @@ import type {
     MapRevisionSummaryView,
     MapValidateRequest,
     MindCodeApi,
+    PrepareExampleRequest,
     ProviderTestRequest,
     SessionCompactRequest,
     SessionCreateRequest,
@@ -73,6 +74,7 @@ export interface FakeMindCodeApi {
     providerTestCalls: ProviderTestRequest[];
     configUpdateCalls: ConfigUpdateRequest[];
     diagnosticsCalls: number;
+    prepareExampleCalls: PrepareExampleRequest[];
     createCalls: WorkspaceCreateRequest[];
     workspaceRemoveCalls: WorkspaceRemoveRequest[];
     directoryPickCalls: ChooseDirectoryRequest[];
@@ -482,6 +484,7 @@ export function installFakeMindCodeApi(options: FakeMindCodeApiOptions = {}): Fa
     const providerTestCalls: ProviderTestRequest[] = [];
     const configUpdateCalls: ConfigUpdateRequest[] = [];
     let diagnosticsCalls = 0;
+    const prepareExampleCalls: PrepareExampleRequest[] = [];
     const createCalls: WorkspaceCreateRequest[] = [];
     const workspaceRemoveCalls: WorkspaceRemoveRequest[] = [];
     const directoryPickCalls: ChooseDirectoryRequest[] = [];
@@ -630,6 +633,13 @@ export function installFakeMindCodeApi(options: FakeMindCodeApiOptions = {}): Fa
             exportDiagnostics: async () => {
                 diagnosticsCalls += 1;
                 return ok("C:\\Users\\test\\Documents\\mindcode-diagnostics.zip");
+            },
+            prepareExample: async (request) => {
+                prepareExampleCalls.push(request);
+                return ok({
+                    path: `C:\\Users\\test\\Documents\\MindCode Examples\\${request.name}`,
+                    created: true,
+                });
             },
             getPathForFile: (file) => {
                 const value = file as { path?: string };
@@ -1253,6 +1263,7 @@ export function installFakeMindCodeApi(options: FakeMindCodeApiOptions = {}): Fa
         get diagnosticsCalls() {
             return diagnosticsCalls;
         },
+        prepareExampleCalls,
         createCalls,
         workspaceRemoveCalls,
         directoryPickCalls,

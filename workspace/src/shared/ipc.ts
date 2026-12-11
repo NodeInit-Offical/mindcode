@@ -28,6 +28,7 @@ export const IPC_CHANNELS = {
     chooseFile: "app:choose-file",
     showItem: "app:show-item",
     exportDiagnostics: "app:export-diagnostics",
+    prepareExample: "app:prepare-example",
     menuAction: "app:menu-action",
     workspaceList: "workspace:list",
     workspaceCreate: "workspace:create",
@@ -261,6 +262,20 @@ export interface ChooseFileRequest {
 
 export interface ShowItemRequest {
     path: string;
+}
+
+/** 随包示例标识；只允许打包配置中列出的示例，避免任意路径复制。 */
+export type ExampleWorkspaceId = "cfuq-demo";
+
+export interface PrepareExampleRequest {
+    name: ExampleWorkspaceId;
+}
+
+export interface PrepareExampleResult {
+    /** 用户可写目录中的示例工作区绝对路径。 */
+    path: string;
+    /** 本次是否新建了副本；已存在时为 false。 */
+    created: boolean;
 }
 
 /** 原生菜单向渲染进程发送的动作；键位由菜单加速器统一处理。 */
@@ -924,6 +939,7 @@ export interface IpcContract {
     "app:choose-file": { request: ChooseFileRequest; response: string | null };
     "app:show-item": { request: ShowItemRequest; response: undefined };
     "app:export-diagnostics": { request: undefined; response: string | null };
+    "app:prepare-example": { request: PrepareExampleRequest; response: PrepareExampleResult };
     "workspace:list": { request: WorkspaceListRequest; response: WorkspaceSummary[] };
     "workspace:create": { request: WorkspaceCreateRequest; response: WorkspaceDetail };
     "workspace:open": { request: WorkspaceOpenRequest; response: WorkspaceDetail };
@@ -1023,6 +1039,8 @@ export interface MindCodeApi {
         showItem(request: ShowItemRequest): Promise<IpcResult<undefined>>;
         /** 生成脱敏诊断包并打开保存对话框；取消返回 null。 */
         exportDiagnostics(): Promise<IpcResult<string | null>>;
+        /** 把随包示例复制到用户文档目录；已存在时复用，不覆盖用户修改。 */
+        prepareExample(request: PrepareExampleRequest): Promise<IpcResult<PrepareExampleResult>>;
         /** Electron 拖入文件没有公开路径，经 preload 的 webUtils 解析。 */
         getPathForFile(file: unknown): string;
         /** 原生菜单动作；返回幂等解绑函数。 */

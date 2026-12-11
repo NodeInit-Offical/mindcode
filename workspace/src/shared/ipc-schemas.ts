@@ -177,6 +177,12 @@ export const showItemRequestSchema = z
     })
     .strict();
 
+export const prepareExampleRequestSchema = z
+    .object({
+        name: z.enum(["cfuq-demo"]),
+    })
+    .strict();
+
 export const workspaceListRequestSchema = z
     .object({
         query: z.string().trim().max(200).optional(),

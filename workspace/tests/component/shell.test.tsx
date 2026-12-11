@@ -467,6 +467,17 @@ describe("工作区入口", () => {
         expect(screen.getByRole("tab", { name: /总图/ })).toBeInTheDocument();
     });
 
+    it("从欢迎页打开随包示例并复用文档目录副本", async () => {
+        const api = setup();
+        await waitForWelcome();
+
+        fireEvent.click(screen.getByTestId("open-example"));
+        await waitFor(() => expect(api.prepareExampleCalls).toEqual([{ name: "cfuq-demo" }]));
+        await waitFor(() => expect(screen.getAllByText("已加载").length).toBeGreaterThan(0));
+        expect(screen.getByRole("tab", { name: /对话/ })).toBeInTheDocument();
+        expect(screen.queryByTestId("welcome-page")).not.toBeInTheDocument();
+    });
+
     it("打开工作区后按偏好恢复默认总图视图，切换视图写回偏好", async () => {
         const api = setup({
             workspaces: [makeWorkspaceSummary()],

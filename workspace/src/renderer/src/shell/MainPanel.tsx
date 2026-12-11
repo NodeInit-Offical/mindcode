@@ -394,8 +394,19 @@ function Welcome({ shell }: { shell: ShellController }) {
 
                 <section className="mc-welcome__examples" aria-labelledby="mc-examples-heading">
                     <div className="mc-section-heading">
-                        <h2 id="mc-examples-heading">示例</h2>
-                        <span className="mc-muted">先看看可以怎么开始</span>
+                        <div className="mc-section-heading__title">
+                            <h2 id="mc-examples-heading">示例</h2>
+                            <span className="mc-muted">先看看可以怎么开始</span>
+                        </div>
+                        <button
+                            type="button"
+                            className="mc-button mc-button--primary mc-button--small"
+                            data-testid="open-example"
+                            disabled={shell.pending !== null}
+                            onClick={() => void shell.openExample("cfuq-demo")}
+                        >
+                            {shell.pending === "打开示例" ? "正在准备示例…" : "打开 CFUQ 示例"}
+                        </button>
                     </div>
                     <div className="mc-example-row">
                         <button

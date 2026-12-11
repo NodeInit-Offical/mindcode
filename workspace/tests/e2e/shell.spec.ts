@@ -355,6 +355,56 @@ test("顶部模型选择器切换会话模型且不写回配置", async () => {
     }
 });
 
+test("欢迎页打开随包示例并复用用户副本", async () => {
+    const home = createTemporaryHome();
+    const app = await electron.launch({
+        args: [join(process.cwd(), "out/main/index.js")],
+        env: buildEnvironment(home),
+    });
+    const examplePath = join(home, "documents", "MindCode Examples", "cfuq-demo");
+
+    try {
+        const page = await app.firstWindow();
+        await expect(page.getByTestId("welcome-page")).toBeVisible();
+
+        // 首次复制先于打开发生：此时副本不应包含运行目录；打开后应用会自行创建这些目录。
+        const prepared = await page.evaluate(async () => {
+            const api = (window as unknown as { mindcode: MindCodeApi }).mindcode;
+            return api.app.prepareExample({ name: "cfuq-demo" });
+        });
+        expect(prepared.ok).toBe(true);
+        if (!prepared.ok) {
+            throw new Error(`准备示例失败：${prepared.error.message}`);
+        }
+        expect(prepared.data).toEqual({ path: examplePath, created: true });
+        expect(existsSync(join(examplePath, "workspace.json"))).toBe(true);
+        expect(existsSync(join(examplePath, "design", "map.json"))).toBe(true);
+        expect(existsSync(join(examplePath, "sessions"))).toBe(false);
+        expect(existsSync(join(examplePath, "artifacts"))).toBe(false);
+        expect(existsSync(join(examplePath, "design", "history"))).toBe(false);
+        expect(existsSync(join(examplePath, ".mindcode"))).toBe(false);
+        expect(existsSync(join(examplePath, "docs"))).toBe(false);
+
+        // 用户修改副本后再次打开示例，不应覆盖。
+        writeFileSync(join(examplePath, "user-note.txt"), "keep", "utf8");
+        await page.getByTestId("open-example").click();
+        await expect(page.getByTestId("tab-map")).toBeVisible({ timeout: 30_000 });
+        await page.getByTestId("tab-map").click();
+        await expect(page.getByTestId("map-canvas")).toContainText("功能模型", { timeout: 30_000 });
+        expect(readFileSync(join(examplePath, "user-note.txt"), "utf8")).toBe("keep");
+
+        await page.getByTestId("workspace-switcher").click();
+        await page.getByRole("menuitem", { name: "关闭当前工作区" }).click();
+        await expect(page.getByTestId("welcome-page")).toBeVisible({ timeout: 30_000 });
+        await page.getByTestId("open-example").click();
+        await expect(page.getByTestId("tab-map")).toBeVisible({ timeout: 30_000 });
+        expect(readFileSync(join(examplePath, "user-note.txt"), "utf8")).toBe("keep");
+    } finally {
+        await app.close();
+        await removeTemporaryHome(home);
+    }
+});
+
 test("通过对话框创建工作区并展示真实总图树形结构", async () => {
     const home = createTemporaryHome();
     const app = await electron.launch({
