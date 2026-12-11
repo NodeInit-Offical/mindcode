@@ -230,7 +230,7 @@ test.describe("Windows NSIS 安装包", () => {
                 session = await launchPackaged(executablePath, home);
                 const page = session.page;
                 await expect(page).toHaveTitle("MindCode");
-                await expect(page.getByRole("heading", { name: "开始一个设计工作区" })).toBeVisible({
+                await expect(page.getByRole("heading", { name: "开始一个工作区" })).toBeVisible({
                     timeout: 30_000,
                 });
                 await expect(page.getByTestId("status-bar")).toContainText("在线");
@@ -239,7 +239,10 @@ test.describe("Windows NSIS 安装包", () => {
                 expect(userAgent).toContain(`mindcode/${report.app.version}`);
 
                 // 安装后功能冒烟：建工作区 → 新增节点 → 校验 → 导出 Mermaid → 切换主题。
-                await page.getByRole("button", { name: /新建设计工作区/ }).click();
+                await page
+                    .getByTestId("welcome-page")
+                    .getByRole("button", { name: /^新建工作区/ })
+                    .click();
                 await expect(page.getByTestId("create-workspace-dialog")).toBeVisible();
                 await page.getByLabel("名称").fill("smoke-design");
                 await page.getByLabel("位置").fill(join(home, "projects"));

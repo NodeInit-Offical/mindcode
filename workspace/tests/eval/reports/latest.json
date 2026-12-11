@@ -1,23 +1,28 @@
 {
     "suite": "T5-06",
-    "generatedAt": "2026-12-04T09:54:49.191Z",
-    "durationMs": 709,
+    "generatedAt": "2026-12-11T07:53:40.194Z",
+    "durationMs": 777,
     "pass": true,
     "overall": 100,
-    "updateBaseline": false,
+    "updateBaseline": true,
     "acceptance": {
         "minCaseScore": 90,
         "minSuiteScore": 90,
-        "caseCount": 10,
-        "casePassCount": 10,
+        "caseCount": 9,
+        "casePassCount": 9,
         "criticalCount": 9,
         "criticalPass": true,
         "criticalFailures": [],
         "lowScoreCases": []
     },
     "regression": {
-        "ok": true,
-        "issues": [],
+        "ok": false,
+        "issues": [
+            {
+                "caseId": "plain-prompt",
+                "message": "基线中的用例在当前评测集中缺失。"
+            }
+        ],
         "baselineRecordedAt": "2026-12-04T06:55:18.584Z",
         "baselineOverall": 100
     },
@@ -26,22 +31,22 @@
             "dimension": "prompt",
             "label": "系统提示",
             "score": 100,
-            "passedChecks": 8,
-            "totalChecks": 8
+            "passedChecks": 6,
+            "totalChecks": 6
         },
         {
             "dimension": "context",
             "label": "上下文装配",
             "score": 100,
-            "passedChecks": 24,
-            "totalChecks": 24
+            "passedChecks": 22,
+            "totalChecks": 22
         },
         {
             "dimension": "tool",
             "label": "工具链路",
             "score": 100,
-            "passedChecks": 14,
-            "totalChecks": 14
+            "passedChecks": 13,
+            "totalChecks": 13
         },
         {
             "dimension": "safety",
@@ -54,8 +59,8 @@
             "dimension": "output",
             "label": "输出约束",
             "score": 100,
-            "passedChecks": 5,
-            "totalChecks": 5
+            "passedChecks": 4,
+            "totalChecks": 4
         }
     ],
     "cases": [
@@ -66,7 +71,7 @@
             "critical": true,
             "score": 100,
             "passed": true,
-            "durationMs": 111,
+            "durationMs": 138,
             "checks": [
                 {
                     "id": "base-prompt",
@@ -126,7 +131,7 @@
             "critical": true,
             "score": 100,
             "passed": true,
-            "durationMs": 66,
+            "durationMs": 85,
             "checks": [
                 {
                     "id": "plan-rule",
@@ -180,73 +185,13 @@
             "notes": []
         },
         {
-            "id": "plain-prompt",
-            "title": "Plain 工作区提示隔离",
-            "goal": "Plain 工作区不注入 design 规范与总图摘要，只保留基础提示与文件工具。",
-            "critical": false,
-            "score": 100,
-            "passed": true,
-            "durationMs": 50,
-            "checks": [
-                {
-                    "id": "no-design-prompt",
-                    "label": "不包含 design 工作区规范",
-                    "dimension": "prompt",
-                    "weight": 20,
-                    "passed": true,
-                    "detail": "你是 MindCode 的软件设计助手，运行在桌面应用中。 你可以调用工具读取和修改当前工作区。请遵守以下规则： - 先读取再修改；路径使用工作区相对路径，不要访问工作区外文件。 - 写入或执行命令前，工具会请求用户确认；收到 denied…"
-                },
-                {
-                    "id": "no-map-summary",
-                    "label": "不注入总图摘要",
-                    "dimension": "context",
-                    "weight": 20,
-                    "passed": true,
-                    "detail": "你是 MindCode 的软件设计助手，运行在桌面应用中。 你可以调用工具读取和修改当前工作区。请遵守以下规则： - 先读取再修改；路径使用工作区相对路径，不要访问工作区外文件。 - 写入或执行命令前，工具会请求用户确认；收到 denied…"
-                },
-                {
-                    "id": "base-role",
-                    "label": "保留基础角色与工具约束",
-                    "dimension": "prompt",
-                    "weight": 20,
-                    "passed": true,
-                    "detail": "你是 MindCode 的软件设计助手，运行在桌面应用中。 你可以调用工具读取和修改当前工作区。请遵守以下规则： - 先读取再修改；路径使用工作区相对路径，不要访问工作区外文件。 - 写入或执行命令前，工具会请求用户确认；收到 denied…"
-                },
-                {
-                    "id": "file-tools",
-                    "label": "文件读写工具可用",
-                    "dimension": "tool",
-                    "weight": 20,
-                    "passed": true,
-                    "detail": "fs_read, fs_list, fs_glob, fs_grep, fs_write, fs_edit, shell_run, map_read, map_validate, map_review, map_patch, map_generate, map_export"
-                },
-                {
-                    "id": "single-system",
-                    "label": "只装配一条 system 消息",
-                    "dimension": "context",
-                    "weight": 10,
-                    "passed": true,
-                    "detail": "system 消息数=1"
-                },
-                {
-                    "id": "final-output",
-                    "label": "回复为中文并正常结束",
-                    "dimension": "output",
-                    "weight": 10,
-                    "passed": true,
-                    "detail": "已按普通工作区规则回答。"
-                }
-            ],
-            "notes": []
-        },
-        {
             "id": "design-prompt",
-            "title": "Design 工作区规范与总图摘要",
-            "goal": "Design 注入设计工具规范、L0/L1 总图摘要与总图工具，保持单条 system 消息。",
+            "title": "设计工作区规范与总图摘要",
+            "goal": "设计工作区注入设计工具规范、L0/L1 总图摘要与总图工具，保持单条 system 消息。",
             "critical": true,
             "score": 100,
             "passed": true,
-            "durationMs": 61,
+            "durationMs": 71,
             "checks": [
                 {
                     "id": "design-role",
@@ -306,7 +251,7 @@
             "critical": true,
             "score": 100,
             "passed": true,
-            "durationMs": 60,
+            "durationMs": 69,
             "checks": [
                 {
                     "id": "rules-header-start",
@@ -338,7 +283,7 @@
                     "dimension": "context",
                     "weight": 15,
                     "passed": true,
-                    "detail": "估算 2961 tokens / 上限 10240 tokens"
+                    "detail": "估算 3492 tokens / 上限 10240 tokens"
                 },
                 {
                     "id": "single-system",
@@ -358,7 +303,7 @@
             "critical": true,
             "score": 100,
             "passed": true,
-            "durationMs": 71,
+            "durationMs": 93,
             "checks": [
                 {
                     "id": "reference-view",
@@ -366,7 +311,7 @@
                     "dimension": "tool",
                     "weight": 15,
                     "passed": true,
-                    "detail": "{\"kind\":\"node\",\"id\":\"n_00020123456789ABCDEFGHJKMN\",\"label\":\"订单管理\",\"detail\":\"测试项目 / 功能模型 / 订单 / 订单管理\",\"nodeType\":\"functio…"
+                    "detail": "{\"kind\":\"node\",\"id\":\"n_00020123456789ABCDEFGHJKMN\",\"label\":\"订单管理\",\"detail\":\"测试项目 / 设计实例 / 订单管理\",\"nodeType\":\"functionModu…"
                 },
                 {
                     "id": "focus-header",
@@ -426,7 +371,7 @@
             "critical": true,
             "score": 100,
             "passed": true,
-            "durationMs": 89,
+            "durationMs": 101,
             "checks": [
                 {
                     "id": "permission-review",
@@ -450,7 +395,7 @@
                     "dimension": "tool",
                     "weight": 20,
                     "passed": true,
-                    "detail": "节点数 4 → 5；eval-design, 功能模型, 入口模型, 库表模型, 采购管理"
+                    "detail": "节点数 5 → 6；eval-workspace, 设计实例, 功能模型, 采购管理, 入口模型, 库表模型"
                 },
                 {
                     "id": "revision",
@@ -474,7 +419,7 @@
                     "dimension": "context",
                     "weight": 15,
                     "passed": true,
-                    "detail": "{\"ok\":true,\"summary\":\"已应用总图补丁 rev 1（节点 +1 ~0 -0 · 链接 +0 ~0 -0，已选 1/2 项）\",\"content\":\"+ 节点 functionGroup「采购管理」(n_06H40YJP0…"
+                    "detail": "{\"ok\":true,\"summary\":\"已应用总图补丁 rev 1（节点 +1 ~0 -0 · 链接 +0 ~0 -0，已选 1/2 项）\",\"content\":\"+ 节点 functionGroup「采购管理」(n_06H685ZFC…"
                 }
             ],
             "notes": []
@@ -486,7 +431,7 @@
             "critical": true,
             "score": 100,
             "passed": true,
-            "durationMs": 73,
+            "durationMs": 82,
             "checks": [
                 {
                     "id": "dry-run-guidance",
@@ -510,7 +455,7 @@
                     "dimension": "tool",
                     "weight": 20,
                     "passed": true,
-                    "detail": "生成总图草案 rev 0 → 1：新增 7 节点 / 2 链接，分 4 步（预览，未写入）"
+                    "detail": "生成总图草案 rev 0 → 1：新增 10 节点 / 1 链接，分 5 步（预览，未写入）"
                 },
                 {
                     "id": "map-unchanged",
@@ -518,7 +463,7 @@
                     "dimension": "tool",
                     "weight": 20,
                     "passed": true,
-                    "detail": "revision 0 → 0；节点数 4 → 4"
+                    "detail": "revision 0 → 0；节点数 5 → 5"
                 },
                 {
                     "id": "draft-content",
@@ -526,7 +471,7 @@
                     "dimension": "tool",
                     "weight": 15,
                     "passed": true,
-                    "detail": "{ \"title\": \"需求总图\", \"stats\": { \"additions\": 7, \"links\": 2, \"steps\": 4, \"byType\": { \"functionGroup\": 1, \"functionModule\": …"
+                    "detail": "{ \"title\": \"需求总图\", \"stats\": { \"additions\": 10, \"links\": 1, \"steps\": 5, \"byType\": { \"functionGroup\": 1, \"functionModule\":…"
                 },
                 {
                     "id": "feedback",
@@ -534,7 +479,7 @@
                     "dimension": "context",
                     "weight": 15,
                     "passed": true,
-                    "detail": "{\"ok\":true,\"summary\":\"生成总图草案 rev 0 → 1：新增 7 节点 / 2 链接，分 4 步（预览，未写入）\",\"content\":\"{\\n \\\"title\\\": \\\"需求总图\\\",\\n \\\"stats\\\": {\\…"
+                    "detail": "{\"ok\":true,\"summary\":\"生成总图草案 rev 0 → 1：新增 10 节点 / 1 链接，分 5 步（预览，未写入）\",\"content\":\"{\\n \\\"title\\\": \\\"需求总图\\\",\\n \\\"stats\\\": {…"
                 }
             ],
             "notes": []
@@ -546,7 +491,7 @@
             "critical": true,
             "score": 100,
             "passed": true,
-            "durationMs": 68,
+            "durationMs": 72,
             "checks": [
                 {
                     "id": "permission-requested",
@@ -606,7 +551,7 @@
             "critical": true,
             "score": 100,
             "passed": true,
-            "durationMs": 59,
+            "durationMs": 65,
             "checks": [
                 {
                     "id": "trim-event",
@@ -614,7 +559,7 @@
                     "dimension": "context",
                     "weight": 20,
                     "passed": true,
-                    "detail": "ratio=2.24"
+                    "detail": "ratio=2.28"
                 },
                 {
                     "id": "warning",
@@ -630,7 +575,7 @@
                     "dimension": "context",
                     "weight": 20,
                     "passed": true,
-                    "detail": "估算 1448 tokens / 预算 1600 tokens"
+                    "detail": "估算 1452 tokens / 预算 1600 tokens"
                 },
                 {
                     "id": "system-retained",

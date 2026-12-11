@@ -102,7 +102,7 @@ function createFixture(options: { stream: ChatStream; gateway?: Gateway }) {
     const now = createClock();
     const workspace = new WorkspaceBridge({ home, now });
     const root = join(home, "projects", "agent-loop");
-    workspace.create({ path: root, kind: "design" });
+    workspace.create({ path: root });
     const sessions = new SessionBridge({
         workspace,
         now: createClock("2026-12-04T01:00:00.000Z"),

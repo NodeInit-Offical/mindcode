@@ -119,7 +119,7 @@ function createFixture(options: FixtureOptions) {
     let counter = 0;
     const workspace = new WorkspaceBridge({ home, now: createClock() });
     const root = join(home, "projects", "agent-lab");
-    workspace.create({ path: root, kind: "plain" });
+    workspace.create({ path: root, template: "blank" });
     writeFileSync(join(root, "README.md"), "hello agent\n", "utf8");
     const sessions = new SessionBridge({
         workspace,
@@ -517,7 +517,7 @@ describe("对话服务桥 · map_generate（T5-02）", () => {
             },
         });
         const mapRoot = join(fixture.home, "projects", "map-lab");
-        fixture.workspace.create({ path: mapRoot, kind: "design" });
+        fixture.workspace.create({ path: mapRoot, template: "blank" });
         const session = fixture.sessions.create({ workspacePath: mapRoot, model: MODEL });
         fixture.chat.send({
             workspacePath: mapRoot,

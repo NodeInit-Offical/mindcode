@@ -38,7 +38,10 @@ test("总图总览 · 浅色/深色截图", async () => {
 
     try {
         const { home, page } = visual;
-        await page.getByRole("button", { name: /新建设计工作区/ }).click();
+        await page
+            .getByTestId("welcome-page")
+            .getByRole("button", { name: /^新建工作区/ })
+            .click();
         await expect(page.getByTestId("create-workspace-dialog")).toBeVisible();
         await page.getByLabel("名称").fill("visual-map");
         await page.getByLabel("位置").fill(join(home, "projects"));

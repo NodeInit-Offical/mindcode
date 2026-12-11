@@ -51,7 +51,7 @@ function setup(options: Parameters<typeof installFakeMindCodeApi>[0] = {}): Fake
 }
 
 async function openChat(): Promise<HTMLElement> {
-    await screen.findByRole("heading", { name: "开始一个设计工作区" });
+    await screen.findByRole("heading", { name: "开始一个工作区" });
     fireEvent.doubleClick(screen.getByRole("option", { name: /测试工作区/ }));
     return screen.findByTestId("chat-panel");
 }

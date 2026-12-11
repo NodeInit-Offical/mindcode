@@ -30,7 +30,7 @@ function createFixture() {
     const home = mkdtempSync(join(tmpdir(), "mindcode-map-bridge-"));
     const workspace = new WorkspaceBridge({ home });
     const root = join(home, "projects", "map-lab");
-    workspace.create({ path: root, kind: "design", template: "blank" });
+    workspace.create({ path: root, template: "blank" });
     const events: HistoryChangeEvent[] = [];
     const history = new HistoryBridge({
         workspace,
@@ -66,11 +66,8 @@ describe("总图服务桥", () => {
         expect(loaded.validation.counts.nodes).toBe(Object.keys(loaded.document.nodes).length);
     });
 
-    it("普通工作区、关闭的工作区与非设计工作区被拒绝", () => {
-        const { home, root, workspace, map } = createFixture();
-        const plainRoot = join(home, "projects", "plain-lab");
-        workspace.create({ path: plainRoot, kind: "plain" });
-        expectMapError(() => map.load({ workspacePath: plainRoot }), "E_MAP_READ_ONLY");
+    it("关闭的工作区被拒绝", () => {
+        const { root, workspace, map } = createFixture();
 
         workspace.close(root);
         expectMapError(() => map.load({ workspacePath: root }), "E_MAP_LOCKED");

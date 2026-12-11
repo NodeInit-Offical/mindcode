@@ -18,7 +18,7 @@ test("启动空壳并通过 IPC ping 主进程", async () => {
         const window = await app.firstWindow();
 
         await expect(window).toHaveTitle("MindCode");
-        await expect(window.getByRole("heading", { name: "开始一个设计工作区" })).toBeVisible();
+        await expect(window.getByRole("heading", { name: "开始一个工作区" })).toBeVisible();
         await expect(window.getByTestId("sidebar")).toBeVisible();
         await expect(window.getByTestId("inspector")).toBeVisible();
         await expect(window.getByTestId("status-bar")).toContainText("在线");

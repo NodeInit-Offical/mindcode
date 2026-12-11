@@ -22,9 +22,9 @@ function createFixture() {
     const home = mkdtempSync(join(tmpdir(), "mindcode-history-"));
     const workspace = new WorkspaceBridge({ home, now: createClock() });
     const root = join(home, "projects", "history-lab");
-    workspace.create({ path: root, kind: "plain" });
+    workspace.create({ path: root, template: "blank" });
     const otherRoot = join(home, "projects", "history-other");
-    workspace.create({ path: otherRoot, kind: "plain" });
+    workspace.create({ path: otherRoot, template: "blank" });
     const history = new HistoryBridge({ workspace, now: createClock("2026-12-03T01:00:00.000Z") });
     cleanups.push(() => {
         history.dispose();
@@ -110,7 +110,7 @@ describe("历史桥", () => {
     it("总图撤销/重做写回新 revision 并保持语义", () => {
         const { home, workspace, history } = createFixture();
         const root = join(home, "projects", "map-hist");
-        workspace.create({ path: root, kind: "design", template: "blank" });
+        workspace.create({ path: root, template: "blank" });
         const service = new MapService(root, { now: createClock("2026-12-03T02:00:00.000Z") });
         const result = service.apply(
             [{ op: "add", parentId: "n_func", node: { type: "functionGroup", name: "库存" } }],
@@ -143,7 +143,7 @@ describe("历史桥", () => {
     it("总图被外部修改后撤销返回冲突并保留撤销栈", () => {
         const { home, workspace, history } = createFixture();
         const root = join(home, "projects", "map-conflict");
-        workspace.create({ path: root, kind: "design", template: "blank" });
+        workspace.create({ path: root, template: "blank" });
         const service = new MapService(root, { now: createClock("2026-12-03T03:00:00.000Z") });
         const result = service.apply(
             [{ op: "add", parentId: "n_func", node: { type: "functionGroup", name: "库存" } }],

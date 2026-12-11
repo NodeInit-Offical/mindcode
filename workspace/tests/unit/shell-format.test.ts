@@ -70,7 +70,6 @@ function workspace(overrides: Partial<WorkspaceSummary>): WorkspaceSummary {
         id: "ws_00000000000000000000000000",
         name: "workspace",
         path: "C:\\design\\workspace",
-        kind: "design",
         description: "",
         tags: [],
         createdAt: "2026-01-01T00:00:00.000Z",
@@ -91,7 +90,6 @@ describe("欢迎页工作区过滤与排序", () => {
             id: "ws_a",
             name: "Beta",
             path: "C:\\design\\beta",
-            kind: "plain",
             tags: ["仓库"],
             lastOpenedAt: "2026-01-02T00:00:00.000Z",
             createdAt: "2026-01-02T00:00:00.000Z",
@@ -120,8 +118,7 @@ describe("欢迎页工作区过滤与排序", () => {
         expect(filterWorkspaces(items, { query: "晨风" }).map((item) => item.id)).toEqual(["ws_b"]);
     });
 
-    it("按类型过滤并按最近打开、名称、创建时间排序", () => {
-        expect(filterWorkspaces(items, { kind: "plain" }).map((item) => item.id)).toEqual(["ws_a"]);
+    it("按最近打开、名称、创建时间排序", () => {
         expect(filterWorkspaces(items, { sort: "recent" }).map((item) => item.id)).toEqual(["ws_b", "ws_a", "ws_c"]);
         expect(filterWorkspaces(items, { sort: "name" }).map((item) => item.name)).toEqual(["Alpha", "Beta", "Gamma"]);
         expect(filterWorkspaces(items, { sort: "created" }).map((item) => item.id)).toEqual(["ws_b", "ws_a", "ws_c"]);

@@ -36,7 +36,7 @@ function createSetup(options: MapToolsSetupOptions = {}) {
     cleanups.push(temp.cleanup, fixture.cleanup);
     const context: ToolContext = {
         ...fixture.context,
-        workspace: { path: temp.root, kind: "design" },
+        workspace: { path: temp.root },
         artifactsDir: join(temp.root, "artifacts"),
     };
     return { temp, fixture, context };
@@ -107,8 +107,8 @@ describe("总图工具 · map_read", () => {
         expect(parseContent(query)).toEqual([expect.objectContaining({ id: ui.id, route: "/orders" })]);
     });
 
-    it("节点不存在返回 E_MAP_OP，plain 工作区返回 E_MAP_READ_ONLY", async () => {
-        const { context, fixture } = createSetup();
+    it("节点不存在返回 E_MAP_OP", async () => {
+        const { context } = createSetup();
         const missing = await executeTool(
             mapReadTool,
             { view: "node", id: makeNodeId(99) },
@@ -116,14 +116,6 @@ describe("总图工具 · map_read", () => {
             "call-map-missing",
         );
         expect(missing).toMatchObject({ ok: false, code: "E_MAP_OP" });
-
-        const plain = await executeTool(
-            mapReadTool,
-            { view: "summary" },
-            { ...context, workspace: { path: fixture.root, kind: "plain" } },
-            "call-map-plain",
-        );
-        expect(plain).toMatchObject({ ok: false, code: "E_MAP_READ_ONLY" });
     });
 });
 
@@ -285,17 +277,6 @@ describe("总图工具 · map_review", () => {
         expect((parseContent(focused) as { issues: Array<{ primaryNodeId: string }> }).issues[0]?.primaryNodeId).toBe(
             orphan.id,
         );
-    });
-
-    it("plain 工作区返回 E_MAP_READ_ONLY", async () => {
-        const { context, fixture } = createSetup({ document: makeReviewDocument() });
-        const result = await executeTool(
-            mapReviewTool,
-            {},
-            { ...context, workspace: { path: fixture.root, kind: "plain" } },
-            "call-map-review-plain",
-        );
-        expect(result).toMatchObject({ ok: false, code: "E_MAP_READ_ONLY" });
     });
 });
 

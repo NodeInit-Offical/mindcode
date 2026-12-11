@@ -14,13 +14,7 @@ import {
     summarizeMapOverview,
     validateInitialMapDocument,
 } from "../../src/core/workspaces";
-import {
-    type MapDocument,
-    readMapStorage,
-    resolveMapPaths,
-    validateMapDocument,
-    writeMapStorage,
-} from "../../src/design";
+import { type MapDocument, readMapStorage, resolveMapPaths, validateMapDocument } from "../../src/design";
 
 const temporaryDirectories: string[] = [];
 
@@ -65,7 +59,6 @@ function writeJson(file: string, value: unknown): void {
 
 interface MetadataOverrides {
     schemaVersion?: number | undefined;
-    kind?: string;
     name?: string;
     description?: string;
     tags?: string[];
@@ -81,7 +74,6 @@ function writeWorkspaceDirectory(root: string, overrides: MetadataOverrides = {}
     const timestamp = "2026-12-01T00:00:00.000Z";
     const metadata = {
         schemaVersion: 1,
-        kind: "plain",
         name: "手动工作区",
         description: "",
         tags: [],
@@ -100,18 +92,17 @@ afterEach(() => {
 });
 
 describe("工作区生命周期 · 创建", () => {
-    it("design 工作区生成目录、元数据与三固定分支总图", () => {
+    it("新建工作区生成目录、元数据与三固定分支总图", () => {
         const home = createTemporaryHome();
         const lifecycle = createLifecycle(home);
         const root = join(home, "projects", "cfuq-design");
 
-        const result = lifecycle.create({ path: root, kind: "design", description: "晨风面料仓库系统" });
+        const result = lifecycle.create({ path: root, description: "晨风面料仓库系统" });
         const layout = resolveWorkspaceLayout(root);
         const metadata = readJson<Record<string, unknown>>(layout.metadataFile);
         const map = readMapStorage(resolveMapPaths(root)).document;
 
         expect(result.createdDirectory).toBe(true);
-        expect(result.entry.kind).toBe("design");
         expect(result.entry.path).toBe(root);
         expect(result.entry.lastOpenedAt).toBe(String(metadata.createdAt));
         expect(result.session.readOnly).toBe(false);
@@ -119,7 +110,6 @@ describe("工作区生命周期 · 创建", () => {
         expect(result.session.needsTrust).toBe(false);
         expect(metadata).toMatchObject({
             schemaVersion: 1,
-            kind: "design",
             name: "cfuq-design",
             description: "晨风面料仓库系统",
         });
@@ -154,12 +144,12 @@ describe("工作区生命周期 · 创建", () => {
         result.session.close();
     });
 
-    it("design 工作区按模板写入功能、入口与库表节点", () => {
+    it("按模板创建时写入功能、入口与库表节点", () => {
         const home = createTemporaryHome();
         const lifecycle = createLifecycle(home);
         const root = join(home, "projects", "mobile-design");
 
-        const result = lifecycle.create({ path: root, kind: "design", template: "mobile-app" });
+        const result = lifecycle.create({ path: root, template: "mobile-app" });
         const map = readMapStorage(resolveMapPaths(root)).document;
 
         expect(Object.keys(map.nodes)).toHaveLength(28);
@@ -191,24 +181,6 @@ describe("工作区生命周期 · 创建", () => {
         result.session.close();
     });
 
-    it("plain 工作区不生成 design 目录与总图", () => {
-        const home = createTemporaryHome();
-        const lifecycle = createLifecycle(home);
-        const root = join(home, "projects", "notes");
-
-        const result = lifecycle.create({ path: root, kind: "plain" });
-        const layout = resolveWorkspaceLayout(root);
-
-        expect(result.entry.kind).toBe("plain");
-        expect(result.session.kind).toBe("plain");
-        expect(existsSync(layout.designDir)).toBe(false);
-        expect(existsSync(layout.mapFile)).toBe(false);
-        expect(readJson<Record<string, unknown>>(layout.metadataFile).kind).toBe("plain");
-        expect(existsSync(layout.sessionsDir)).toBe(true);
-
-        result.session.close();
-    });
-
     it("已存在且非空的目录拒绝创建，且不写入工作区文件", () => {
         const home = createTemporaryHome();
         const lifecycle = createLifecycle(home);
@@ -216,7 +188,7 @@ describe("工作区生命周期 · 创建", () => {
         mkdirSync(root, { recursive: true });
         writeFileSync(join(root, "README.md"), "用户文件\n");
 
-        const error = captureError(() => lifecycle.create({ path: root, kind: "design" }));
+        const error = captureError(() => lifecycle.create({ path: root }));
 
         expect(error.code).toBe("E_WS_DIR_NOT_EMPTY");
         expect(existsSync(join(root, "workspace.json"))).toBe(false);
@@ -229,13 +201,11 @@ describe("工作区生命周期 · 创建", () => {
         const initialized = join(home, "projects", "already");
         writeWorkspaceDirectory(initialized, { name: "已初始化" });
 
-        expect(captureError(() => lifecycle.create({ path: initialized, kind: "plain" })).code).toBe(
-            "E_WS_ALREADY_INITIALIZED",
-        );
+        expect(captureError(() => lifecycle.create({ path: initialized })).code).toBe("E_WS_ALREADY_INITIALIZED");
 
         const root = join(home, "projects", "fresh");
-        const result = lifecycle.create({ path: root, kind: "plain" });
-        expect(captureError(() => lifecycle.create({ path: root, kind: "design" })).code).toBe("E_WS_DUPLICATE_PATH");
+        const result = lifecycle.create({ path: root });
+        expect(captureError(() => lifecycle.create({ path: root })).code).toBe("E_WS_DUPLICATE_PATH");
         expect(lifecycle.registry.findByPath(root)?.id).toBe(result.entry.id);
         expect(lifecycle.registry.list()).toHaveLength(1);
 
@@ -246,7 +216,7 @@ describe("工作区生命周期 · 创建", () => {
         const home = createTemporaryHome();
         const lifecycle = createLifecycle(home);
 
-        expect(captureError(() => lifecycle.create({ path: home, kind: "plain" })).code).toBe("E_WS_INVALID");
+        expect(captureError(() => lifecycle.create({ path: home })).code).toBe("E_WS_INVALID");
         expect(existsSync(join(home, "workspace.json"))).toBe(false);
     });
 });
@@ -279,7 +249,7 @@ describe("工作区生命周期 · 打开与锁", () => {
         const second = createLifecycle(home, clock);
         const root = join(home, "projects", "locked");
 
-        const created = first.create({ path: root, kind: "design" });
+        const created = first.create({ path: root });
         const blocked = second.open(root);
 
         expect(blocked.readOnly).toBe(true);
@@ -302,7 +272,7 @@ describe("工作区生命周期 · 打开与锁", () => {
             lock: { timeoutMs: 120, pollMs: 5, heartbeatMs: 10 },
         });
         const root = join(home, "projects", "lost-lock");
-        const created = lifecycle.create({ path: root, kind: "design" });
+        const created = lifecycle.create({ path: root });
 
         expect(created.session.lockLost).toBe(false);
         rmSync(resolveWorkspaceLayout(root).workspaceLockFile, { force: true });
@@ -333,7 +303,6 @@ describe("工作区生命周期 · 打开与锁", () => {
         expect(session.needsInitialize).toBe(true);
         expect(session.reasons).toEqual(["uninitialized"]);
         expect(session.metadata).toBeNull();
-        expect(session.kind).toBe("plain");
         expect(lifecycle.registry.findByPath(root)).toBeNull();
         session.close();
     });
@@ -417,180 +386,6 @@ describe("工作区生命周期 · 信任确认", () => {
         expect(session.trusted).toBe(false);
         session.close();
     });
-
-    it("未信任工作区拒绝升级", () => {
-        const home = createTemporaryHome();
-        const lifecycle = createLifecycle(home);
-        const root = join(home, "projects", "untrusted");
-        writeWorkspaceDirectory(root);
-        writeFileSync(join(root, "setup.cmd"), "@echo off\n");
-
-        expect(captureError(() => lifecycle.upgrade(root, { confirmed: true })).code).toBe("E_WS_TRUST_REQUIRED");
-        expect(readJson<Record<string, unknown>>(join(root, "workspace.json")).kind).toBe("plain");
-    });
-});
-
-describe("工作区生命周期 · 升级", () => {
-    it("plain → design 需确认，备份元数据并保留会话、用户文件与未知字段", () => {
-        const home = createTemporaryHome();
-        const lifecycle = createLifecycle(home);
-        const root = join(home, "projects", "upgrade-me");
-
-        const created = lifecycle.create({ path: root, kind: "plain", name: "升级测试" });
-        const entryId = created.entry.id;
-        created.session.close();
-
-        const layout = resolveWorkspaceLayout(root);
-        writeFileSync(join(layout.sessionsDir, "session-01.jsonl"), '{"type":"message"}\n');
-        writeFileSync(join(root, "notes.md"), "用户文件\n");
-        const before = readJson<Record<string, unknown>>(layout.metadataFile);
-        before.customField = { keep: true };
-        writeJson(layout.metadataFile, before);
-
-        expect(captureError(() => lifecycle.upgrade(entryId, { confirmed: false })).code).toBe("E_WS_CONFIRM_REQUIRED");
-        expect(readJson<Record<string, unknown>>(layout.metadataFile).kind).toBe("plain");
-
-        const result = lifecycle.upgrade(entryId, { confirmed: true });
-
-        expect(result.changed).toBe(true);
-        expect(result.createdMap).toBe(true);
-        expect(result.backupFile).toBe(layout.metadataBackupFile);
-        expect(result.entry?.kind).toBe("design");
-        expect(result.metadata.kind).toBe("design");
-
-        const backup = readJson<Record<string, unknown>>(layout.metadataBackupFile);
-        expect(backup.kind).toBe("plain");
-        expect(backup.customField).toEqual({ keep: true });
-
-        const upgraded = readJson<Record<string, unknown>>(layout.metadataFile);
-        expect(upgraded.kind).toBe("design");
-        expect(upgraded.customField).toEqual({ keep: true });
-        expect(readFileSync(join(layout.sessionsDir, "session-01.jsonl"), "utf8")).toContain("message");
-        expect(readFileSync(join(root, "notes.md"), "utf8")).toBe("用户文件\n");
-        expect(lifecycle.registry.findByPath(root)?.kind).toBe("design");
-
-        const map = readMapStorage(resolveMapPaths(root)).document;
-        expect(map.revision).toBe(0);
-        expect(Object.keys(map.nodes).sort()).toEqual(["n_db", "n_entry", "n_func", "n_instances", "n_root"]);
-
-        const again = lifecycle.upgrade(root, { confirmed: true });
-        expect(again.changed).toBe(false);
-        expect(again.createdMap).toBe(false);
-        expect(again.backupFile).toBeNull();
-    });
-
-    it("已有合法 map.json 时升级复用，不覆盖用户总图", () => {
-        const home = createTemporaryHome();
-        const lifecycle = createLifecycle(home);
-        const root = join(home, "projects", "has-map");
-        const created = lifecycle.create({ path: root, kind: "plain" });
-        created.session.close();
-
-        const layout = resolveWorkspaceLayout(root);
-        const document = createInitialMapDocument({
-            name: "已有总图",
-            now: new Date("2026-01-01T00:00:00.000Z"),
-        });
-        document.revision = 7;
-        writeMapStorage(resolveMapPaths(root), document);
-        const content = readFileSync(layout.mapFile, "utf8");
-
-        const result = lifecycle.upgrade(root, { confirmed: true });
-
-        expect(result.changed).toBe(true);
-        expect(result.createdMap).toBe(false);
-        expect(readFileSync(layout.mapFile, "utf8")).toBe(content);
-    });
-
-    it("已有非法 map.json 时拒绝升级并保持 plain 状态", () => {
-        const home = createTemporaryHome();
-        const lifecycle = createLifecycle(home);
-        const root = join(home, "projects", "bad-map");
-        const created = lifecycle.create({ path: root, kind: "plain" });
-        created.session.close();
-        const layout = resolveWorkspaceLayout(root);
-        mkdirSync(layout.designDir, { recursive: true });
-        const invalid = `${JSON.stringify({ schemaVersion: 1, revision: 0, rootId: "n_root", nodes: {}, links: {} })}\n`;
-        writeFileSync(layout.mapFile, invalid);
-
-        expect(captureError(() => lifecycle.upgrade(root, { confirmed: true })).code).toBe("E_WS_MAP_INVALID");
-        expect(readJson<Record<string, unknown>>(layout.metadataFile).kind).toBe("plain");
-        expect(readFileSync(layout.mapFile, "utf8")).toBe(invalid);
-        expect(existsSync(layout.mapHistoryDir)).toBe(false);
-    });
-
-    it("map.json 不是合法 JSON 时拒绝升级", () => {
-        const home = createTemporaryHome();
-        const lifecycle = createLifecycle(home);
-        const root = join(home, "projects", "broken-map");
-        const created = lifecycle.create({ path: root, kind: "plain" });
-        created.session.close();
-        const layout = resolveWorkspaceLayout(root);
-        mkdirSync(layout.designDir, { recursive: true });
-        writeFileSync(layout.mapFile, "{not-json");
-
-        const error = captureError(() => lifecycle.upgrade(root, { confirmed: true }));
-        expect(error.code).toBe("E_WS_MAP_INVALID");
-        expect(error.message).toContain("不是合法 JSON");
-    });
-
-    it("design 工作区升级为无操作", () => {
-        const home = createTemporaryHome();
-        const lifecycle = createLifecycle(home);
-        const root = join(home, "projects", "already-design");
-        const created = lifecycle.create({ path: root, kind: "design" });
-        created.session.close();
-
-        const result = lifecycle.upgrade(root, { confirmed: true });
-
-        expect(result.changed).toBe(false);
-        expect(result.metadata.kind).toBe("design");
-        expect(result.createdMap).toBe(false);
-    });
-
-    it("工作区处于打开状态时同进程升级复用已持有的锁", () => {
-        const home = createTemporaryHome();
-        const lifecycle = createLifecycle(home);
-        const root = join(home, "projects", "open-upgrade");
-        writeWorkspaceDirectory(root, { name: "打开中升级" });
-
-        const session = lifecycle.open(root);
-        expect(session.readOnly).toBe(false);
-
-        const result = lifecycle.upgrade(root, { confirmed: true });
-
-        expect(result.changed).toBe(true);
-        expect(result.metadata.kind).toBe("design");
-        expect(existsSync(resolveWorkspaceLayout(root).mapFile)).toBe(true);
-        session.close();
-    });
-
-    it("根节点下出现多余固定分支时拒绝升级", () => {
-        const home = createTemporaryHome();
-        const lifecycle = createLifecycle(home);
-        const root = join(home, "projects", "extra-fixed");
-        const created = lifecycle.create({ path: root, kind: "plain" });
-        created.session.close();
-
-        const layout = resolveWorkspaceLayout(root);
-        const document = createInitialMapDocument({
-            name: "多余分支",
-            now: new Date("2026-01-01T00:00:00.000Z"),
-        });
-        const extraId = "n_00000000000000000000000099";
-        const extra = { ...document.nodes.n_func, id: extraId, name: "功能模型副本" };
-        writeMapStorage(resolveMapPaths(root), document);
-        const paths = resolveMapPaths(root);
-        const fragment = JSON.parse(readFileSync(paths.modelFile, "utf8")) as {
-            nodes: Record<string, unknown>;
-        };
-        fragment.nodes[extraId] = extra;
-        writeFileSync(paths.modelFile, `${JSON.stringify(fragment, null, 2)}\n`);
-        const error = captureError(() => lifecycle.upgrade(root, { confirmed: true }));
-        expect(error.code).toBe("E_WS_MAP_INVALID");
-        expect(error.message).toContain("固定分支");
-        expect(readJson<Record<string, unknown>>(layout.metadataFile).kind).toBe("plain");
-    });
 });
 
 describe("工作区生命周期 · 元数据异常", () => {
@@ -609,12 +404,9 @@ describe("工作区生命周期 · 元数据异常", () => {
         expect(session.warnings.some((warning) => warning.code === "WS_METADATA_CORRUPT")).toBe(true);
         expect(readFileSync(join(root, "workspace.json"), "utf8")).toBe(broken);
         session.close();
-
-        expect(captureError(() => lifecycle.upgrade(root, { confirmed: true })).code).toBe("E_WS_READ_ONLY");
-        expect(readFileSync(join(root, "workspace.json"), "utf8")).toBe(broken);
     });
 
-    it("未来版本 workspace.json 只读打开且拒绝升级", () => {
+    it("未来版本 workspace.json 只读打开", () => {
         const home = createTemporaryHome();
         const lifecycle = createLifecycle(home);
         const root = join(home, "projects", "future");
@@ -626,10 +418,6 @@ describe("工作区生命周期 · 元数据异常", () => {
         expect(session.reasons).toContain("metadata");
         expect(session.warnings.some((warning) => warning.code === "WS_METADATA_FUTURE_VERSION")).toBe(true);
         session.close();
-
-        const error = captureError(() => lifecycle.upgrade(root, { confirmed: true }));
-        expect(error.code).toBe("E_WS_READ_ONLY");
-        expect(readJson<Record<string, unknown>>(join(root, "workspace.json")).schemaVersion).toBe(2);
     });
 
     it("缺失字段按默认值修复并标记 repaired", () => {
@@ -639,7 +427,6 @@ describe("工作区生命周期 · 元数据异常", () => {
         mkdirSync(root, { recursive: true });
         writeJson(join(root, "workspace.json"), {
             schemaVersion: 1,
-            kind: "plain",
             name: "缺字段",
             createdAt: "2026-12-01T00:00:00.000Z",
         });
@@ -649,7 +436,6 @@ describe("工作区生命周期 · 元数据异常", () => {
         expect(session.readOnly).toBe(false);
         expect(session.metadataStatus).toBe("repaired");
         expect(session.metadata).toMatchObject({
-            kind: "plain",
             name: "缺字段",
             description: "",
             tags: [],
@@ -700,7 +486,7 @@ describe("工作区生命周期 · 信任信号扫描", () => {
 
     it("普通目录没有信任信号", () => {
         const home = createTemporaryHome();
-        const root = join(home, "projects", "plain-signals");
+        const root = join(home, "projects", "no-signals");
         mkdirSync(root, { recursive: true });
         writeFileSync(join(root, "README.md"), "普通文件\n");
 

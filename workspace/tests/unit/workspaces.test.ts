@@ -71,7 +71,6 @@ describe("工作区注册表", () => {
         const entry = registry.add({
             path: workspacePath,
             name: "CFUQ 设计",
-            kind: "design",
             description: "晨风面料仓库系统设计",
             tags: ["cfuq", "仓库", "CFUQ"],
         });
@@ -88,24 +87,23 @@ describe("工作区注册表", () => {
 
         const file = JSON.parse(readFileSync(join(home, "workspaces.json"), "utf8"));
         expect(file.version).toBe(1);
-        expect(file.items[0]).toMatchObject({ id: entry.id, path: workspacePath, kind: "design" });
+        expect(file.items[0]).toMatchObject({ id: entry.id, path: workspacePath });
 
         expect(registry.get(entry.id)).toEqual(entry);
         expect(registry.findByPath(`${workspacePath}${sep}`)).toEqual(entry);
         expect(readdirSync(home).some((name) => name.endsWith(".tmp"))).toBe(false);
     });
 
-    it("更新显示名/说明/标签/类型，仅删注册项时保留用户目录", () => {
+    it("更新显示名/说明/标签，仅删注册项时保留用户目录", () => {
         const home = createTemporaryHome();
         const workspacePath = createWorkspaceDirectory(home, "projects/rename-me");
         const registry = new WorkspaceRegistry(home, { now: createClock() });
-        const created = registry.add({ path: workspacePath, kind: "design" });
+        const created = registry.add({ path: workspacePath });
 
         const updated = registry.update(created.id, {
             name: "新显示名",
             description: "新的说明",
             tags: ["#A", "a", "b"],
-            kind: "plain",
         });
 
         expect(updated).toMatchObject({
@@ -113,7 +111,6 @@ describe("工作区注册表", () => {
             name: "新显示名",
             description: "新的说明",
             tags: ["A", "b"],
-            kind: "plain",
             path: workspacePath,
             createdAt: created.createdAt,
             lastOpenedAt: null,
@@ -179,31 +176,27 @@ describe("工作区注册表", () => {
         expect(captureError(() => registry.recordOpened(first.id, "not-a-date")).code).toBe("E_WS_INVALID");
     });
 
-    it("按名称、说明、标签、路径与类型搜索", () => {
+    it("按名称、说明、标签与路径搜索", () => {
         const home = createTemporaryHome();
         const registry = new WorkspaceRegistry(home, { now: createClock() });
         const design = registry.add({
             path: createWorkspaceDirectory(home, "projects/cfuq-design"),
             name: "CFUQ 设计",
-            kind: "design",
             description: "晨风面料仓库系统",
             tags: ["cfuq", "warehouse"],
         });
-        const plain = registry.add({
+        const api = registry.add({
             path: createWorkspaceDirectory(home, "projects/api-refactor"),
             name: "api-refactor",
-            kind: "plain",
             description: "重构后端接口",
             tags: ["backend"],
         });
 
         expect(registry.list({ query: "cfuq" }).map((item) => item.id)).toEqual([design.id]);
         expect(registry.list({ query: "晨风" }).map((item) => item.id)).toEqual([design.id]);
-        expect(registry.list({ query: "backend api" }).map((item) => item.id)).toEqual([plain.id]);
+        expect(registry.list({ query: "backend api" }).map((item) => item.id)).toEqual([api.id]);
         expect(registry.list({ tag: "#CFUQ" }).map((item) => item.id)).toEqual([design.id]);
-        expect(registry.list({ kind: "plain" }).map((item) => item.id)).toEqual([plain.id]);
         expect(registry.list({ query: "projects" })).toHaveLength(2);
-        expect(registry.list({ query: "cfuq", kind: "plain" })).toEqual([]);
     });
 
     it("同名工作区标记冲突并给出路径尾段", () => {
@@ -237,7 +230,6 @@ describe("工作区注册表", () => {
         const created = registry.add({
             path: workspacePath,
             name: "回收测试",
-            kind: "design",
             tags: ["x"],
         });
         registry.recordOpened(created.id, "2026-12-02T05:00:00.000Z");
@@ -264,7 +256,6 @@ describe("工作区注册表", () => {
             id: created.id,
             name: "回收测试",
             path: workspacePath,
-            kind: "design",
             tags: ["x"],
             lastOpenedAt: "2026-12-02T05:00:00.000Z",
         });
@@ -324,7 +315,6 @@ describe("注册表损坏与版本", () => {
                     {
                         id: createWorkspaceId(),
                         path: workspacePath,
-                        kind: "design",
                         createdAt: new Date().toISOString(),
                     },
                 ],
@@ -340,7 +330,6 @@ describe("注册表损坏与版本", () => {
         expect(state.items[0]).toMatchObject({
             name: basename(workspacePath),
             path: workspacePath,
-            kind: "plain",
             description: "",
             tags: ["a", "b"],
             createdAt: "2026-12-02T10:00:00.000Z",

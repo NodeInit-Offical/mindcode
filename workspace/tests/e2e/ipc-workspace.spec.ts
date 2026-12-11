@@ -23,8 +23,8 @@ test("工作区 IPC：创建/关闭、非法参数 E_IPC 与事件解绑", async
 
                 const info = await api.getInfo();
                 const empty = await api.workspace.list();
-                const invalid = await api.workspace.create({ path: "", kind: "design" });
-                const created = await api.workspace.create({ path: rootPath, kind: "design" });
+                const invalid = await api.workspace.create({ path: "" });
+                const created = await api.workspace.create({ path: rootPath });
 
                 let events = 0;
                 const unsubscribe = api.workspace.onEvent(() => {
@@ -63,7 +63,6 @@ test("工作区 IPC：创建/关闭、非法参数 E_IPC 与事件解绑", async
         if (!result.created.ok) {
             throw new Error(result.created.error.message);
         }
-        expect(result.created.data.kind).toBe("design");
         expect(result.created.data.workspace?.id).toMatch(/^ws_/);
         expect(result.created.data.readOnly).toBe(false);
 

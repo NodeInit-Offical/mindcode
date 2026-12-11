@@ -225,7 +225,6 @@ export function makeWorkspaceSummary(overrides: Partial<WorkspaceSummary> = {}):
         id: "ws_test0001",
         name: "测试工作区",
         path: "C:\\design\\test",
-        kind: "design",
         description: "",
         tags: [],
         createdAt: "2026-01-01T00:00:00.000Z",
@@ -242,11 +241,9 @@ export function makeWorkspaceSummary(overrides: Partial<WorkspaceSummary> = {}):
 
 export function makeWorkspaceDetail(overrides: Partial<WorkspaceDetail> = {}): WorkspaceDetail {
     const workspace = overrides.workspace === undefined ? makeWorkspaceSummary() : overrides.workspace;
-    const kind = overrides.kind ?? workspace?.kind ?? "design";
     return {
         workspace,
         path: workspace?.path ?? "C:\\design\\test",
-        kind,
         name: workspace?.name ?? "测试工作区",
         metadataStatus: "loaded",
         readOnly: false,
@@ -258,7 +255,7 @@ export function makeWorkspaceDetail(overrides: Partial<WorkspaceDetail> = {}): W
         signals: { agentsFile: false, scripts: [] },
         lockHolder: null,
         warnings: [],
-        mapOverview: kind === "design" ? { nodeCount: 4, functionCount: 0, entryCount: 0, tableCount: 0 } : null,
+        mapOverview: { nodeCount: 4, functionCount: 0, entryCount: 0, tableCount: 0 },
         ...overrides,
     };
 }
@@ -653,13 +650,12 @@ export function installFakeMindCodeApi(options: FakeMindCodeApiOptions = {}): Fa
                     id: "ws_created",
                     name: request.name ?? "新工作区",
                     path: request.path,
-                    kind: request.kind,
                     description: request.description ?? "",
                     tags: request.tags ?? [],
                 });
                 workspaces.unshift(summary);
                 const template = request.template ?? "blank";
-                if (request.kind === "design" && template !== "blank" && options.map?.document === undefined) {
+                if (template !== "blank" && options.map?.document === undefined) {
                     const document = makeFakeTemplateMapDocument();
                     mapView = {
                         document,
@@ -675,13 +671,10 @@ export function installFakeMindCodeApi(options: FakeMindCodeApiOptions = {}): Fa
                         workspace: summary,
                         path: request.path,
                         name: summary.name,
-                        kind: request.kind,
                         mapOverview:
-                            request.kind === "design"
-                                ? template === "blank"
-                                    ? { nodeCount: 4, functionCount: 0, entryCount: 0, tableCount: 0 }
-                                    : { nodeCount: 20, functionCount: 3, entryCount: 2, tableCount: 3 }
-                                : null,
+                            template === "blank"
+                                ? { nodeCount: 4, functionCount: 0, entryCount: 0, tableCount: 0 }
+                                : { nodeCount: 20, functionCount: 3, entryCount: 2, tableCount: 3 },
                     }),
                 );
             },
@@ -702,7 +695,6 @@ export function installFakeMindCodeApi(options: FakeMindCodeApiOptions = {}): Fa
                         workspace: summary,
                         path: summary?.path ?? request.target,
                         name: summary?.name ?? "测试工作区",
-                        kind: summary?.kind ?? "design",
                     }),
                 );
             },
@@ -723,7 +715,6 @@ export function installFakeMindCodeApi(options: FakeMindCodeApiOptions = {}): Fa
                 workspaces[index] = { ...workspaces[index], name: request.name };
                 return ok(workspaces[index]);
             },
-            upgrade: async () => ok(makeWorkspaceDetail({ kind: "design" })),
             revokeTrust: async () => ok({ path: "C:\\design\\test", revoked: true }),
             searchFiles: async (request) => {
                 searchFilesCalls.push(request);

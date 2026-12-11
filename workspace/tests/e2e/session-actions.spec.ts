@@ -84,15 +84,19 @@ function writeChatConfig(home: string, baseUrl: string): void {
     );
 }
 
-async function createPlainWorkspace(page: Page, home: string, name: string): Promise<string> {
-    await page.getByRole("button", { name: /新建设计工作区/ }).click();
+async function createChatWorkspace(page: Page, home: string, name: string): Promise<string> {
+    await page
+        .getByTestId("welcome-page")
+        .getByRole("button", { name: /^新建工作区/ })
+        .click();
     await expect(page.getByTestId("create-workspace-dialog")).toBeVisible();
     await page.getByLabel("名称").fill(name);
     await page.getByLabel("位置").fill(join(home, "projects"));
     await page.getByRole("button", { name: "下一步" }).click();
-    await page.getByRole("radio", { name: /普通工作区/ }).check();
     await page.getByRole("button", { name: "下一步" }).click();
     await page.getByRole("button", { name: "创建并进入" }).click();
+    await expect(page.getByTestId("tab-map")).toHaveAttribute("aria-selected", "true");
+    await page.getByTestId("tab-chat").click();
     await expect(page.getByTestId("tab-chat")).toHaveAttribute("aria-selected", "true");
     return join(home, "projects", name);
 }
@@ -129,7 +133,7 @@ test("会话操作：重命名、压缩、Markdown/JSON 脱敏导出与删除回
 
     try {
         const page = await app.firstWindow();
-        const workspaceRoot = await createPlainWorkspace(page, home, "session-lab");
+        const workspaceRoot = await createChatWorkspace(page, home, "session-lab");
         const input = page.getByLabel("对话输入框");
         await expect(input).toBeEnabled();
 

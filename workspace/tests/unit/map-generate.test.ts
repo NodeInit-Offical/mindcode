@@ -34,7 +34,7 @@ function createSetup(options: GenerateSetupOptions = {}) {
     cleanups.push(temp.cleanup, fixture.cleanup);
     const context: ToolContext = {
         ...fixture.context,
-        workspace: { path: temp.root, kind: "design" },
+        workspace: { path: temp.root },
         artifactsDir: join(temp.root, "artifacts"),
         ...(options.generateMapOutline ? { generateMapOutline: options.generateMapOutline } : {}),
     };

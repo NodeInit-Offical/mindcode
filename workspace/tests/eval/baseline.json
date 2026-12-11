@@ -1,7 +1,7 @@
 {
     "version": 1,
     "suite": "T5-06",
-    "recordedAt": "2026-12-04T06:55:18.584Z",
+    "recordedAt": "2026-12-11T07:53:40.194Z",
     "overall": 100,
     "cases": {
         "build-read-write": {
@@ -26,18 +26,6 @@
                 "denied-result": true,
                 "file-unchanged": true,
                 "denial-feedback": true
-            }
-        },
-        "plain-prompt": {
-            "score": 100,
-            "critical": false,
-            "checks": {
-                "no-design-prompt": true,
-                "no-map-summary": true,
-                "base-role": true,
-                "file-tools": true,
-                "single-system": true,
-                "final-output": true
             }
         },
         "design-prompt": {

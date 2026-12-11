@@ -43,21 +43,17 @@ describe("工作区上下文文件", () => {
         expect(readAgentsFile(join(root, "missing"))).toMatchObject({ exists: false, text: "" });
     });
 
-    it("design 工作区生成 L0/L1 摘要并追加聚焦节点 L2；plain 工作区不读总图", () => {
+    it("生成 L0/L1 摘要并追加聚焦节点 L2", () => {
         const temp = createTemporaryMap(makeValidDocument());
         cleanups.push(temp.cleanup);
 
-        const design = readWorkspaceContext({ path: temp.root, kind: "design" }, ["n_func"]);
-        expect(design.mapRevision).toBe(0);
-        expect(design.mapErrors).toBe(0);
-        expect(design.mapWarnings).toBe(0);
-        expect(design.mapSummary).toContain("总图 revision 0");
-        expect(design.mapSummary).toContain("### 功能模型");
-        expect(design.mapSummary).toContain("### 聚焦：功能模型");
-        expect(design.mapSummary).toContain("路径：测试项目 / 功能模型");
-
-        const plain = readWorkspaceContext({ path: temp.root, kind: "plain" }, ["n_func"]);
-        expect(plain.mapSummary).toBe("");
-        expect(plain.mapRevision).toBeUndefined();
+        const result = readWorkspaceContext({ path: temp.root }, ["n_func"]);
+        expect(result.mapRevision).toBe(0);
+        expect(result.mapErrors).toBe(0);
+        expect(result.mapWarnings).toBe(0);
+        expect(result.mapSummary).toContain("总图 revision 0");
+        expect(result.mapSummary).toContain("### 功能模型");
+        expect(result.mapSummary).toContain("### 聚焦：功能模型");
+        expect(result.mapSummary).toContain("路径：测试项目 / 功能模型");
     });
 });

@@ -228,21 +228,28 @@ function writeChatConfig(home: string, baseUrl: string): void {
     );
 }
 
-async function createPlainWorkspace(page: Page, home: string, name: string): Promise<string> {
-    await page.getByRole("button", { name: /新建设计工作区/ }).click();
+async function createChatWorkspace(page: Page, home: string, name: string): Promise<string> {
+    await page
+        .getByTestId("welcome-page")
+        .getByRole("button", { name: /^新建工作区/ })
+        .click();
     await expect(page.getByTestId("create-workspace-dialog")).toBeVisible();
     await page.getByLabel("名称").fill(name);
     await page.getByLabel("位置").fill(join(home, "projects"));
     await page.getByRole("button", { name: "下一步" }).click();
-    await page.getByRole("radio", { name: /普通工作区/ }).check();
     await page.getByRole("button", { name: "下一步" }).click();
     await page.getByRole("button", { name: "创建并进入" }).click();
+    await expect(page.getByTestId("tab-map")).toHaveAttribute("aria-selected", "true");
+    await page.getByTestId("tab-chat").click();
     await expect(page.getByTestId("tab-chat")).toHaveAttribute("aria-selected", "true");
     return join(home, "projects", name);
 }
 
 async function createDesignWorkspace(page: Page, home: string, name: string): Promise<string> {
-    await page.getByRole("button", { name: /新建设计工作区/ }).click();
+    await page
+        .getByTestId("welcome-page")
+        .getByRole("button", { name: /^新建工作区/ })
+        .click();
     await expect(page.getByTestId("create-workspace-dialog")).toBeVisible();
     await page.getByLabel("名称").fill(name);
     await page.getByLabel("位置").fill(join(home, "projects"));
@@ -305,7 +312,7 @@ test("对话工作台：流式回复、工具卡片、停止保留、模型与�
 
     try {
         let page = await app.firstWindow();
-        await createPlainWorkspace(page, home, "chat-lab");
+        await createChatWorkspace(page, home, "chat-lab");
         writeFileSync(join(workspaceRoot, "notes.md"), "登录使用 PKCE。\n", "utf8");
         const input = page.getByLabel("对话输入框");
         await expect(input).toBeEnabled();
@@ -445,7 +452,7 @@ test("对话输入区：@ 文件与 # 节点进入上下文、落盘引用并随
         await expect(input).toHaveValue("");
         await expect(page.getByTestId("chat-references")).toContainText("brief.md");
 
-        // # 引用总图节点：普通工作区没有节点，这里使用空白设计总图的固定分支。
+        // # 引用总图节点：空白总图包含功能、入口与库表三个固定分支。
         await input.fill("#功能");
         await expect(page.getByRole("listbox", { name: "引用总图节点" })).toBeVisible();
         await page.getByRole("option", { name: /功能模型/ }).click();
@@ -547,7 +554,7 @@ test("Agent 闭环：读取、diff 确认写入、撤销重做与 Plan 只读拦
 
     try {
         const page = await app.firstWindow();
-        const workspaceRoot = await createPlainWorkspace(page, home, "agent-lab");
+        const workspaceRoot = await createChatWorkspace(page, home, "agent-lab");
         const notesFile = join(workspaceRoot, "notes.md");
         writeFileSync(notesFile, "登录使用 PKCE。\n", "utf8");
 

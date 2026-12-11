@@ -73,7 +73,10 @@ test("可用性脚本 Provider：20 个节点补丁与 W-06 警告", async () =>
             env: { ...buildEnvironment(home), HEDU_API_KEY: "sk-e2e-usability" },
         });
         const page = await app.firstWindow();
-        await page.getByRole("button", { name: /新建设计工作区/ }).click();
+        await page
+            .getByTestId("welcome-page")
+            .getByRole("button", { name: /^新建工作区/ })
+            .click();
         await expect(page.getByTestId("create-workspace-dialog")).toBeVisible();
         await page.getByLabel("名称").fill("usability-check");
         await page.getByLabel("位置").fill(join(home, "projects"));

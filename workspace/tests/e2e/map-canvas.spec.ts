@@ -35,7 +35,10 @@ interface MapCanvasWindow extends Window {
 }
 
 async function createDesignWorkspace(page: Page, home: string): Promise<string> {
-    await page.getByRole("button", { name: /新建设计工作区/ }).click();
+    await page
+        .getByTestId("welcome-page")
+        .getByRole("button", { name: /^新建工作区/ })
+        .click();
     await expect(page.getByTestId("create-workspace-dialog")).toBeVisible();
     await page.getByLabel("名称").fill("map-perf");
     await page.getByLabel("位置").fill(join(home, "projects"));

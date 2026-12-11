@@ -28,12 +28,12 @@ function createClock(start = "2026-12-02T00:00:00.000Z"): () => Date {
     };
 }
 
-function createFixture(kind: "design" | "plain" = "plain") {
+function createFixture() {
     const home = mkdtempSync(join(tmpdir(), "mindcode-session-bridge-"));
     let counter = 0;
     const workspace = new WorkspaceBridge({ home, now: createClock() });
     const root = join(home, "projects", "chat-session");
-    workspace.create({ path: root, kind });
+    workspace.create({ path: root, template: "blank" });
     const sessions = new SessionBridge({
         workspace,
         now: createClock("2026-12-02T01:00:00.000Z"),
@@ -151,7 +151,7 @@ describe("会话服务桥", () => {
     });
 
     it("重命名、压缩、脱敏导出并移入回收目录", () => {
-        const { root, sessions } = createFixture("design");
+        const { root, sessions } = createFixture();
         const created = sessions.create({ workspacePath: root, title: "登录改造" });
         const { store } = sessions.access(root, { write: true });
         const secret = "unit-test-only-secret-value";

@@ -27,7 +27,7 @@ afterEach(() => {
 });
 
 async function waitForWelcome(): Promise<void> {
-    expect(await screen.findByRole("heading", { name: "开始一个设计工作区" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "开始一个工作区" })).toBeInTheDocument();
 }
 
 describe("命令面板", () => {
@@ -289,11 +289,11 @@ describe("状态栏模型状态", () => {
 });
 
 describe("工作区入口", () => {
-    it("从欢迎页三步创建 design 工作区后进入总图", async () => {
+    it("从欢迎页三步创建空白工作区后进入总图", async () => {
         const api = setup();
         await waitForWelcome();
 
-        fireEvent.click(screen.getByRole("button", { name: /新建设计工作区/ }));
+        fireEvent.click(within(screen.getByTestId("welcome-page")).getByRole("button", { name: /^新建工作区/ }));
         expect(await screen.findByTestId("create-workspace-dialog")).toBeInTheDocument();
 
         fireEvent.change(screen.getByLabelText("名称"), { target: { value: "cfuq-design" } });
@@ -305,7 +305,6 @@ describe("工作区入口", () => {
         expect(screen.getByText("cfuq")).toBeInTheDocument();
 
         fireEvent.click(screen.getByRole("button", { name: "下一步" }));
-        expect(screen.getByRole("radio", { name: /^设计工作区/ })).toBeChecked();
 
         fireEvent.click(screen.getByRole("button", { name: "下一步" }));
         expect(screen.getByText("空白总图（根节点 + 三固定分支）")).toBeInTheDocument();
@@ -316,7 +315,6 @@ describe("工作区入口", () => {
         expect(api.createCalls[0]).toMatchObject({
             path: "D:\\design\\cfuq-design",
             name: "cfuq-design",
-            kind: "design",
             description: "晨风面料仓库系统",
             tags: ["cfuq"],
             template: "blank",
@@ -331,7 +329,7 @@ describe("工作区入口", () => {
         setup();
         await waitForWelcome();
 
-        fireEvent.click(screen.getByRole("button", { name: /新建设计工作区/ }));
+        fireEvent.click(within(screen.getByTestId("welcome-page")).getByRole("button", { name: /^新建工作区/ }));
         await screen.findByTestId("create-workspace-dialog");
 
         fireEvent.click(screen.getByRole("button", { name: "下一步" }));
@@ -340,14 +338,13 @@ describe("工作区入口", () => {
         fireEvent.change(screen.getByLabelText("名称"), { target: { value: "cfuq-design" } });
         fireEvent.click(screen.getByRole("button", { name: "下一步" }));
         expect(screen.getByRole("alert")).toHaveTextContent("请选择工作区位置");
-        expect(screen.queryByRole("radio", { name: /设计工作区/ })).not.toBeInTheDocument();
     });
 
     it("标签支持 Enter 添加、去重与移除", async () => {
         setup();
         await waitForWelcome();
 
-        fireEvent.click(screen.getByRole("button", { name: /新建设计工作区/ }));
+        fireEvent.click(within(screen.getByTestId("welcome-page")).getByRole("button", { name: /^新建工作区/ }));
         await screen.findByTestId("create-workspace-dialog");
 
         const tagInput = screen.getByLabelText("标签");
@@ -367,7 +364,7 @@ describe("工作区入口", () => {
         const api = setup();
         await waitForWelcome();
 
-        fireEvent.click(screen.getByRole("button", { name: /新建设计工作区/ }));
+        fireEvent.click(within(screen.getByTestId("welcome-page")).getByRole("button", { name: /^新建工作区/ }));
         await screen.findByTestId("create-workspace-dialog");
         fireEvent.change(screen.getByLabelText("名称"), { target: { value: "mobile-design" } });
         fireEvent.change(screen.getByLabelText("位置"), { target: { value: "D:\\design" } });
@@ -390,7 +387,7 @@ describe("工作区入口", () => {
         setup();
         await waitForWelcome();
 
-        fireEvent.click(screen.getByRole("button", { name: /新建设计工作区/ }));
+        fireEvent.click(within(screen.getByTestId("welcome-page")).getByRole("button", { name: /^新建工作区/ }));
         await screen.findByTestId("create-workspace-dialog");
         fireEvent.change(screen.getByLabelText("名称"), { target: { value: "catalog-design" } });
         fireEvent.change(screen.getByLabelText("位置"), { target: { value: "D:\\design" } });
@@ -425,35 +422,11 @@ describe("工作区入口", () => {
         expect(screen.getByTestId("map-detail-crumb")).toHaveTextContent("我的");
     });
 
-    it("普通工作区创建后进入对话且不携带模板", async () => {
-        const api = setup();
-        await waitForWelcome();
-
-        fireEvent.click(screen.getByRole("button", { name: /新建设计工作区/ }));
-        await screen.findByTestId("create-workspace-dialog");
-        fireEvent.change(screen.getByLabelText("名称"), { target: { value: "notes" } });
-        fireEvent.change(screen.getByLabelText("位置"), { target: { value: "D:\\design" } });
-        fireEvent.click(screen.getByRole("button", { name: "下一步" }));
-
-        fireEvent.click(screen.getByRole("radio", { name: /普通工作区/ }));
-        expect(screen.queryByRole("radio", { name: /从模板创建/ })).not.toBeInTheDocument();
-        fireEvent.click(screen.getByRole("button", { name: "下一步" }));
-        expect(screen.getByText("仅会话与文件")).toBeInTheDocument();
-        fireEvent.click(screen.getByRole("button", { name: "创建并进入" }));
-
-        await waitFor(() => expect(screen.getByTestId("tab-chat")).toHaveAttribute("aria-selected", "true"));
-        expect(api.createCalls[0]).toMatchObject({ kind: "plain" });
-        expect(api.createCalls[0]?.template).toBeUndefined();
-        expect(screen.getByTestId("tab-map")).toHaveAttribute("aria-disabled", "true");
-        expect(screen.getByTestId("tab-modules")).toHaveAttribute("aria-disabled", "true");
-        expect(screen.getByTestId("tab-uis")).toHaveAttribute("aria-disabled", "true");
-    });
-
     it("导入需求文档后进入对话并保留待发送引用", async () => {
         const api = setup({ filePickResults: ["D:\\requirements\\draft.md"] });
         await waitForWelcome();
 
-        fireEvent.click(screen.getByRole("button", { name: /新建设计工作区/ }));
+        fireEvent.click(within(screen.getByTestId("welcome-page")).getByRole("button", { name: /^新建工作区/ }));
         await screen.findByTestId("create-workspace-dialog");
         fireEvent.change(screen.getByLabelText("名称"), { target: { value: "import-design" } });
         fireEvent.change(screen.getByLabelText("位置"), { target: { value: "D:\\design" } });
@@ -517,14 +490,13 @@ describe("工作区入口", () => {
         await waitFor(() => expect(order()).toEqual(["ws_a", "ws_b", "ws_c"]));
     });
 
-    it("搜索、类型筛选与查看全部共享最近工作区数据", async () => {
+    it("搜索、排序与查看全部共享最近工作区数据", async () => {
         const workspaces = Array.from({ length: 8 }, (_, index) =>
             makeWorkspaceSummary({
                 id: `ws_test${index}`,
                 name: index === 0 ? "alpha-design" : `workspace-${index}`,
                 path: `C:\\design\\workspace-${index}`,
                 pathHint: `design/workspace-${index}`,
-                kind: index % 2 === 0 ? "design" : "plain",
             }),
         );
         setup({ workspaces });
@@ -540,9 +512,9 @@ describe("工作区入口", () => {
         expect(within(welcome).getByText("alpha-design")).toBeInTheDocument();
 
         fireEvent.click(screen.getByRole("button", { name: "清空搜索" }));
-        fireEvent.click(screen.getByRole("button", { name: "普通" }));
-        expect(screen.getAllByTestId("welcome-workspace")).toHaveLength(4);
-        expect(within(welcome).queryByText("alpha-design")).not.toBeInTheDocument();
+        expect(screen.getAllByTestId("welcome-workspace")).toHaveLength(8);
+        fireEvent.change(screen.getByLabelText("排序方式"), { target: { value: "created" } });
+        expect(screen.getAllByTestId("welcome-workspace")).toHaveLength(8);
     });
 
     it("工作区下拉提供两种删除方式，删除后不再出现在最近列表", async () => {

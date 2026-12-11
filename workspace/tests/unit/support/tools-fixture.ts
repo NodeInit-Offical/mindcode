@@ -33,7 +33,7 @@ export function createToolsFixture(options: ToolsFixtureOptions = {}): ToolsFixt
     const permissionRequests: ToolPermissionRequest[] = [];
     const changes: ToolFileChange[] = [];
     const context: ToolContext = {
-        workspace: { path: root, kind: "plain" },
+        workspace: { path: root },
         ...(options.allowPaths ? { allowPaths: options.allowPaths } : {}),
         artifactsDir,
         signal: new AbortController().signal,

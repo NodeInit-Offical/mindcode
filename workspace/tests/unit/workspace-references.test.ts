@@ -18,12 +18,12 @@ function createClock(start = "2026-12-03T00:00:00.000Z"): () => Date {
     };
 }
 
-function createFixture(kind: "design" | "plain" = "design") {
+function createFixture() {
     const home = mkdtempSync(join(tmpdir(), "mindcode-references-"));
     let counter = 0;
     const workspace = new WorkspaceBridge({ home, now: createClock() });
     const root = join(home, "projects", "reference-lab");
-    workspace.create({ path: root, kind, template: kind === "design" ? "web-admin" : "blank" });
+    workspace.create({ path: root, template: "web-admin" });
     const sessions = new SessionBridge({
         workspace,
         now: createClock("2026-12-03T01:00:00.000Z"),
@@ -85,7 +85,7 @@ describe("工作区文件与节点搜索", () => {
         expect(rootEntries.some((entry) => entry.path === "node_modules")).toBe(false);
     });
 
-    it("按名称/编码/路径搜索总图节点，普通工作区返回空列表", () => {
+    it("按名称/编码/路径搜索总图节点", () => {
         const { root, workspace } = createFixture();
         const nodes = workspace.searchNodes({ workspacePath: root, query: "功能", limit: 20 });
         expect(nodes.length).toBeGreaterThan(1);
@@ -101,9 +101,6 @@ describe("工作区文件与节点搜索", () => {
         expect(workspace.searchNodes({ workspacePath: root, query: "用户与权限", limit: 20 })[0]?.name).toBe(
             "用户与权限",
         );
-
-        const plain = createFixture("plain");
-        expect(plain.workspace.searchNodes({ workspacePath: plain.root, query: "功能", limit: 20 })).toEqual([]);
     });
 
     it("把拖入绝对路径解析为相对条目，并拒绝工作区外的路径", () => {

@@ -20,8 +20,8 @@ function failureMessage(report: ReturnType<typeof buildReport>): string {
 }
 
 describe("T5-06 提示词评测", () => {
-    it("10 条脚本化用例达到基线且关键用例不回归", async () => {
-        expect(EVAL_CASES).toHaveLength(10);
+    it("9 条脚本化用例达到基线且关键用例不回归", async () => {
+        expect(EVAL_CASES).toHaveLength(9);
         const startedAt = Date.now();
         const results: EvalCaseResult[] = [];
         for (const definition of EVAL_CASES) {
@@ -49,7 +49,7 @@ describe("T5-06 提示词评测", () => {
             writeBaseline(report);
         }
 
-        expect(EVAL_CASES).toHaveLength(10);
+        expect(EVAL_CASES).toHaveLength(9);
         expect(report.acceptance.criticalPass, failureMessage(report)).toBe(true);
         expect(report.acceptance.lowScoreCases, failureMessage(report)).toEqual([]);
         expect(report.overall, failureMessage(report)).toBeGreaterThanOrEqual(report.acceptance.minSuiteScore);

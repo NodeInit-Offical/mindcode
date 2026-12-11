@@ -291,7 +291,6 @@ describe("示例工作区 · cfuq-demo", () => {
         expect(state.status).toBe("loaded");
         expect(state.readOnly).toBe(false);
         expect(state.warnings).toEqual([]);
-        expect(state.metadata?.kind).toBe("design");
         expect(state.metadata?.name).toBe("CFUQ 晨风面料仓库（示例）");
 
         const document = readMapStorage(resolveMapPaths(root)).document;

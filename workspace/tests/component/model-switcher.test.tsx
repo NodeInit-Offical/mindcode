@@ -86,7 +86,7 @@ describe("顶部模型选择器", () => {
         });
         render(<App />);
 
-        await screen.findByRole("heading", { name: "开始一个设计工作区" });
+        await screen.findByRole("heading", { name: "开始一个工作区" });
         fireEvent.doubleClick(screen.getByRole("option", { name: /测试工作区/ }));
         const panel = await screen.findByTestId("chat-panel");
         await waitFor(() => expect(within(panel).getByText("模型持久化")).toBeInTheDocument());

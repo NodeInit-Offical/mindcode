@@ -281,7 +281,7 @@ function buildMarkdown(report: EvalReport): string {
         "## 方法与归档",
         "",
         "- 评测由 `ChatBridge`、真实工具注册表、真实上下文装配与脚本化 `ChatStream` 组成；脚本只模拟模型输出，不验证模型本身的语言能力。",
-        "- 覆盖 Build/Plan、plain/design、AGENTS.md 8 KB 截断、总图摘要与 `#节点` 聚焦、补丁部分应用、`map_generate` dryRun、权限拒绝与上下文强制裁剪。",
+        "- 覆盖 Build/Plan、AGENTS.md 8 KB 截断、总图摘要与 `#节点` 聚焦、补丁部分应用、`map_generate` dryRun、权限拒绝与上下文强制裁剪。",
         "- 评分维度：系统提示、上下文装配、工具链路、安全与权限、输出约束；关键用例要求所有检查项通过。",
         "- 机器可读结果：`tests/eval/reports/latest.json`；基线：`tests/eval/baseline.json`。",
         "- 真实 Provider 的人工抽查不在此脚本内，发布前仍需按 07 的 live 清单执行；本报告不包含任何密钥。",

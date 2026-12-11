@@ -11,7 +11,6 @@ describe("示例工作区 · system-admin-demo", () => {
         expect(state.status).toBe("loaded");
         expect(state.readOnly).toBe(false);
         expect(state.warnings).toEqual([]);
-        expect(state.metadata?.kind).toBe("design");
         expect(state.metadata?.name).toBe("系统管理后台（示例）");
 
         const document = readMapStorage(resolveMapPaths(root)).document;

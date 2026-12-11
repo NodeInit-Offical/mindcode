@@ -1,11 +1,10 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { ProviderEvent } from "../../../src/core/providers/types";
 import type { PermissionDecisionResult, ToolFileChange } from "../../../src/core/tools";
 import { createDefaultToolRegistry } from "../../../src/core/tools";
-import { resolveWorkspaceLayout } from "../../../src/core/workspaces";
-import type { MapDocument } from "../../../src/design";
+import { type MapDocument, readMapStorage, resolveMapPaths, writeMapStorage } from "../../../src/design";
 import { ChatBridge, type ChatStream, type ChatStreamInput, type PermissionGateway } from "../../../src/main/chat";
 import type { PermissionAuthorizeInput } from "../../../src/main/permissions";
 import { SessionBridge } from "../../../src/main/sessions";
@@ -26,7 +25,6 @@ export interface EvalGateway extends PermissionGateway {
 }
 
 export interface EvalFixtureOptions {
-    kind: "plain" | "design";
     contextWindow?: number;
     /** 工作区创建后、会话创建前的文件准备。 */
     setup?: (root: string) => void;
@@ -41,7 +39,6 @@ export interface EvalSendOptions {
 export interface EvalFixture {
     home: string;
     root: string;
-    kind: "plain" | "design";
     workspace: WorkspaceBridge;
     sessions: SessionBridge;
     chat: ChatBridge;
@@ -70,12 +67,8 @@ export function createEvalFixture(options: EvalFixtureOptions): EvalFixture {
     let sessionCounter = 0;
     let turnCounter = 0;
     const workspace = new WorkspaceBridge({ home, now: createClock() });
-    const root = join(home, "projects", `eval-${options.kind}`);
-    workspace.create({
-        path: root,
-        kind: options.kind,
-        ...(options.kind === "design" ? { template: "blank" as const } : {}),
-    });
+    const root = join(home, "projects", "eval-workspace");
+    workspace.create({ path: root, template: "blank" });
     options.setup?.(root);
 
     const sessions = new SessionBridge({
@@ -168,7 +161,6 @@ export function createEvalFixture(options: EvalFixtureOptions): EvalFixture {
     const fixture: EvalFixture = {
         home,
         root,
-        kind: options.kind,
         workspace,
         sessions,
         chat,
@@ -266,11 +258,11 @@ export function toolResult(input: ChatStreamInput | undefined, callId: string): 
 }
 
 export function readMapDocument(root: string): MapDocument {
-    return JSON.parse(readFileSync(resolveWorkspaceLayout(root).mapFile, "utf8")) as MapDocument;
+    return readMapStorage(resolveMapPaths(root)).document;
 }
 
 export function writeMapDocument(root: string, document: MapDocument): void {
-    writeFileSync(resolveWorkspaceLayout(root).mapFile, `${JSON.stringify(document, null, 2)}\n`, "utf8");
+    writeMapStorage(resolveMapPaths(root), document);
 }
 
 export function seedFile(root: string, relativePath: string, content: string): void {

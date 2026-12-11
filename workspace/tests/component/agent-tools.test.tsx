@@ -28,7 +28,7 @@ function setup(options: Parameters<typeof installFakeMindCodeApi>[0] = {}): Fake
 }
 
 async function openChat(): Promise<HTMLElement> {
-    await screen.findByRole("heading", { name: "开始一个设计工作区" });
+    await screen.findByRole("heading", { name: "开始一个工作区" });
     fireEvent.doubleClick(screen.getByRole("option", { name: /测试工作区/ }));
     return screen.findByTestId("chat-panel");
 }
@@ -275,7 +275,7 @@ describe("工具权限确认", () => {
 describe("总图补丁审阅", () => {
     it("分组展示、依赖联动并只回传选中操作索引", async () => {
         setup();
-        await screen.findByRole("heading", { name: "开始一个设计工作区" });
+        await screen.findByRole("heading", { name: "开始一个工作区" });
         await emit({
             type: "permission-request",
             turnId: TURN_ID,
@@ -315,7 +315,7 @@ describe("总图补丁审阅", () => {
 
     it("支持反选、全选与带原因的拒绝", async () => {
         setup();
-        await screen.findByRole("heading", { name: "开始一个设计工作区" });
+        await screen.findByRole("heading", { name: "开始一个工作区" });
         await emit({
             type: "permission-request",
             turnId: TURN_ID,

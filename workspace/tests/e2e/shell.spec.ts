@@ -116,7 +116,7 @@ test("外壳：三栏、原生菜单、命令面板、主题与响应式", async
         await expect(page.getByTestId("main-panel")).toBeVisible();
         await expect(page.getByTestId("inspector")).toBeVisible();
         await expect(page.getByTestId("status-bar")).toBeVisible();
-        await expect(page.getByRole("heading", { name: "开始一个设计工作区" })).toBeVisible();
+        await expect(page.getByRole("heading", { name: "开始一个工作区" })).toBeVisible();
 
         const menu = await readMenu(app);
         const fileMenu = menu.find((group) => group.label === "文件");
@@ -355,7 +355,7 @@ test("顶部模型选择器切换会话模型且不写回配置", async () => {
     }
 });
 
-test("通过对话框创建 design 工作区并展示真实总图树形结构", async () => {
+test("通过对话框创建工作区并展示真实总图树形结构", async () => {
     const home = createTemporaryHome();
     const app = await electron.launch({
         args: [join(process.cwd(), "out/main/index.js")],
@@ -366,7 +366,10 @@ test("通过对话框创建 design 工作区并展示真实总图树形结构", 
     try {
         const page = await app.firstWindow();
 
-        await page.getByRole("button", { name: /新建设计工作区/ }).click();
+        await page
+            .getByTestId("welcome-page")
+            .getByRole("button", { name: /^新建工作区/ })
+            .click();
         await expect(page.getByTestId("create-workspace-dialog")).toBeVisible();
         await page.getByLabel("名称").fill("cfuq-design");
         await page.getByLabel("位置").fill(join(home, "projects"));
@@ -463,19 +466,21 @@ test("通过对话框创建 design 工作区并展示真实总图树形结构", 
     }
 });
 
-test("通过模板创建设计工作区，并可创建普通工作区", async () => {
+test("通过模板创建工作区并保留模板节点结构", async () => {
     const home = createTemporaryHome();
     const app = await electron.launch({
         args: [join(process.cwd(), "out/main/index.js")],
         env: buildEnvironment(home),
     });
     const templateRoot = join(home, "projects", "mobile-design");
-    const plainRoot = join(home, "projects", "notes");
 
     try {
         const page = await app.firstWindow();
 
-        await page.getByRole("button", { name: /新建设计工作区/ }).click();
+        await page
+            .getByTestId("welcome-page")
+            .getByRole("button", { name: /^新建工作区/ })
+            .click();
         await expect(page.getByTestId("create-workspace-dialog")).toBeVisible();
         await page.getByLabel("名称").fill("mobile-design");
         await page.getByLabel("位置").fill(join(home, "projects"));
@@ -531,28 +536,6 @@ test("通过模板创建设计工作区，并可创建普通工作区", async ()
             props: { instanceId: "t_mobile_ui_home" },
         });
         expect(templateDocument.nodes.t_mobile_db_notify?.parentId).toBe("t_mobile_db_local");
-
-        await page.getByTestId("topbar-command").click();
-        await page.getByLabel("搜索命令").fill("关闭当前工作区");
-        await page.getByRole("option", { name: /关闭当前工作区/ }).click();
-        await expect(page.getByTestId("welcome-page")).toBeVisible();
-
-        await page.getByRole("button", { name: /新建设计工作区/ }).click();
-        await expect(page.getByTestId("create-workspace-dialog")).toBeVisible();
-        await page.getByLabel("名称").fill("notes");
-        await page.getByLabel("位置").fill(join(home, "projects"));
-        await page.getByRole("button", { name: "下一步" }).click();
-        await page.getByRole("radio", { name: /普通工作区/ }).check();
-        await page.getByRole("button", { name: "下一步" }).click();
-        await expect(page.getByText("仅会话与文件")).toBeVisible();
-        await page.getByRole("button", { name: "创建并进入" }).click();
-
-        await expect(page.getByTestId("tab-chat")).toHaveAttribute("aria-selected", "true");
-        await expect(page.getByTestId("tab-map")).toHaveAttribute("aria-disabled", "true");
-        const metadata = JSON.parse(readFileSync(join(plainRoot, "workspace.json"), "utf8")) as { kind: string };
-        expect(metadata.kind).toBe("plain");
-        expect(existsSync(join(plainRoot, "design"))).toBe(false);
-        await expect(page.getByTestId("chat-seed")).toHaveCount(0);
     } finally {
         await app.close().catch(() => undefined);
         await removeTemporaryHome(home);
@@ -570,7 +553,10 @@ test("欢迎页：搜索、单击选中、双击打开、右键重命名与下�
     try {
         const page = await app.firstWindow();
 
-        await page.getByRole("button", { name: /新建设计工作区/ }).click();
+        await page
+            .getByTestId("welcome-page")
+            .getByRole("button", { name: /^新建工作区/ })
+            .click();
         await expect(page.getByTestId("create-workspace-dialog")).toBeVisible();
         await page.getByLabel("名称").fill("welcome-lab");
         await page.getByLabel("位置").fill(join(home, "projects"));

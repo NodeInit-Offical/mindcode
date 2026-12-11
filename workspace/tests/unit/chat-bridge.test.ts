@@ -21,17 +21,12 @@ function createClock(start = "2026-12-02T00:00:00.000Z"): () => Date {
     };
 }
 
-function createFixture(stream: ChatStream, options: { kind?: "plain" | "design"; contextWindow?: number } = {}) {
+function createFixture(stream: ChatStream, options: { contextWindow?: number } = {}) {
     const home = mkdtempSync(join(tmpdir(), "mindcode-chat-bridge-"));
     let counter = 0;
     const workspace = new WorkspaceBridge({ home, now: createClock() });
     const root = join(home, "projects", "chat-bridge");
-    const kind = options.kind ?? "plain";
-    workspace.create({
-        path: root,
-        kind,
-        ...(kind === "design" ? { template: "blank" as const } : {}),
-    });
+    workspace.create({ path: root, template: "blank" });
     const sessions = new SessionBridge({
         workspace,
         now: createClock("2026-12-02T01:00:00.000Z"),
@@ -297,14 +292,11 @@ describe("对话服务桥 · 上下文压缩", () => {
 describe("对话服务桥 · 上下文构建与预算", () => {
     it("注入 AGENTS.md 与总图分层摘要，并保持单条 system 消息", async () => {
         let captured: ChatStreamInput | undefined;
-        const fixture = createFixture(
-            async function* (input) {
-                captured = input;
-                yield { type: "text-delta", text: "好" };
-                yield { type: "done", finishReason: "stop" };
-            },
-            { kind: "design" },
-        );
+        const fixture = createFixture(async function* (input) {
+            captured = input;
+            yield { type: "text-delta", text: "好" };
+            yield { type: "done", finishReason: "stop" };
+        });
         writeFileSync(join(fixture.root, "AGENTS.md"), "# 项目规则\n- 总图改动必须校验\n", "utf8");
         const session = fixture.sessions.create({ workspacePath: fixture.root, model: MODEL });
         const turnId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
@@ -330,7 +322,7 @@ describe("对话服务桥 · 上下文构建与预算", () => {
                 yield { type: "text-delta", text: "继续完成" };
                 yield { type: "done", finishReason: "stop" };
             },
-            { kind: "design", contextWindow: 2_000 },
+            { contextWindow: 2_000 },
         );
         const session = fixture.sessions.create({ workspacePath: fixture.root, model: MODEL });
         const { store } = fixture.sessions.access(fixture.root, { write: true });

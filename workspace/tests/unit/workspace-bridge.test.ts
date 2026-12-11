@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { WorkspaceError, resolveWorkspaceLayout } from "../../src/core/workspaces";
+import { resolveWorkspaceLayout } from "../../src/core/workspaces";
 import { WorkspaceBridge } from "../../src/main/workspace";
 import type { WorkspaceEvent } from "../../src/shared/ipc";
 
@@ -51,7 +51,7 @@ describe("工作区服务桥 · 创建与打开", () => {
         const bridge = createBridge(home, { events });
         const root = join(home, "projects", "bridge-design");
 
-        const created = bridge.create({ path: root, kind: "design", description: "桥接测试" });
+        const created = bridge.create({ path: root, description: "桥接测试" });
 
         expect(created.workspace?.id).toMatch(/^ws_/);
         expect(created.workspace?.path).toBe(root);
@@ -59,7 +59,6 @@ describe("工作区服务桥 · 创建与打开", () => {
         expect(created.workspace?.nodeCount).toBe(5);
         expect(created.workspace?.sessionCount).toBe(0);
         expect(created.name).toBe("bridge-design");
-        expect(created.kind).toBe("design");
         expect(created.readOnly).toBe(false);
         expect(created.lockLost).toBe(false);
         expect(created.lockHolder).toBeNull();
@@ -86,7 +85,7 @@ describe("工作区服务桥 · 创建与打开", () => {
         const bridge = createBridge(home);
         const root = join(home, "projects", "template-design");
 
-        const created = bridge.create({ path: root, kind: "design", template: "web-admin" });
+        const created = bridge.create({ path: root, template: "web-admin" });
 
         expect(created.workspace?.nodeCount).toBe(28);
         expect(created.mapOverview).toEqual({
@@ -120,7 +119,7 @@ describe("工作区服务桥 · 创建与打开", () => {
         const bridge = createBridge(home);
         const root = join(home, "projects", "reuse");
 
-        bridge.create({ path: root, kind: "plain" });
+        bridge.create({ path: root });
         const first = bridge.open(root);
         const second = bridge.open(root);
 
@@ -131,12 +130,12 @@ describe("工作区服务桥 · 创建与打开", () => {
     });
 });
 
-describe("工作区服务桥 · 删除与升级", () => {
+describe("工作区服务桥 · 删除与重命名", () => {
     it("删除工作区默认移入回收目录并释放会话", () => {
         const home = createTemporaryHome();
         const bridge = createBridge(home);
         const root = join(home, "projects", "remove-me");
-        const created = bridge.create({ path: root, kind: "plain" });
+        const created = bridge.create({ path: root });
         const id = created.workspace?.id ?? "";
 
         const result = bridge.remove({ id });
@@ -154,7 +153,7 @@ describe("工作区服务桥 · 删除与升级", () => {
         const home = createTemporaryHome();
         const bridge = createBridge(home);
         const root = join(home, "projects", "rename-me");
-        const created = bridge.create({ path: root, kind: "plain" });
+        const created = bridge.create({ path: root });
         const id = created.workspace?.id ?? "";
 
         const renamed = bridge.rename({ id, name: "晨风 面料" });
@@ -165,24 +164,6 @@ describe("工作区服务桥 · 删除与升级", () => {
         expect(bridge.list()[0]?.name).toBe("晨风 面料");
         bridge.dispose();
     });
-
-    it("升级必须确认；确认后返回 design 详情并生成总图", () => {
-        const home = createTemporaryHome();
-        const bridge = createBridge(home);
-        const root = join(home, "projects", "upgrade-bridge");
-        const created = bridge.create({ path: root, kind: "plain" });
-        const id = created.workspace?.id ?? "";
-
-        expect(() => bridge.upgrade({ target: id, confirmed: false })).toThrowError(WorkspaceError);
-
-        const upgraded = bridge.upgrade({ target: id, confirmed: true });
-
-        expect(upgraded.kind).toBe("design");
-        expect(upgraded.workspace?.kind).toBe("design");
-        expect(upgraded.readOnly).toBe(false);
-        expect(existsSync(resolveWorkspaceLayout(root).mapFile)).toBe(true);
-        bridge.dispose();
-    });
 });
 
 describe("工作区服务桥 · 信任与锁丢失", () => {
@@ -191,7 +172,7 @@ describe("工作区服务桥 · 信任与锁丢失", () => {
         const bridge = createBridge(home);
         const root = join(home, "projects", "trust-bridge");
 
-        bridge.create({ path: root, kind: "plain" });
+        bridge.create({ path: root });
         bridge.close(root);
         writeFileSync(join(root, "AGENTS.md"), "# 本地规则\n");
 
@@ -218,7 +199,7 @@ describe("工作区服务桥 · 信任与锁丢失", () => {
         const events: WorkspaceEvent[] = [];
         const bridge = createBridge(home, { events, heartbeatMs: 10 });
         const root = join(home, "projects", "lock-lost");
-        const created = bridge.create({ path: root, kind: "design" });
+        const created = bridge.create({ path: root });
 
         rmSync(resolveWorkspaceLayout(root).workspaceLockFile, { force: true });
         await vi.waitFor(() => expect(events.some((event) => event.type === "lock-lost")).toBe(true), {

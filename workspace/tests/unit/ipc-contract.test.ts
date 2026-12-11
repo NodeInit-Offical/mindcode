@@ -35,7 +35,6 @@ import {
     workspaceRevokeTrustRequestSchema,
     workspaceSearchFilesRequestSchema,
     workspaceSearchNodesRequestSchema,
-    workspaceUpgradeRequestSchema,
 } from "../../src/shared/ipc-schemas";
 
 const projectRoot = process.cwd();
@@ -158,26 +157,22 @@ describe("IPC 契约", () => {
     });
 
     it("创建工作区补默认值并拒绝非法输入", () => {
-        expect(workspaceCreateRequestSchema.parse({ path: "C:\\design", kind: "design" })).toMatchObject({
+        expect(workspaceCreateRequestSchema.parse({ path: "C:\\design" })).toMatchObject({
             path: "C:\\design",
-            kind: "design",
             description: "",
             tags: [],
             settings: {},
             template: "blank",
         });
-        expect(
-            workspaceCreateRequestSchema.parse({ path: "C:\\design", kind: "design", template: "mobile-app" }).template,
-        ).toBe("mobile-app");
-        expect(() => workspaceCreateRequestSchema.parse({ path: "", kind: "design" })).toThrow();
-        expect(() => workspaceCreateRequestSchema.parse({ path: "C:\\design", kind: "other" })).toThrow();
-        expect(() =>
-            workspaceCreateRequestSchema.parse({ path: "C:\\design", kind: "design", template: "unknown" }),
-        ).toThrow();
+        expect(workspaceCreateRequestSchema.parse({ path: "C:\\design", template: "mobile-app" }).template).toBe(
+            "mobile-app",
+        );
+        expect(() => workspaceCreateRequestSchema.parse({ path: "" })).toThrow();
+        expect(() => workspaceCreateRequestSchema.parse({ path: "C:\\design", kind: "design" })).toThrow();
+        expect(() => workspaceCreateRequestSchema.parse({ path: "C:\\design", template: "unknown" })).toThrow();
         expect(() =>
             workspaceCreateRequestSchema.parse({
                 path: "C:\\design",
-                kind: "design",
                 tags: Array.from({ length: 21 }, (_, index) => `tag-${index}`),
             }),
         ).toThrow();
@@ -205,18 +200,13 @@ describe("IPC 契约", () => {
         expect(() => chooseFileRequestSchema.parse({ filters: [{ name: "全部", extensions: [] }] })).toThrow();
     });
 
-    it("打开、关闭、升级与撤销信任参数受约束", () => {
+    it("打开、关闭与撤销信任参数受约束", () => {
         expect(workspaceOpenRequestSchema.parse({ target: "C:\\design" })).toEqual({
             target: "C:\\design",
             trust: "prompt",
         });
         expect(() => workspaceOpenRequestSchema.parse({ target: "C:\\design", trust: "always" })).toThrow();
         expect(workspaceCloseRequestSchema.parse({ path: "C:\\design" })).toEqual({ path: "C:\\design" });
-        expect(() => workspaceUpgradeRequestSchema.parse({ target: "C:\\design" })).toThrow();
-        expect(workspaceUpgradeRequestSchema.parse({ target: "C:\\design", confirmed: false })).toEqual({
-            target: "C:\\design",
-            confirmed: false,
-        });
         expect(() => workspaceRevokeTrustRequestSchema.parse({ path: "" })).toThrow();
     });
 

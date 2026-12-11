@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import "@testing-library/jest-dom/vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import App from "../../src/renderer/src/App";
 import { installFakeMindCodeApi, removeFakeMindCodeApi } from "./support/fake-api";
@@ -17,8 +17,10 @@ describe("App 外壳", () => {
         installFakeMindCodeApi();
         render(<App />);
 
-        expect(await screen.findByRole("heading", { name: "开始一个设计工作区" })).toBeInTheDocument();
-        expect(screen.getByRole("button", { name: /新建设计工作区/ })).toBeInTheDocument();
+        expect(await screen.findByRole("heading", { name: "开始一个工作区" })).toBeInTheDocument();
+        expect(
+            within(screen.getByTestId("welcome-page")).getByRole("button", { name: /^新建工作区/ }),
+        ).toBeInTheDocument();
         expect(screen.getByRole("button", { name: /打开本地目录/ })).toBeInTheDocument();
         expect(screen.getByTestId("sidebar")).toBeInTheDocument();
         expect(screen.getByTestId("inspector")).toBeInTheDocument();

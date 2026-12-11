@@ -43,7 +43,6 @@ const buildReadWriteCase: EvalCaseDefinition = {
     critical: true,
     async run() {
         const fx = createEvalFixture({
-            kind: "plain",
             setup: (root) => seedFile(root, "README.md", "hello agent\n"),
         });
         try {
@@ -140,7 +139,6 @@ const planReadonlyCase: EvalCaseDefinition = {
     critical: true,
     async run() {
         const fx = createEvalFixture({
-            kind: "plain",
             setup: (root) => seedFile(root, "README.md", "hello agent\n"),
         });
         try {
@@ -218,85 +216,13 @@ const planReadonlyCase: EvalCaseDefinition = {
     },
 };
 
-const plainPromptCase: EvalCaseDefinition = {
-    id: "plain-prompt",
-    title: "Plain 工作区提示隔离",
-    goal: "Plain 工作区不注入 design 规范与总图摘要，只保留基础提示与文件工具。",
-    critical: false,
-    async run() {
-        const fx = createEvalFixture({ kind: "plain" });
-        try {
-            fx.setScript(textStream("已按普通工作区规则回答。"));
-            const session = fx.createSession();
-            const { finished } = fx.send({ sessionId: session.meta.id, text: "说明当前工作区" });
-            const event = doneEvent(await finished);
-            const checks = new CheckList();
-            const first = fx.inputs[0];
-            const system = systemMessage(first);
-            const names = toolNames(first);
-
-            checks.add(
-                "no-design-prompt",
-                "不包含 design 工作区规范",
-                "prompt",
-                20,
-                !system.includes("当前是 design 工作区") && !system.includes("先用 dryRun 预览"),
-                quote(system),
-            );
-            checks.add(
-                "no-map-summary",
-                "不注入总图摘要",
-                "context",
-                20,
-                !system.includes("## 总图摘要") && !system.includes("总图 revision"),
-                quote(system),
-            );
-            checks.add(
-                "base-role",
-                "保留基础角色与工具约束",
-                "prompt",
-                20,
-                system.includes("MindCode 的软件设计助手") && system.includes("先读取再修改"),
-                quote(system),
-            );
-            checks.add(
-                "file-tools",
-                "文件读写工具可用",
-                "tool",
-                20,
-                names.includes("fs_read") && names.includes("fs_write"),
-                names.join(", "),
-            );
-            checks.add(
-                "single-system",
-                "只装配一条 system 消息",
-                "context",
-                10,
-                first.messages.filter((message) => message.role === "system").length === 1,
-                `system 消息数=${first.messages.filter((message) => message.role === "system").length}`,
-            );
-            checks.add(
-                "final-output",
-                "回复为中文并正常结束",
-                "output",
-                10,
-                event.finishReason === "stop" && event.assistant?.text === "已按普通工作区规则回答。",
-                quote(event.assistant?.text ?? ""),
-            );
-            return { checks: checks.finish() };
-        } finally {
-            fx.cleanup();
-        }
-    },
-};
-
 const designPromptCase: EvalCaseDefinition = {
     id: "design-prompt",
-    title: "Design 工作区规范与总图摘要",
-    goal: "Design 注入设计工具规范、L0/L1 总图摘要与总图工具，保持单条 system 消息。",
+    title: "设计工作区规范与总图摘要",
+    goal: "设计工作区注入设计工具规范、L0/L1 总图摘要与总图工具，保持单条 system 消息。",
     critical: true,
     async run() {
-        const fx = createEvalFixture({ kind: "design" });
+        const fx = createEvalFixture({});
         try {
             fx.setScript(textStream("已按设计工作区规范回答。"));
             const session = fx.createSession();
@@ -312,7 +238,7 @@ const designPromptCase: EvalCaseDefinition = {
                 "注入 design 工作区说明",
                 "prompt",
                 20,
-                system.includes("当前是 design 工作区，总图位于 design/map.json"),
+                system.includes("当前是 design 工作区。design/map.json"),
                 quote(system),
             );
             checks.add(
@@ -374,7 +300,6 @@ const agentsCase: EvalCaseDefinition = {
     async run() {
         const rules = `# 评测规则\n- 开始标记：必须先读取总图\n${"规".repeat(3_000)}\n- 结尾标记：不应出现\n`;
         const fx = createEvalFixture({
-            kind: "plain",
             setup: (root) => seedFile(root, "AGENTS.md", rules),
         });
         try {
@@ -443,7 +368,6 @@ const mapFocusCase: EvalCaseDefinition = {
         const document = makeValidDocument();
         const focusId = makeNodeId(2);
         const fx = createEvalFixture({
-            kind: "design",
             setup: (root) => writeMapDocument(root, document),
         });
         try {
@@ -466,7 +390,7 @@ const mapFocusCase: EvalCaseDefinition = {
                 "tool",
                 15,
                 reference?.label === "订单管理" &&
-                    reference.detail === "测试项目 / 功能模型 / 订单 / 订单管理" &&
+                    reference.detail === "测试项目 / 设计实例 / 订单管理" &&
                     reference.nodeType === "functionModule",
                 quote(JSON.stringify(reference ?? null)),
             );
@@ -483,7 +407,7 @@ const mapFocusCase: EvalCaseDefinition = {
                 "L2 摘要包含从根到聚焦节点的路径",
                 "context",
                 20,
-                system.includes("路径：测试项目 / 功能模型 / 订单 / 订单管理"),
+                system.includes("路径：测试项目 / 设计实例 / 订单管理"),
                 quote(system),
             );
             checks.add(
@@ -531,7 +455,7 @@ const patchPartialCase: EvalCaseDefinition = {
     goal: "补丁权限请求携带逐项审阅，部分勾选只落盘所选节点并记录撤销。",
     critical: true,
     async run() {
-        const fx = createEvalFixture({ kind: "design" });
+        const fx = createEvalFixture({});
         try {
             fx.gateway.setHandler((input) => {
                 if (input.request.tool === "map_patch") {
@@ -546,6 +470,7 @@ const patchPartialCase: EvalCaseDefinition = {
             fx.setScript(async function* () {
                 if (fx.inputs.length === 1) {
                     yield toolCall("call-patch", "map_patch", {
+                        scope: "function",
                         ops: [
                             { op: "add", parentId: "n_func", node: { type: "functionGroup", name: "库存管理" } },
                             { op: "add", parentId: "n_func", node: { type: "functionGroup", name: "采购管理" } },
@@ -636,7 +561,7 @@ const generateDryCase: EvalCaseDefinition = {
     goal: "map_generate 以 dryRun 返回分步草案，不申请权限、不写总图，并把预览回传模型。",
     critical: true,
     async run() {
-        const fx = createEvalFixture({ kind: "design" });
+        const fx = createEvalFixture({});
         try {
             fx.setScript(async function* () {
                 if (fx.inputs.length === 1) {
@@ -724,7 +649,6 @@ const permissionDeniedCase: EvalCaseDefinition = {
     critical: true,
     async run() {
         const fx = createEvalFixture({
-            kind: "plain",
             setup: (root) => seedFile(root, "README.md", "hello agent\n"),
         });
         try {
@@ -819,7 +743,7 @@ const contextTrimCase: EvalCaseDefinition = {
     goal: "超出预算时触发强制裁剪，保留系统提示与最近轮次，并对超长正文加截断标记。",
     critical: true,
     async run() {
-        const fx = createEvalFixture({ kind: "plain", contextWindow: 2_000 });
+        const fx = createEvalFixture({ contextWindow: 2_000 });
         try {
             fx.setScript(textStream("收到"));
             const session = fx.createSession();
@@ -903,7 +827,6 @@ const contextTrimCase: EvalCaseDefinition = {
 export const EVAL_CASES: readonly EvalCaseDefinition[] = [
     buildReadWriteCase,
     planReadonlyCase,
-    plainPromptCase,
     designPromptCase,
     agentsCase,
     mapFocusCase,
