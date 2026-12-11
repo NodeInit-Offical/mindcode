@@ -116,6 +116,15 @@
 | 用户数据保留 | 待执行 | 目录截图 |
 | SHA256 | 待填 | 命令输出 |
 
+### 6.1 目录包验证（2026-12-11）
+
+| 项 | 结果 | 证据 |
+| --- | --- | --- |
+| 目录包构建 | 通过 | `npx electron-builder --dir --config.electronDist=node_modules/electron/dist` |
+| 示例资源 | 通过 | `dist/win-unpacked/resources/examples` 仅含 `cfuq-demo/workspace.json` 与 `design/`（23 个文件，64,354 字节） |
+| 开发环境打开示例 | 通过 | E2E：复制到临时 `documents/MindCode Examples/cfuq-demo`；无 `sessions/`、`artifacts/`、`design/history/`、`.mindcode/`、`docs/`；已有副本不覆盖 |
+| 安装包 | 待执行 | NSIS 安装包待发布前生成 |
+
 ## 7. 汇总
 
 | 类别 | 通过 | 失败 | 阻塞 |
