@@ -1,6 +1,6 @@
 {
     "mode": "compared",
-    "checkedAt": "2026-12-07T13:49:09.315Z",
+    "checkedAt": "2026-12-11T08:45:03.358Z",
     "environment": {
         "platform": "win32",
         "release": "10.0.26300",
@@ -12,46 +12,114 @@
         "edgeCount": 2000
     },
     "baseline": {
-        "recordedAt": "2026-12-04T07:26:27.769Z",
+        "recordedAt": "2026-12-11T08:37:48.411Z",
         "measurements": {
-            "startupMs": 791,
-            "layoutMs": 2021,
-            "layoutMaxGapMs": 28,
-            "panFps": 55.7,
+            "startupMs": 772,
+            "layoutMs": 2042,
+            "layoutMaxGapMs": 26,
+            "panFps": 55.9,
             "panMaxGapMs": 134,
-            "zoomFps": 59.7,
-            "fitFps": 53.5,
-            "rssReadyMb": 544,
-            "rssFitMb": 641
+            "zoomFps": 60.1,
+            "fitFps": 53.2,
+            "privateReadyMb": 135,
+            "privateFitMb": 160,
+            "totalPrivateReadyMb": 329,
+            "totalPrivateFitMb": 470,
+            "rssReadyMb": 540,
+            "rssFitMb": 648
         }
     },
     "measurements": {
-        "startupMs": 696,
-        "layoutMs": 2027,
-        "layoutMaxGapMs": 25,
-        "panFps": 56.4,
-        "panMaxGapMs": 117,
+        "startupMs": 782,
+        "layoutMs": 2362,
+        "layoutMaxGapMs": 35,
+        "panFps": 55.7,
+        "panMaxGapMs": 150,
         "zoomFps": 60.2,
-        "fitFps": 53.3,
-        "rssReadyMb": 660,
-        "rssFitMb": 773
+        "fitFps": 50.9,
+        "privateReadyMb": 132,
+        "privateFitMb": 156,
+        "totalPrivateReadyMb": 322,
+        "totalPrivateFitMb": 452,
+        "rssReadyMb": 532,
+        "rssFitMb": 633
+    },
+    "memory": {
+        "ready": {
+            "rendererPrivateMb": 132,
+            "totalPrivateMb": 322,
+            "totalWorkingSetMb": 532,
+            "processes": [
+                {
+                    "type": "Browser",
+                    "pid": 33364,
+                    "workingSetMb": 126,
+                    "privateMb": 55
+                },
+                {
+                    "type": "GPU",
+                    "pid": 26784,
+                    "workingSetMb": 155,
+                    "privateMb": 123
+                },
+                {
+                    "type": "Utility",
+                    "pid": 33600,
+                    "workingSetMb": 58,
+                    "privateMb": 12
+                },
+                {
+                    "type": "Tab",
+                    "pid": 9112,
+                    "workingSetMb": 193,
+                    "privateMb": 132
+                }
+            ]
+        },
+        "fit": {
+            "rendererPrivateMb": 156,
+            "totalPrivateMb": 452,
+            "totalWorkingSetMb": 633,
+            "processes": [
+                {
+                    "type": "Browser",
+                    "pid": 33364,
+                    "workingSetMb": 126,
+                    "privateMb": 55
+                },
+                {
+                    "type": "GPU",
+                    "pid": 26784,
+                    "workingSetMb": 232,
+                    "privateMb": 229
+                },
+                {
+                    "type": "Utility",
+                    "pid": 33600,
+                    "workingSetMb": 58,
+                    "privateMb": 12
+                },
+                {
+                    "type": "Tab",
+                    "pid": 9112,
+                    "workingSetMb": 217,
+                    "privateMb": 156
+                }
+            ]
+        }
     },
     "limits": {
         "startupMs": 1500,
         "layoutMs": 3000,
         "layoutMaxGapMs": 100,
-        "panFps": 44.6,
+        "panFps": 44.7,
         "panMaxGapMs": 200,
-        "zoomFps": 47.8,
-        "fitFps": 42.8,
-        "rssReadyMb": 653,
-        "rssFitMb": 769
+        "zoomFps": 48.1,
+        "fitFps": 42.6,
+        "privateReadyMb": 162,
+        "privateFitMb": 192
     },
     "tolerance": 0.2,
-    "failures": [
-        "常规视口 RSS 660MB 达到 600MB 上限",
-        "常规视口 RSS 660MB 超过基线阈值 653MB",
-        "全览 RSS 773MB 超过基线阈值 769MB"
-    ],
-    "passed": false
+    "failures": [],
+    "passed": true
 }

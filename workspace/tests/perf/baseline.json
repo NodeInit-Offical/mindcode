@@ -1,6 +1,6 @@
 {
-    "version": 1,
-    "recordedAt": "2026-12-04T07:26:27.769Z",
+    "version": 2,
+    "recordedAt": "2026-12-11T08:37:48.411Z",
     "environment": {
         "platform": "win32",
         "release": "10.0.26300",
@@ -12,14 +12,18 @@
         "edgeCount": 2000
     },
     "measurements": {
-        "startupMs": 791,
-        "layoutMs": 2021,
-        "layoutMaxGapMs": 28,
-        "panFps": 55.7,
+        "startupMs": 772,
+        "layoutMs": 2042,
+        "layoutMaxGapMs": 26,
+        "panFps": 55.9,
         "panMaxGapMs": 134,
-        "zoomFps": 59.7,
-        "fitFps": 53.5,
-        "rssReadyMb": 544,
-        "rssFitMb": 641
+        "zoomFps": 60.1,
+        "fitFps": 53.2,
+        "privateReadyMb": 135,
+        "privateFitMb": 160,
+        "totalPrivateReadyMb": 329,
+        "totalPrivateFitMb": 470,
+        "rssReadyMb": 540,
+        "rssFitMb": 648
     }
 }

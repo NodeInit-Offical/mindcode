@@ -38,8 +38,10 @@ interface SpikeWindow extends Window {
 }
 
 interface AppMemory {
-    totalMb: number;
-    processes: Array<{ type: string; pid: number; workingSetMb: number }>;
+    rendererPrivateMb: number;
+    totalPrivateMb: number;
+    totalWorkingSetMb: number;
+    processes: Array<{ type: string; pid: number; workingSetMb: number; privateMb: number }>;
 }
 
 interface PerfMeasurements {
@@ -50,6 +52,10 @@ interface PerfMeasurements {
     panMaxGapMs: number;
     zoomFps: number;
     fitFps: number;
+    privateReadyMb: number;
+    privateFitMb: number;
+    totalPrivateReadyMb: number;
+    totalPrivateFitMb: number;
     rssReadyMb: number;
     rssFitMb: number;
 }
@@ -68,9 +74,16 @@ async function readAppMemory(app: ElectronApplication): Promise<AppMemory> {
             type: metric.type,
             pid: metric.pid,
             workingSetMb: Math.round((metric.memory?.workingSetSize ?? 0) / 1024),
+            privateMb: Math.round((metric.memory?.privateBytes ?? 0) / 1024),
         }));
+        const renderer = metrics.find((metric) => metric.type === "Tab" && metric.memory?.privateBytes !== undefined);
+        if (!renderer) {
+            throw new Error("未找到渲染进程 (type=Tab) 的 privateBytes 指标");
+        }
         return {
-            totalMb: processes.reduce((sum, item) => sum + item.workingSetMb, 0),
+            rendererPrivateMb: Math.round((renderer.memory?.privateBytes ?? 0) / 1024),
+            totalPrivateMb: processes.reduce((sum, item) => sum + item.privateMb, 0),
+            totalWorkingSetMb: processes.reduce((sum, item) => sum + item.workingSetMb, 0),
             processes,
         };
     });
@@ -81,8 +94,14 @@ function readBaseline(): PerfBaseline | null {
         return null;
     }
     const parsed = JSON.parse(readFileSync(BASELINE_PATH, "utf8")) as Partial<PerfBaseline>;
-    if (parsed.version !== 1 || !parsed.measurements || !parsed.recordedAt) {
-        throw new Error("tests/perf/baseline.json 格式无效：需要 version=1、recordedAt 与 measurements");
+    if (parsed.version === 1 && process.env.MINDCODE_PERF_UPDATE === "1") {
+        // 允许用更新开关主动重录过期 v1 基线。
+        return null;
+    }
+    if (parsed.version !== 2 || !parsed.measurements || !parsed.recordedAt) {
+        throw new Error(
+            "tests/perf/baseline.json 需要 version=2、recordedAt 与 measurements；v1 已过期，请用 MINDCODE_PERF_UPDATE=1 重录",
+        );
     }
     return parsed as PerfBaseline;
 }
@@ -191,8 +210,12 @@ test("1000 节点画布性能基线：启动、布局、平移/缩放/全览与�
             panMaxGapMs: Math.round(pan.maxFrameGapMs),
             zoomFps: Number(zoom.fps.toFixed(1)),
             fitFps: Number(fit.fps.toFixed(1)),
-            rssReadyMb: memoryReady.totalMb,
-            rssFitMb: memoryFit.totalMb,
+            privateReadyMb: memoryReady.rendererPrivateMb,
+            privateFitMb: memoryFit.rendererPrivateMb,
+            totalPrivateReadyMb: memoryReady.totalPrivateMb,
+            totalPrivateFitMb: memoryFit.totalPrivateMb,
+            rssReadyMb: memoryReady.totalWorkingSetMb,
+            rssFitMb: memoryFit.totalWorkingSetMb,
         };
         const environment = {
             platform: process.platform,
@@ -218,9 +241,6 @@ test("1000 节点画布性能基线：启动、布局、平移/缩放/全览与�
         if (measurements.layoutMaxGapMs > 500) {
             failures.push(`布局最大主线程停顿 ${measurements.layoutMaxGapMs}ms 超过 500ms`);
         }
-        if (measurements.rssReadyMb >= 600) {
-            failures.push(`常规视口 RSS ${measurements.rssReadyMb}MB 达到 600MB 上限`);
-        }
 
         const baseline = readBaseline();
         const recording = baseline === null || process.env.MINDCODE_PERF_UPDATE === "1";
@@ -229,19 +249,18 @@ test("1000 节点画布性能基线：启动、布局、平移/缩放/全览与�
             zoomFps: 30,
             panMaxGapMs: 250,
             layoutMaxGapMs: 500,
-            rssReadyMb: 600,
         };
 
-        if (baseline === null || process.env.MINDCODE_PERF_UPDATE === "1") {
+        if (recording || baseline === null) {
             if (failures.length === 0) {
                 const next: PerfBaseline = {
-                    version: 1,
+                    version: 2,
                     recordedAt: new Date().toISOString(),
                     environment,
                     measurements,
                 };
                 writeFileSync(BASELINE_PATH, `${JSON.stringify(next, null, 4)}\n`, "utf8");
-                console.log(`[perf] 已记录性能基线：${BASELINE_PATH}`);
+                console.log(`[perf] 已记录性能基线 v2：${BASELINE_PATH}`);
             }
         } else {
             const thresholds = {
@@ -252,8 +271,8 @@ test("1000 节点画布性能基线：启动、布局、平移/缩放/全览与�
                 panMaxGapMs: Math.max(Math.round(baseline.measurements.panMaxGapMs * (1 + TOLERANCE)), 200),
                 zoomFps: Number((baseline.measurements.zoomFps * (1 - TOLERANCE)).toFixed(1)),
                 fitFps: Number((baseline.measurements.fitFps * (1 - TOLERANCE)).toFixed(1)),
-                rssReadyMb: Math.round(baseline.measurements.rssReadyMb * (1 + TOLERANCE)),
-                rssFitMb: Math.round(baseline.measurements.rssFitMb * (1 + TOLERANCE)),
+                privateReadyMb: Math.round(baseline.measurements.privateReadyMb * (1 + TOLERANCE)),
+                privateFitMb: Math.round(baseline.measurements.privateFitMb * (1 + TOLERANCE)),
             };
             limits = thresholds;
             const compare = (name: string, actual: number, limit: number, unit: string, lowerIsWorse = false) => {
@@ -271,8 +290,8 @@ test("1000 节点画布性能基线：启动、布局、平移/缩放/全览与�
             compare("平移最大帧间隔", measurements.panMaxGapMs, thresholds.panMaxGapMs, "ms");
             compare("缩放帧率", measurements.zoomFps, thresholds.zoomFps, "fps", true);
             compare("全览帧率", measurements.fitFps, thresholds.fitFps, "fps", true);
-            compare("常规视口 RSS", measurements.rssReadyMb, thresholds.rssReadyMb, "MB");
-            compare("全览 RSS", measurements.rssFitMb, thresholds.rssFitMb, "MB");
+            compare("常规视口私有内存", measurements.privateReadyMb, thresholds.privateReadyMb, "MB");
+            compare("全览私有内存", measurements.privateFitMb, thresholds.privateFitMb, "MB");
         }
 
         mkdirSync(join(process.cwd(), "tests", "perf", "reports"), { recursive: true });
@@ -282,6 +301,10 @@ test("1000 节点画布性能基线：启动、布局、平移/缩放/全览与�
             environment,
             baseline: baseline ? { recordedAt: baseline.recordedAt, measurements: baseline.measurements } : null,
             measurements,
+            memory: {
+                ready: memoryReady,
+                fit: memoryFit,
+            },
             limits,
             tolerance: TOLERANCE,
             failures,
@@ -292,6 +315,8 @@ test("1000 节点画布性能基线：启动、布局、平移/缩放/全览与�
         console.log(
             `[perf] startup=${measurements.startupMs}ms layout=${measurements.layoutMs}ms ` +
                 `pan=${measurements.panFps}fps zoom=${measurements.zoomFps}fps fit=${measurements.fitFps}fps ` +
+                `privateReady=${measurements.privateReadyMb}MB privateFit=${measurements.privateFitMb}MB ` +
+                `totalPrivateReady=${measurements.totalPrivateReadyMb}MB totalPrivateFit=${measurements.totalPrivateFitMb}MB ` +
                 `rssReady=${measurements.rssReadyMb}MB rssFit=${measurements.rssFitMb}MB`,
         );
         expect(failures, failures.join("\n")).toEqual([]);

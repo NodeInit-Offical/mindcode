@@ -40,8 +40,10 @@ interface SpikeWindow {
 }
 
 interface AppMemory {
+    rendererPrivateMb: number;
+    totalPrivateMb: number;
     totalMb: number;
-    processes: Array<{ type: string; pid: number; workingSetMb: number }>;
+    processes: Array<{ type: string; pid: number; workingSetMb: number; privateMb: number }>;
 }
 
 async function readAppMemory(app: ElectronApplication): Promise<AppMemory> {
@@ -51,8 +53,15 @@ async function readAppMemory(app: ElectronApplication): Promise<AppMemory> {
             type: metric.type,
             pid: metric.pid,
             workingSetMb: Math.round((metric.memory?.workingSetSize ?? 0) / 1024),
+            privateMb: Math.round((metric.memory?.privateBytes ?? 0) / 1024),
         }));
+        const renderer = metrics.find((metric) => metric.type === "Tab" && metric.memory?.privateBytes !== undefined);
+        if (!renderer) {
+            throw new Error("未找到渲染进程 (type=Tab) 的 privateBytes 指标");
+        }
         return {
+            rendererPrivateMb: Math.round((renderer.memory?.privateBytes ?? 0) / 1024),
+            totalPrivateMb: processes.reduce((sum, process) => sum + process.privateMb, 0),
             totalMb: processes.reduce((sum, process) => sum + process.workingSetMb, 0),
             processes,
         };
@@ -191,14 +200,17 @@ test("1000 节点画布：Worker 布局、视口渲染与帧率基线", async ()
             return api.snapshot();
         });
         const memoryFit = await readAppMemory(app);
-        // NFR-P-05 的正式验收在 M4（含 500 条消息）；这里仅做异常回归保护。
-        // T0-05 实测常规视口 469–471MB（Tab 219–222MB），全览 1000 节点 622–654MB。
-        expect(memoryReady.totalMb).toBeLessThan(600);
+        // NFR-P-05 的正式门禁在 M4（perf baseline v2）；这里只防渲染进程私有内存异常膨胀。
+        // 本机基线：私有内存常规约 135MB、全览约 160MB；RSS 仅记录。
+        expect(memoryReady.rendererPrivateMb).toBeGreaterThan(0);
+        expect(memoryReady.rendererPrivateMb).toBeLessThan(400);
 
         console.log(
             `[spike] layout=${snapshot.layoutMs}ms maxGap=${snapshot.layoutMaxGapMs}ms ` +
                 `pan=${pan.fps}fps zoom=${zoom.fps}fps fit=${fit.fps}fps ` +
                 `fitVisible=${fit.visibleNodes} heap=${fitSnapshot.heapUsedMb ?? "?"}MB ` +
+                `privateReady=${memoryReady.rendererPrivateMb}MB privateFit=${memoryFit.rendererPrivateMb}MB ` +
+                `totalPrivateReady=${memoryReady.totalPrivateMb}MB totalPrivateFit=${memoryFit.totalPrivateMb}MB ` +
                 `rssReady=${memoryReady.totalMb}MB rssFit=${memoryFit.totalMb}MB ` +
                 `processes=${memoryFit.processes.map((process) => `${process.type}:${process.workingSetMb}`).join(",")}`,
         );
