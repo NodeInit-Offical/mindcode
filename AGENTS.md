@@ -5,7 +5,7 @@
 ## 仓库结构
 
 - `workspace/`：Electron 代码根。`package.json`、`src/`、`tests/`、`resources/`、`scripts/`、`build/` 都在这里，所有 npm 命令在此目录执行。
-- `docs/`：产品、需求、架构、GUI、任务、进度、测试发布与用户手册，主要为简体中文；按版本归档为 `docs/<version>/`（当前 `0.1.0/`）。
+- `docs/`：产品、需求、架构、GUI、任务、进度、测试发布与用户手册，主要为简体中文；按版本归档为 `docs/<version>/`（`0.1.0/` 已发布，`0.2.0/` 计划中）。
 - `LICENSE`：MIT。
 
 不要把代码根上移到仓库根：文档留在 `docs/`，代码留在 `workspace/`。
