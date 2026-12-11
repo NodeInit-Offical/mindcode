@@ -454,3 +454,253 @@ describe("对话服务桥 · 停止与并发", () => {
         seen.release?.();
     });
 });
+
+describe("对话服务桥 · 重新生成", () => {
+    it("替换最后一条助手回复：历史排除旧回复并写入 replacesSeq", async () => {
+        const inputs: ChatStreamInput[] = [];
+        let round = 0;
+        const fixture = createFixture(async function* (input) {
+            inputs.push(input);
+            round += 1;
+            yield { type: "text-delta", text: round === 1 ? "旧回复内容" : "新回复内容" };
+            yield { type: "done", finishReason: "stop" };
+        });
+        const session = fixture.sessions.create({ workspacePath: fixture.root, model: MODEL });
+        const firstTurn = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
+
+        fixture.chat.send(sendRequest(fixture.root, session.meta.id, "梳理登录流程", firstTurn));
+        const firstDone = await fixture.waitFor((event) => event.type === "done" && event.turnId === firstTurn);
+        if (firstDone.type !== "done") {
+            throw new Error("期望第一条 done 事件");
+        }
+        const replacedSeq = firstDone.assistant?.seq;
+        expect(replacedSeq).toBeGreaterThan(0);
+
+        const turnId = "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee";
+        const response = fixture.chat.regenerate({
+            workspacePath: fixture.root,
+            sessionId: session.meta.id,
+            model: MODEL,
+            turnId,
+        });
+
+        expect(response).toMatchObject({
+            turnId,
+            sessionId: session.meta.id,
+            replacesSeq: replacedSeq,
+        });
+        expect(response.meta.messageCount).toBe(2);
+
+        const finished = await fixture.waitFor((event) => event.type === "done" && event.turnId === turnId);
+        if (finished.type !== "done") {
+            throw new Error("期望重新生成 done 事件");
+        }
+        expect(finished.assistant).toMatchObject({ text: "新回复内容", replacesSeq: replacedSeq });
+        expect(finished.assistantMessages?.[0]?.replacesSeq).toBe(replacedSeq);
+
+        const sent = inputs[1]?.messages ?? [];
+        expect(sent.some((message) => message.role === "user" && message.content === "梳理登录流程")).toBe(true);
+        expect(sent.some((message) => message.content.includes("旧回复内容"))).toBe(false);
+
+        const detail = fixture.sessions.get({ workspacePath: fixture.root, sessionId: session.meta.id });
+        expect(detail.messages.map((message) => [message.role, message.text])).toEqual([
+            ["user", "梳理登录流程"],
+            ["assistant", "新回复内容"],
+        ]);
+        expect(detail.meta.messageCount).toBe(2);
+        expect(detail.messages.at(-1)).toMatchObject({ seq: finished.assistant?.seq, replacesSeq: replacedSeq });
+    });
+
+    it("最后一条不是助手、缺少用户消息或会话忙碌时拒绝", async () => {
+        const seen: { release?: () => void } = {};
+        const fixture = createFixture(stoppableStream(seen));
+        const session = fixture.sessions.create({ workspacePath: fixture.root, model: MODEL });
+
+        expectChatError(
+            () =>
+                fixture.chat.regenerate({
+                    workspacePath: fixture.root,
+                    sessionId: session.meta.id,
+                    model: MODEL,
+                    turnId: "ffffffff-ffff-4fff-8fff-ffffffffffff",
+                }),
+            "E_CHAT_INVALID",
+        );
+
+        const { store } = fixture.sessions.access(fixture.root, { write: true });
+        store.append(session.meta.id, "user.message", { text: "只有用户消息" });
+        expectChatError(
+            () =>
+                fixture.chat.regenerate({
+                    workspacePath: fixture.root,
+                    sessionId: session.meta.id,
+                    model: MODEL,
+                    turnId: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+                }),
+            "E_CHAT_INVALID",
+        );
+
+        const assistantOnly = fixture.sessions.create({ workspacePath: fixture.root, model: MODEL });
+        store.append(assistantOnly.meta.id, "assistant.message", { text: "孤立的助手回复" });
+        expectChatError(
+            () =>
+                fixture.chat.regenerate({
+                    workspacePath: fixture.root,
+                    sessionId: assistantOnly.meta.id,
+                    model: MODEL,
+                    turnId: "bbbbbbbb-cccc-4ddd-8eee-ffffffffffff",
+                }),
+            "E_CHAT_INVALID",
+        );
+
+        const liveTurn = "cccccccc-dddd-4eee-8fff-aaaaaaaaaaaa";
+        fixture.chat.send(sendRequest(fixture.root, session.meta.id, "正在生成", liveTurn));
+        expectChatError(
+            () =>
+                fixture.chat.regenerate({
+                    workspacePath: fixture.root,
+                    sessionId: session.meta.id,
+                    model: MODEL,
+                    turnId: "dddddddd-eeee-4fff-8aaa-bbbbbbbbbbbb",
+                }),
+            "E_CHAT_BUSY",
+        );
+        fixture.chat.stop(liveTurn);
+        await fixture.waitFor((event) => event.type === "stopped" && event.turnId === liveTurn);
+        seen.release?.();
+    });
+
+    it("只读工作区拒绝重新生成", () => {
+        const fixture = createFixture(async function* () {
+            yield { type: "done", finishReason: "stop" };
+        });
+        const session = fixture.sessions.create({ workspacePath: fixture.root, model: MODEL });
+        const { store } = fixture.sessions.access(fixture.root, { write: true });
+        store.append(session.meta.id, "user.message", { text: "保留的用户消息" });
+        store.append(session.meta.id, "assistant.message", { text: "保留的助手回复" });
+
+        fixture.workspace.close(fixture.root);
+        writeFileSync(join(fixture.root, "AGENTS.md"), "# 本地规则\n");
+        const opened = fixture.workspace.open(fixture.root, { trust: "read-only" });
+        expect(opened.readOnly).toBe(true);
+
+        try {
+            fixture.chat.regenerate({
+                workspacePath: fixture.root,
+                sessionId: session.meta.id,
+                model: MODEL,
+                turnId: "eeeeeeee-ffff-4aaa-8bbb-cccccccccccc",
+            });
+        } catch (error) {
+            expect(error).toMatchObject({ code: "E_SESSION_READ_ONLY" });
+            return;
+        }
+        throw new Error("只读工作区应当拒绝重新生成");
+    });
+
+    it("停止重新生成保留 partial，并继续标记 replacesSeq", async () => {
+        const seen: { release?: () => void } = {};
+        let round = 0;
+        const fixture = createFixture(async function* ({ signal }) {
+            round += 1;
+            if (round === 1) {
+                yield { type: "text-delta", text: "旧回复内容" };
+                yield { type: "done", finishReason: "stop" };
+                return;
+            }
+            yield { type: "text-delta", text: "新回复生成中" };
+            await new Promise<void>((resolve) => {
+                seen.release = resolve;
+                if (signal.aborted) {
+                    resolve();
+                    return;
+                }
+                signal.addEventListener("abort", () => resolve(), { once: true });
+            });
+            yield { type: "done", finishReason: "cancelled" };
+        });
+        const session = fixture.sessions.create({ workspacePath: fixture.root, model: MODEL });
+        const firstTurn = "11111111-aaaa-4bbb-8ccc-dddddddddddd";
+        fixture.chat.send(sendRequest(fixture.root, session.meta.id, "生成第一版", firstTurn));
+        const firstDone = await fixture.waitFor((event) => event.type === "done" && event.turnId === firstTurn);
+        if (firstDone.type !== "done") {
+            throw new Error("期望第一条 done 事件");
+        }
+        const replacedSeq = firstDone.assistant?.seq;
+
+        const turnId = "22222222-bbbb-4ccc-8ddd-eeeeeeeeeeee";
+        fixture.chat.regenerate({
+            workspacePath: fixture.root,
+            sessionId: session.meta.id,
+            model: MODEL,
+            turnId,
+        });
+        await fixture.waitFor((event) => event.type === "text-delta" && event.turnId === turnId);
+        fixture.chat.stop(turnId);
+
+        const finished = await fixture.waitFor((event) => event.type === "stopped" && event.turnId === turnId);
+        if (finished.type !== "stopped") {
+            throw new Error("期望 stopped 事件");
+        }
+        expect(finished.assistant).toMatchObject({
+            text: "新回复生成中",
+            partial: true,
+            replacesSeq: replacedSeq,
+        });
+
+        const detail = fixture.sessions.get({ workspacePath: fixture.root, sessionId: session.meta.id });
+        expect(detail.messages.map((message) => [message.role, message.text])).toEqual([
+            ["user", "生成第一版"],
+            ["assistant", "新回复生成中"],
+        ]);
+        expect(detail.messages.at(-1)).toMatchObject({ partial: true, replacesSeq: replacedSeq });
+        expect(detail.meta.messageCount).toBe(2);
+        seen.release?.();
+    });
+
+    it("重新生成失败时保留 partial 与 replacesSeq，可再次重试", async () => {
+        let round = 0;
+        const fixture = createFixture(async function* () {
+            round += 1;
+            if (round === 1) {
+                yield { type: "text-delta", text: "旧回复内容" };
+                yield { type: "done", finishReason: "stop" };
+                return;
+            }
+            yield { type: "text-delta", text: "半截新回复" };
+        });
+        const session = fixture.sessions.create({ workspacePath: fixture.root, model: MODEL });
+        const firstTurn = "33333333-cccc-4ddd-8eee-ffffffffffff";
+        fixture.chat.send(sendRequest(fixture.root, session.meta.id, "生成第一版", firstTurn));
+        const firstDone = await fixture.waitFor((event) => event.type === "done" && event.turnId === firstTurn);
+        if (firstDone.type !== "done") {
+            throw new Error("期望第一条 done 事件");
+        }
+        const replacedSeq = firstDone.assistant?.seq;
+
+        const turnId = "44444444-dddd-4eee-8fff-aaaaaaaaaaaa";
+        fixture.chat.regenerate({
+            workspacePath: fixture.root,
+            sessionId: session.meta.id,
+            model: MODEL,
+            turnId,
+        });
+        const finished = await fixture.waitFor((event) => event.type === "error" && event.turnId === turnId);
+        if (finished.type !== "error") {
+            throw new Error("期望 error 事件");
+        }
+        expect(finished).toMatchObject({ code: "E_INTERNAL", retryable: true });
+        expect(finished.assistant).toMatchObject({
+            text: "半截新回复",
+            partial: true,
+            replacesSeq: replacedSeq,
+        });
+
+        const detail = fixture.sessions.get({ workspacePath: fixture.root, sessionId: session.meta.id });
+        expect(detail.messages.map((message) => [message.role, message.text])).toEqual([
+            ["user", "生成第一版"],
+            ["assistant", "半截新回复"],
+        ]);
+        expect(detail.messages.at(-1)).toMatchObject({ partial: true, replacesSeq: replacedSeq });
+    });
+});

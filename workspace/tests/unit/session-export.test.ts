@@ -210,6 +210,30 @@ describe("会话导出", () => {
         expect(file.content).toContain("[REDACTED]");
     });
 
+    it("导出只包含当前有效的重新生成回复", () => {
+        const store = createStore("export-regenerate");
+        const created = store.create({ title: "重新生成导出" });
+        store.append(created.id, "user.message", { text: "解释登录流程" });
+        const oldAssistant = store.append(created.id, "assistant.message", { text: "旧回复内容" });
+        store.append(created.id, "assistant.message", {
+            text: "新回复内容",
+            replacesSeq: oldAssistant.seq,
+        });
+
+        const detail = store.read(created.id);
+        const exportedAt = new Date(2026, 11, 3, 11, 0, 0);
+        const markdown = buildSessionExport(detail, "markdown", { exportedAt });
+        expect(markdown.content).toContain("新回复内容");
+        expect(markdown.content).not.toContain("旧回复内容");
+
+        const json = buildSessionExport(detail, "json", { exportedAt });
+        const payload = JSON.parse(json.content) as { messages: Array<{ role: string; text: string }> };
+        expect(payload.messages.map((message) => [message.role, message.text])).toEqual([
+            ["user", "解释登录流程"],
+            ["assistant", "新回复内容"],
+        ]);
+    });
+
     it("文件名清洗 Windows 非法字符、保留名与空标题", () => {
         expect(sanitizeExportTitle('  a<b>c:d"e/f\\g|h?i*  ')).toBe("a b c d e f g h i");
         expect(sanitizeExportTitle("CON")).toBe("会话-CON");

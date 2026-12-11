@@ -5,6 +5,7 @@ import type {
     AppPreferences,
     AppPreferencesPatch,
     ChatEvent,
+    ChatRegenerateRequest,
     ChatRespondPermissionRequest,
     ChatSendRequest,
     ChatStopRequest,
@@ -92,6 +93,7 @@ export interface FakeMindCodeApi {
     searchNodesCalls: WorkspaceSearchNodesRequest[];
     describeFilesCalls: WorkspaceDescribeFilesRequest[];
     chatSendCalls: ChatSendRequest[];
+    chatRegenerateCalls: ChatRegenerateRequest[];
     chatStopCalls: ChatStopRequest[];
     chatPermissionCalls: ChatRespondPermissionRequest[];
     historyStateCalls: HistoryRequest[];
@@ -503,6 +505,7 @@ export function installFakeMindCodeApi(options: FakeMindCodeApiOptions = {}): Fa
     const searchNodesCalls: WorkspaceSearchNodesRequest[] = [];
     const describeFilesCalls: WorkspaceDescribeFilesRequest[] = [];
     const chatSendCalls: ChatSendRequest[] = [];
+    const chatRegenerateCalls: ChatRegenerateRequest[] = [];
     const chatStopCalls: ChatStopRequest[] = [];
     const chatPermissionCalls: ChatRespondPermissionRequest[] = [];
     const historyStateCalls: HistoryRequest[] = [];
@@ -1018,6 +1021,32 @@ export function installFakeMindCodeApi(options: FakeMindCodeApiOptions = {}): Fa
                 chatStopCalls.push(request);
                 return ok(undefined);
             },
+            regenerate: async (request) => {
+                chatRegenerateCalls.push(request);
+                const detail = findSession(request.workspacePath, request.sessionId);
+                const last = detail?.messages.at(-1);
+                if (!detail || !last || last.role !== "assistant") {
+                    return {
+                        ok: false as const,
+                        error: { code: "E_CHAT_INVALID", message: "最后一条消息不是助手回复" },
+                    };
+                }
+                const at = new Date().toISOString();
+                const meta: SessionSummaryView = {
+                    ...detail.meta,
+                    messageCount: detail.meta.messageCount + 1,
+                    lastSeq: detail.meta.lastSeq + 1,
+                    updatedAt: at,
+                    model: { ...request.model },
+                };
+                detail.meta = meta;
+                return ok({
+                    turnId: request.turnId,
+                    sessionId: request.sessionId,
+                    replacesSeq: last.seq,
+                    meta: structuredClone(meta),
+                });
+            },
             respondPermission: async (request) => {
                 chatPermissionCalls.push(request);
                 return ok(undefined);
@@ -1244,6 +1273,7 @@ export function installFakeMindCodeApi(options: FakeMindCodeApiOptions = {}): Fa
         searchNodesCalls,
         describeFilesCalls,
         chatSendCalls,
+        chatRegenerateCalls,
         chatStopCalls,
         chatPermissionCalls,
         historyStateCalls,

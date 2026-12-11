@@ -171,6 +171,48 @@ describe("会话存储", () => {
         expect(store.list().status).toBe("loaded");
     });
 
+    it("重新生成标记 replacesSeq 后过滤旧助手消息与工具，原始事件保留", () => {
+        const sessionsDir = createSessionsDir("regenerate");
+        const store = createStore(sessionsDir);
+        const created = store.create({ title: "重新生成" });
+        store.append(created.id, "user.message", { text: "解释登录流程" });
+        const oldAssistant = store.append(created.id, "assistant.message", {
+            text: "旧回复",
+            toolCalls: [{ id: "call-old", name: "design.map.read" }],
+        });
+        store.append(created.id, "tool.call", { id: "call-old", name: "design.map.read", input: { nodeId: "n1" } });
+        store.append(created.id, "tool.result", { id: "call-old", ok: true, summary: "旧工具结果" });
+        const replacement = store.append(created.id, "assistant.message", {
+            text: "新回复",
+            replacesSeq: oldAssistant.seq,
+        });
+
+        const firstRead = store.read(created.id);
+        expect(
+            firstRead.events.some((event) => event.type === "assistant.message" && event.data.text === "旧回复"),
+        ).toBe(true);
+        expect(firstRead.messages.map((message) => [message.role, message.text])).toEqual([
+            ["user", "解释登录流程"],
+            ["assistant", "新回复"],
+        ]);
+        expect(firstRead.messages[1]).toMatchObject({ seq: replacement.seq, replacesSeq: oldAssistant.seq });
+        expect(firstRead.tools).toHaveLength(0);
+        expect(firstRead.meta).toMatchObject({ messageCount: 2, lastSeq: replacement.seq });
+
+        const latest = store.append(created.id, "assistant.message", {
+            text: "再次更新的回复",
+            replacesSeq: replacement.seq,
+        });
+        const secondRead = createStore(sessionsDir, 5).read(created.id);
+        expect(secondRead.messages.map((message) => [message.role, message.text])).toEqual([
+            ["user", "解释登录流程"],
+            ["assistant", "再次更新的回复"],
+        ]);
+        expect(secondRead.messages[1]).toMatchObject({ seq: latest.seq, replacesSeq: replacement.seq });
+        expect(secondRead.meta).toMatchObject({ messageCount: 2, lastSeq: latest.seq });
+        expect(secondRead.events.filter((event) => event.type === "assistant.message")).toHaveLength(3);
+    });
+
     it("恢复 500 条消息并在 1s 内完成", () => {
         const sessionsDir = createSessionsDir("recover");
         const store = createStore(sessionsDir);

@@ -628,3 +628,123 @@ describe("对话工作台 · 发送与流式合并", () => {
         expect(head).toHaveAttribute("aria-expanded", "true");
     });
 });
+
+describe("对话工作台 · 重新生成", () => {
+    function regenerateSession() {
+        return makeSessionDetail({
+            meta: makeSessionSummary({
+                id: `ses_${"0".repeat(25)}B`,
+                title: "重新生成测试",
+                messageCount: 2,
+                lastSeq: 2,
+                model: MODEL,
+            }),
+            messages: [
+                {
+                    seq: 1,
+                    at: "2026-02-01T10:00:00.000Z",
+                    role: "user",
+                    text: "解释登录流程",
+                },
+                {
+                    seq: 2,
+                    at: "2026-02-01T10:00:01.000Z",
+                    role: "assistant",
+                    text: "旧回复内容",
+                },
+            ],
+        });
+    }
+
+    it("按钮触发重新生成：流式期间隐藏旧回复，完成后按 replacesSeq 合并", async () => {
+        const session = regenerateSession();
+        setup({ sessions: { [WORKSPACE_PATH]: [session] } });
+        const panel = await openChat();
+        await waitFor(() => expect(within(panel).getByText("重新生成测试")).toBeInTheDocument());
+        expect(within(panel).getByText("旧回复内容")).toBeInTheDocument();
+
+        fireEvent.click(within(panel).getByTestId("chat-regenerate"));
+        await waitFor(() => expect(fake?.chatRegenerateCalls).toHaveLength(1));
+        const request = fake?.chatRegenerateCalls[0];
+        expect(request).toMatchObject({
+            workspacePath: WORKSPACE_PATH,
+            sessionId: session.meta.id,
+            model: MODEL,
+        });
+        if (!request) {
+            throw new Error("缺少重新生成请求");
+        }
+        expect(fake?.chatSendCalls).toHaveLength(0);
+        // 新流开始前先隐藏旧回复，避免同时展示两条回复。
+        expect(within(panel).queryByText("旧回复内容")).not.toBeInTheDocument();
+
+        await emit({
+            type: "text-delta",
+            turnId: request.turnId,
+            sessionId: session.meta.id,
+            text: "新回复内容",
+        });
+        expect(within(panel).queryByText("旧回复内容")).not.toBeInTheDocument();
+        expect(within(panel).getByText("新回复内容")).toBeInTheDocument();
+
+        await emit({
+            type: "done",
+            turnId: request.turnId,
+            sessionId: session.meta.id,
+            finishReason: "stop",
+            assistantMessages: [
+                {
+                    seq: 4,
+                    at: "2026-02-01T10:00:02.000Z",
+                    role: "assistant",
+                    text: "新回复内容",
+                    replacesSeq: 2,
+                },
+            ],
+            tools: [],
+            usage: null,
+            meta: {
+                ...session.meta,
+                updatedAt: "2026-02-01T10:00:02.000Z",
+                messageCount: 2,
+                lastSeq: 4,
+            },
+        });
+
+        await waitFor(() => expect(within(panel).getByText("新回复内容")).toBeInTheDocument());
+        expect(within(panel).queryByText("旧回复内容")).not.toBeInTheDocument();
+        expect(within(panel).getAllByTestId("chat-message-assistant")).toHaveLength(1);
+        expect(within(panel).getByTestId("chat-regenerate")).toBeInTheDocument();
+    });
+
+    it("Ctrl/Cmd+Shift+R 触发；失败后恢复旧回复展示", async () => {
+        const session = regenerateSession();
+        setup({ sessions: { [WORKSPACE_PATH]: [session] } });
+        const panel = await openChat();
+        await waitFor(() => expect(within(panel).getByText("重新生成测试")).toBeInTheDocument());
+
+        fireEvent.keyDown(window, { key: "r", ctrlKey: true, shiftKey: true });
+        await waitFor(() => expect(fake?.chatRegenerateCalls).toHaveLength(1));
+        const request = fake?.chatRegenerateCalls[0];
+        if (!request) {
+            throw new Error("缺少重新生成请求");
+        }
+        expect(within(panel).queryByText("旧回复内容")).not.toBeInTheDocument();
+
+        await emit({
+            type: "error",
+            turnId: request.turnId,
+            sessionId: session.meta.id,
+            code: "E_CHAT_FAILED",
+            message: "模型请求失败，请重试。",
+            retryable: true,
+            tools: [],
+            usage: null,
+            meta: session.meta,
+        });
+
+        await waitFor(() => expect(within(panel).getByText("旧回复内容")).toBeInTheDocument());
+        expect(within(panel).getAllByTestId("chat-message-assistant")).toHaveLength(1);
+        expect(within(panel).getByTestId("chat-error")).toHaveTextContent("E_CHAT_FAILED");
+    });
+});
