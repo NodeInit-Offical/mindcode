@@ -668,6 +668,8 @@ function WorkspaceShell({ shell, active }: { shell: ShellController; active: Wor
                         <MapCanvas
                             workspacePath={active.path}
                             readOnlyHint={active.readOnly || active.lockLost || active.needsTrust}
+                            defaultView={shell.preferences.mapView}
+                            onViewChange={(view) => void shell.updatePreferences({ mapView: view })}
                         />
                     ) : tab === "modules" ? (
                         <MapCatalogPanel

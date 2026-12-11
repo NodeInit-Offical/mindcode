@@ -11,11 +11,12 @@ import type {
     MapValidationReport,
 } from "../../../design/types";
 import { isUiManagedType } from "../../../design/ui-structure";
+import type { MapViewPreference } from "../../../shared/ipc";
 
 export { type MapNodeTone, mapNodeTone } from "../../../design/node-tone";
 
 /** 总图画布使用的四种视图（04 §6.2）。 */
-export type MapViewId = "overview" | "function" | "entry" | "table";
+export type MapViewId = MapViewPreference;
 
 export interface MapViewDefinition {
     id: MapViewId;

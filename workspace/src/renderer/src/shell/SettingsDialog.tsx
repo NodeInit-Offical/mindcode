@@ -9,6 +9,7 @@ import type {
     ProviderTypeView,
     ThemePreference,
 } from "../../../shared/ipc";
+import { MAP_VIEWS } from "../map/map-graph";
 import { Modal } from "./Modal";
 import { themeLabel } from "./theme";
 import type { ShellController } from "./use-shell";
@@ -795,6 +796,29 @@ export function SettingsDialog({ shell }: { shell: ShellController }) {
                                         ))}
                                     </fieldset>
                                 </div>
+                                <div className="mc-setting-row">
+                                    <div>
+                                        <strong>默认总图视图</strong>
+                                        <p>重新打开工作区并完成加载后恢复；新安装或偏好缺失时为总览。</p>
+                                    </div>
+                                    <fieldset className="mc-segmented" aria-label="默认总图视图">
+                                        {MAP_VIEWS.map((option) => (
+                                            <button
+                                                key={option.id}
+                                                type="button"
+                                                className={`mc-segmented__item${
+                                                    shell.preferences.mapView === option.id ? " is-active" : ""
+                                                }`}
+                                                aria-pressed={shell.preferences.mapView === option.id}
+                                                title={option.hint}
+                                                onClick={() => void shell.updatePreferences({ mapView: option.id })}
+                                                data-testid={`settings-map-view-${option.id}`}
+                                            >
+                                                {option.label}
+                                            </button>
+                                        ))}
+                                    </fieldset>
+                                </div>
                             </section>
 
                             <section className="mc-settings__section">
@@ -854,7 +878,7 @@ export function SettingsDialog({ shell }: { shell: ShellController }) {
                                     </dd>
                                     <dt>偏好文件</dt>
                                     <dd>
-                                        <code>preferences.json</code>（v1）
+                                        <code>preferences.json</code>（v2）
                                     </dd>
                                 </dl>
                                 <div className="mc-settings__actions">

@@ -127,6 +127,7 @@ export const configTestProviderRequestSchema = z
 
 const themePreferenceSchema = z.enum(["system", "light", "dark"]);
 const densityPreferenceSchema = z.enum(["comfortable", "compact"]);
+const mapViewPreferenceSchema = z.enum(["overview", "function", "entry", "table"]);
 
 export const setPreferencesRequestSchema = z
     .object({
@@ -134,6 +135,7 @@ export const setPreferencesRequestSchema = z
         density: densityPreferenceSchema.optional(),
         sidebarCollapsed: z.boolean().optional(),
         inspectorOpen: z.boolean().optional(),
+        mapView: mapViewPreferenceSchema.optional(),
     })
     .strict();
 

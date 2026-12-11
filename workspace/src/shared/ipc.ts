@@ -94,6 +94,8 @@ export interface AppInfo {
 
 export type ThemePreference = "system" | "light" | "dark";
 export type DensityPreference = "comfortable" | "compact";
+/** 总图默认视图；与渲染进程的 MapViewId 保持一致。 */
+export type MapViewPreference = "overview" | "function" | "entry" | "table";
 
 /** 应用外壳偏好；窗口几何仍单独保存在 `ui.json`。 */
 export interface AppPreferences {
@@ -101,6 +103,7 @@ export interface AppPreferences {
     density: DensityPreference;
     sidebarCollapsed: boolean;
     inspectorOpen: boolean;
+    mapView: MapViewPreference;
 }
 
 export const DEFAULT_APP_PREFERENCES: AppPreferences = {
@@ -108,6 +111,7 @@ export const DEFAULT_APP_PREFERENCES: AppPreferences = {
     density: "comfortable",
     sidebarCollapsed: false,
     inspectorOpen: true,
+    mapView: "overview",
 };
 
 export type AppPreferencesPatch = Partial<AppPreferences>;

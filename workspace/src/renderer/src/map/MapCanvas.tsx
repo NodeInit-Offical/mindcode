@@ -59,6 +59,7 @@ import {
     type MapGraphNode,
     type MapLaneId,
     type MapNodeSize,
+    type MapViewId,
     buildMapGraph,
     estimateMapNodeSize,
     isMapDetailRootType,
@@ -121,6 +122,10 @@ export interface MapCanvasProps {
     workspacePath: string;
     /** 工作区本身已降级只读时，画布不再允许写回。 */
     readOnlyHint?: boolean;
+    /** 打开工作区并完成加载后应用的默认视图；仅首次就绪时生效。 */
+    defaultView?: MapViewId;
+    /** 用户通过工具栏或快捷键切换视图时触发，用于写回偏好。 */
+    onViewChange?: (view: MapViewId) => void;
 }
 
 const PATCH_NODE_LABELS: Record<NonNullable<MapNodeData["patch"]>, string> = {
@@ -570,7 +575,12 @@ function MapHandleRecovery() {
     return null;
 }
 
-function MapCanvasInner({ workspacePath, readOnlyHint = false }: MapCanvasProps) {
+function MapCanvasInner({
+    workspacePath,
+    readOnlyHint = false,
+    defaultView = "overview",
+    onViewChange,
+}: MapCanvasProps) {
     const ui = useMapUi();
     const [layout, setLayout] = useState<MapLayout | null>(null);
     const [layoutMs, setLayoutMs] = useState(0);
@@ -580,6 +590,8 @@ function MapCanvasInner({ workspacePath, readOnlyHint = false }: MapCanvasProps)
     const fittedLayoutNonceRef = useRef(0);
     const currentViewKeyRef = useRef(`${workspacePath}::view:${ui.view}`);
     const previousDetailRootRef = useRef<string | null>(null);
+    // 默认视图只在每个工作区首次就绪时应用；用户手动切换后不再覆盖。
+    const appliedDefaultViewRef = useRef<string | null>(null);
     const [farZoom, setFarZoom] = useState(false);
     const [nodes, setNodes, onNodesChange] = useNodesState<MapFlowNode>([]);
     const [edges, setEdges] = useState<Edge[]>([]);
@@ -598,6 +610,17 @@ function MapCanvasInner({ workspacePath, readOnlyHint = false }: MapCanvasProps)
     const editable = Boolean(document && !ui.readOnly && !previewActive && writeScope !== null);
     const validation = ui.validation ?? undefined;
     const phase: MapPhase = ui.phase === "idle" ? "loading" : ui.phase;
+
+    const selectView = useCallback(
+        (view: MapViewId): void => {
+            appliedDefaultViewRef.current = workspacePath;
+            if (view !== ui.view) {
+                mapUiActions.setView(view);
+            }
+            onViewChange?.(view);
+        },
+        [onViewChange, ui.view, workspacePath],
+    );
 
     const effectiveDocument = useMemo(
         () => (document && previewDiff ? buildMapPatchPreviewDocument(document, previewDiff) : document),
@@ -780,6 +803,20 @@ function MapCanvasInner({ workspacePath, readOnlyHint = false }: MapCanvasProps)
         mapUiActions.openWorkspace(workspacePath, readOnlyHint);
         void mapUiActions.load(workspacePath, readOnlyHint);
     }, [workspacePath, readOnlyHint]);
+
+    // 总图首次就绪后应用偏好里的默认视图；用户主动切换过的视图不再被覆盖。
+    useEffect(() => {
+        if (ui.phase !== "ready" || !ui.document || !sameWorkspacePath(ui.workspacePath, workspacePath)) {
+            return;
+        }
+        if (appliedDefaultViewRef.current === workspacePath) {
+            return;
+        }
+        appliedDefaultViewRef.current = workspacePath;
+        if (defaultView !== ui.view) {
+            mapUiActions.setView(defaultView);
+        }
+    }, [defaultView, ui.document, ui.phase, ui.view, ui.workspacePath, workspacePath]);
 
     // 画布卸载时清空模块级 store，避免下次进入显示上一个工作区的残留数据。
     // 保留补丁预览与跨标签定位意图，等下次挂载后再消费。
@@ -1178,7 +1215,7 @@ function MapCanvasInner({ workspacePath, readOnlyHint = false }: MapCanvasProps)
                 const view = MAP_VIEWS[viewIndex];
                 if (view) {
                     event.preventDefault();
-                    mapUiActions.setView(view.id);
+                    selectView(view.id);
                 }
             } else if (event.key === "+" || event.key === "=") {
                 event.preventDefault();
@@ -1190,7 +1227,7 @@ function MapCanvasInner({ workspacePath, readOnlyHint = false }: MapCanvasProps)
         };
         window.addEventListener("keydown", onKeyDown);
         return () => window.removeEventListener("keydown", onKeyDown);
-    }, [addableIds, detailRootId, fitCanvas, flow, reorderSelected, requestAddChild, ui.selectedId]);
+    }, [addableIds, detailRootId, fitCanvas, flow, reorderSelected, requestAddChild, selectView, ui.selectedId]);
 
     const runValidate = useCallback(async (): Promise<void> => {
         if (!ui.document) {
@@ -1423,7 +1460,7 @@ function MapCanvasInner({ workspacePath, readOnlyHint = false }: MapCanvasProps)
                                 className={`mc-segmented__item${ui.view === item.id ? " is-active" : ""}`}
                                 aria-pressed={ui.view === item.id}
                                 title={item.hint}
-                                onClick={() => mapUiActions.setView(item.id)}
+                                onClick={() => selectView(item.id)}
                                 data-testid={`map-view-${item.id}`}
                             >
                                 {item.label}
