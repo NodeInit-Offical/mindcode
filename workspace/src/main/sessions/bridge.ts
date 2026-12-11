@@ -89,6 +89,7 @@ function toMessage(message: SessionMessage): SessionMessageView {
         ...(message.references && message.references.length > 0
             ? { references: message.references.map((reference) => ({ ...reference })) }
             : {}),
+        ...(message.replacesSeq !== undefined ? { replacesSeq: message.replacesSeq } : {}),
     };
 }
 

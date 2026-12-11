@@ -109,6 +109,7 @@ export const SESSION_EVENT_DATA_SCHEMAS: Record<SessionEventType, z.ZodType> = {
             text: messageTextSchema,
             toolCalls: z.array(toolCallSchema).max(200).optional(),
             partial: z.boolean().optional(),
+            replacesSeq: z.number().int().positive().optional(),
         })
         .loose(),
     "tool.call": z
@@ -271,6 +272,8 @@ export interface SessionMessage {
     partial?: boolean;
     toolCalls?: SessionToolCall[];
     references?: SessionReference[];
+    /** 重新生成时标记被替换的 assistant 消息序号。 */
+    replacesSeq?: number;
 }
 
 export interface SessionUsageSummary {

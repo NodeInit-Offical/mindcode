@@ -114,7 +114,7 @@ function deriveMeta(base: SessionMeta, events: readonly SessionEvent[]): Session
     let title = base.title;
     let mode = base.mode;
     let model = base.model;
-    let messageCount = 0;
+    const messageSeqs = new Set<number>();
 
     for (const event of events) {
         const data = event.data;
@@ -156,7 +156,14 @@ function deriveMeta(base: SessionMeta, events: readonly SessionEvent[]): Session
                 break;
             case "user.message":
             case "assistant.message":
-                messageCount += 1;
+                messageSeqs.add(event.seq);
+                if (
+                    event.type === "assistant.message" &&
+                    typeof data.replacesSeq === "number" &&
+                    data.replacesSeq > 0
+                ) {
+                    messageSeqs.delete(data.replacesSeq);
+                }
                 break;
             default:
                 break;
@@ -172,7 +179,7 @@ function deriveMeta(base: SessionMeta, events: readonly SessionEvent[]): Session
         updatedAt: last?.ts ?? base.updatedAt,
         ...(model ? { model } : {}),
         mode,
-        messageCount,
+        messageCount: messageSeqs.size,
         lastSeq: last?.seq ?? 0,
     };
 }
@@ -186,6 +193,8 @@ function buildTranscript(events: readonly SessionEvent[]): {
     const messages: SessionMessage[] = [];
     const tools = new Map<string, SessionToolExecution>();
     const order: string[] = [];
+    const replacedSeqs = new Set<number>();
+    const toolIdsByMessageSeq = new Map<number, string[]>();
     const compactionEvents: Array<Omit<SessionCompaction, "compactedMessages">> = [];
     const usage: SessionUsageSummary = {
         requests: 0,
@@ -217,6 +226,17 @@ function buildTranscript(events: readonly SessionEvent[]): {
             }
             case "assistant.message": {
                 const toolCalls = Array.isArray(data.toolCalls) ? (data.toolCalls as SessionToolCall[]) : undefined;
+                const replacesSeq =
+                    typeof data.replacesSeq === "number" && data.replacesSeq > 0 ? data.replacesSeq : undefined;
+                if (replacesSeq !== undefined) {
+                    replacedSeqs.add(replacesSeq);
+                }
+                if (toolCalls && toolCalls.length > 0) {
+                    toolIdsByMessageSeq.set(
+                        event.seq,
+                        toolCalls.map((call) => call.id),
+                    );
+                }
                 messages.push({
                     seq: event.seq,
                     at: event.ts,
@@ -224,6 +244,7 @@ function buildTranscript(events: readonly SessionEvent[]): {
                     text: typeof data.text === "string" ? data.text : "",
                     ...(data.partial === true ? { partial: true } : {}),
                     ...(toolCalls ? { toolCalls } : {}),
+                    ...(replacesSeq !== undefined ? { replacesSeq } : {}),
                 });
                 break;
             }
@@ -305,9 +326,19 @@ function buildTranscript(events: readonly SessionEvent[]): {
         }
     }
 
+    const currentMessages = messages.filter((message) => !replacedSeqs.has(message.seq));
+    const replacedToolIds = new Set<string>();
+    for (const seq of replacedSeqs) {
+        for (const id of toolIdsByMessageSeq.get(seq) ?? []) {
+            replacedToolIds.add(id);
+        }
+    }
+
     return {
-        messages,
-        tools: order.map((id) => tools.get(id)).filter((tool): tool is SessionToolExecution => tool !== undefined),
+        messages: currentMessages,
+        tools: order
+            .map((id) => tools.get(id))
+            .filter((tool): tool is SessionToolExecution => tool !== undefined && !replacedToolIds.has(tool.id)),
         usage: hasCost
             ? usage
             : {
@@ -318,7 +349,7 @@ function buildTranscript(events: readonly SessionEvent[]): {
               },
         compactions: compactionEvents.map((compaction) => ({
             ...compaction,
-            compactedMessages: messages.filter(
+            compactedMessages: currentMessages.filter(
                 (message) => message.seq <= compaction.fromSeq && !compaction.keepSeqs?.includes(message.seq),
             ).length,
         })),

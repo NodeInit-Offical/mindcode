@@ -2604,6 +2604,12 @@ pre {
     gap: 6px;
 }
 
+.mc-msg__actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
 .mc-msg__empty {
     margin: 0;
     color: var(--mc-faint);

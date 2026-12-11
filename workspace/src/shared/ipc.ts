@@ -50,6 +50,7 @@ export const IPC_CHANNELS = {
     sessionCompact: "session:compact",
     sessionSetMode: "session:set-mode",
     chatSend: "chat:send",
+    chatRegenerate: "chat:regenerate",
     chatStop: "chat:stop",
     chatRespondPermission: "chat:respond-permission",
     chatEvent: "chat:event",
@@ -650,6 +651,8 @@ export interface SessionMessageView {
     partial?: boolean;
     toolCalls?: SessionToolCallView[];
     references?: ChatReferenceView[];
+    /** 重新生成时标记被替换的 assistant 消息序号；读取时旧消息已被过滤。 */
+    replacesSeq?: number;
 }
 
 export interface SessionToolView {
@@ -816,6 +819,22 @@ export interface ChatSendResponse {
     meta: SessionSummaryView;
 }
 
+/** 重新生成最后一条 assistant 回复；不新增 user 消息，旧事件保留。 */
+export interface ChatRegenerateRequest {
+    workspacePath: string;
+    sessionId: string;
+    model: SessionModelView;
+    turnId: string;
+}
+
+export interface ChatRegenerateResponse {
+    turnId: string;
+    sessionId: string;
+    /** 被替换的 assistant 消息序号。 */
+    replacesSeq: number;
+    meta: SessionSummaryView;
+}
+
 export interface ChatStopRequest {
     turnId: string;
 }
@@ -921,6 +940,7 @@ export interface IpcContract {
     "session:compact": { request: SessionCompactRequest; response: SessionCompactResult };
     "session:set-mode": { request: SessionSetModeRequest; response: SessionSummaryView };
     "chat:send": { request: ChatSendRequest; response: ChatSendResponse };
+    "chat:regenerate": { request: ChatRegenerateRequest; response: ChatRegenerateResponse };
     "chat:stop": { request: ChatStopRequest; response: undefined };
     "chat:respond-permission": { request: ChatRespondPermissionRequest; response: undefined };
     "history:state": { request: HistoryRequest; response: HistoryStateView };
@@ -1032,6 +1052,7 @@ export interface MindCodeApi {
     };
     chat: {
         send(request: ChatSendRequest): Promise<IpcResult<ChatSendResponse>>;
+        regenerate(request: ChatRegenerateRequest): Promise<IpcResult<ChatRegenerateResponse>>;
         stop(request: ChatStopRequest): Promise<IpcResult<undefined>>;
         respondPermission(request: ChatRespondPermissionRequest): Promise<IpcResult<undefined>>;
         /** 返回解绑函数；重复调用安全。 */

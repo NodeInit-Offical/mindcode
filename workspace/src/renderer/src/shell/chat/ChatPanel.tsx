@@ -10,6 +10,7 @@ import {
     MessageSquare,
     Minimize2,
     Paperclip,
+    RotateCw,
     Send,
     Sparkles,
     Square,
@@ -306,6 +307,7 @@ function AssistantMessage({
     reasoning = "",
     status,
     onFocusNode,
+    onRegenerate,
 }: {
     text: string;
     tools: SessionToolView[];
@@ -315,6 +317,7 @@ function AssistantMessage({
     reasoning?: string;
     status?: "connecting" | "streaming" | "stopping";
     onFocusNode?: (nodeId: string) => void;
+    onRegenerate?: () => void;
 }) {
     const meta = streaming
         ? status === "stopping"
@@ -348,6 +351,19 @@ function AssistantMessage({
                         {tools.map((tool) => (
                             <ToolCard key={tool.id} tool={tool} onFocusNode={onFocusNode} />
                         ))}
+                    </div>
+                ) : null}
+                {onRegenerate ? (
+                    <div className="mc-msg__actions">
+                        <button
+                            type="button"
+                            className="mc-button mc-button--ghost mc-button--small"
+                            onClick={onRegenerate}
+                            data-testid="chat-regenerate"
+                        >
+                            <RotateCw size={12} aria-hidden="true" />
+                            重新生成
+                        </button>
                     </div>
                 ) : null}
                 {meta ? <span className="mc-msg__meta">{meta}</span> : null}
@@ -464,6 +480,7 @@ export function ChatPanel({ shell, active }: ChatPanelProps) {
         liveTurn,
         overlay,
         pickFile,
+        regenerateMessage,
         searchFiles,
         searchNodes,
         seed,
@@ -511,6 +528,19 @@ export function ChatPanel({ shell, active }: ChatPanelProps) {
     const latestCompaction = sessionView?.compactions.at(-1) ?? null;
     const userTurnCount = messages.filter((message) => message.role === "user").length;
     const canCompact = Boolean(sessionView) && !sessionView?.readOnly && userTurnCount >= 3 && !busy;
+    const lastMessage = messages.at(-1);
+    const canRegenerate =
+        Boolean(sessionView) &&
+        Boolean(activeModel) &&
+        !sessionView?.readOnly &&
+        !busy &&
+        !submitting &&
+        lastMessage?.role === "assistant";
+    // 重新生成期间先隐藏旧回复，失败后 liveTurn 清空会自然恢复展示。
+    const displayedMessages =
+        liveTurn?.replacesSeq !== undefined
+            ? messages.filter((message) => message.seq !== liveTurn.replacesSeq)
+            : messages;
 
     const blockedReason = !activeModel
         ? "请先在设置中配置模型，再开始对话。"
@@ -531,6 +561,24 @@ export function ChatPanel({ shell, active }: ChatPanelProps) {
         draft.trim().length > 0;
     const composerDisabled = !sessionView || !activeModel || sessionView.readOnly;
     const title = sessionView?.meta.title ?? (sessionLoading ? "正在准备会话…" : "会话不可用");
+
+    useEffect(() => {
+        const onKeyDown = (event: KeyboardEvent): void => {
+            if (!(event.ctrlKey || event.metaKey) || !event.shiftKey || event.altKey) {
+                return;
+            }
+            if (event.key.toLowerCase() !== "r" || event.isComposing) {
+                return;
+            }
+            if (!canRegenerate) {
+                return;
+            }
+            event.preventDefault();
+            void regenerateMessage();
+        };
+        window.addEventListener("keydown", onKeyDown);
+        return () => window.removeEventListener("keydown", onKeyDown);
+    }, [canRegenerate, regenerateMessage]);
 
     const scrollToBottom = useCallback((): void => {
         const element = scrollRef.current;
@@ -1193,7 +1241,7 @@ export function ChatPanel({ shell, active }: ChatPanelProps) {
 
                     {sessionLoading && !sessionView ? <div className="mc-chat__loading">正在准备会话…</div> : null}
 
-                    {messages.map((message) =>
+                    {displayedMessages.map((message) =>
                         message.role === "user" ? (
                             <UserMessage
                                 key={message.seq}
@@ -1210,6 +1258,11 @@ export function ChatPanel({ shell, active }: ChatPanelProps) {
                                 at={message.at}
                                 partial={message.partial === true}
                                 onFocusNode={openMapNode}
+                                onRegenerate={
+                                    canRegenerate && message.seq === lastMessage?.seq
+                                        ? () => void regenerateMessage()
+                                        : undefined
+                                }
                             />
                         ),
                     )}

@@ -2,6 +2,7 @@ import {
     type AppInfo,
     type AppPreferences,
     type AppPreferencesPatch,
+    type ChatRegenerateRequest,
     type ChatRespondPermissionRequest,
     type ChatSendRequest,
     type ChatStopRequest,
@@ -37,6 +38,7 @@ import {
     type WorkspaceSearchNodesRequest,
 } from "../../shared/ipc";
 import {
+    chatRegenerateRequestSchema,
     chatRespondPermissionRequestSchema,
     chatSendRequestSchema,
     chatStopRequestSchema,
@@ -230,6 +232,10 @@ export function registerIpc(services: IpcServices): IpcRouter {
 
     router.handle(IPC_CHANNELS.chatSend, chatSendRequestSchema, (request) => {
         return services.chat.send(request as ChatSendRequest);
+    });
+
+    router.handle(IPC_CHANNELS.chatRegenerate, chatRegenerateRequestSchema, (request) => {
+        return services.chat.regenerate(request as ChatRegenerateRequest);
     });
 
     router.handle(IPC_CHANNELS.chatStop, chatStopRequestSchema, (request) => {

@@ -109,6 +109,9 @@ function upsertAssistantMessages(
 ): SessionMessageView[] {
     let next = messages;
     for (const message of list ?? (fallback ? [fallback] : [])) {
+        if (message.replacesSeq !== undefined) {
+            next = next.filter((item) => item.seq !== message.replacesSeq);
+        }
         next = upsertMessage(next, message);
     }
     return next;
@@ -1329,6 +1332,113 @@ export function useShell() {
         [commitLiveTurns],
     );
 
+    const regenerateMessage = useCallback(async (): Promise<boolean> => {
+        const current = activeRef.current;
+        const view = sessionViewRef.current;
+        const model = activeModelRef.current;
+        if (!current || !view) {
+            setNotice({ tone: "info", title: "会话尚未就绪", detail: "请等待会话加载完成后再重新生成。" });
+            return false;
+        }
+        if (!model) {
+            setNotice({
+                tone: "warning",
+                title: "没有可用模型",
+                detail: "请先在设置中配置 Provider 与模型，再重新生成。",
+                actionLabel: "打开设置",
+                action: () => setOverlay("settings"),
+            });
+            return false;
+        }
+        if (view.readOnly || current.readOnly || current.needsTrust || current.lockLost) {
+            setNotice({
+                tone: "warning",
+                title: "当前工作区不可写",
+                detail: "只读或待确认信任的工作区不能重新生成回复。",
+            });
+            return false;
+        }
+        if (liveTurnsRef.current[view.meta.id]) {
+            setNotice({ tone: "info", title: "正在生成回复", detail: "请先停止当前生成，或等待完成。" });
+            return false;
+        }
+        const last = view.messages.at(-1);
+        if (!last || last.role !== "assistant") {
+            setNotice({
+                tone: "info",
+                title: "无法重新生成",
+                detail: "只有最后一条消息为助手回复时才能重新生成。",
+            });
+            return false;
+        }
+
+        const sessionId = view.meta.id;
+        const turnId = createTurnId();
+        const turn: ChatLiveTurn = {
+            turnId,
+            sessionId,
+            status: "connecting",
+            userText: "",
+            userReferences: [],
+            text: "",
+            reasoning: "",
+            tools: [],
+            usage: null,
+            startedAt: new Date().toISOString(),
+            replacesSeq: last.seq,
+        };
+        commitLiveTurns((currentTurns) => ({ ...currentTurns, [sessionId]: turn }));
+        setChatError(null);
+        setSeed(null);
+
+        try {
+            const response = unwrapIpcResult(
+                await bridge().chat.regenerate({
+                    workspacePath: current.path,
+                    sessionId,
+                    model: { providerId: model.providerId, modelId: model.modelId },
+                    turnId,
+                }),
+            );
+            commitLiveTurns((currentTurns) => {
+                const existing = currentTurns[sessionId];
+                if (!existing || existing.turnId !== turnId) {
+                    return currentTurns;
+                }
+                return {
+                    ...currentTurns,
+                    [sessionId]: { ...existing, status: "streaming" },
+                };
+            });
+            setSessionView((previous) => {
+                if (!previous || previous.meta.id !== sessionId) {
+                    return previous;
+                }
+                const meta = response.meta.lastSeq >= previous.meta.lastSeq ? response.meta : previous.meta;
+                return { ...previous, meta };
+            });
+            setSessions((items) => upsertSession(items, response.meta));
+            return true;
+        } catch (error) {
+            commitLiveTurns((currentTurns) => {
+                const existing = currentTurns[sessionId];
+                if (!existing || existing.turnId !== turnId) {
+                    return currentTurns;
+                }
+                const next = { ...currentTurns };
+                delete next[sessionId];
+                return next;
+            });
+            const failure = toShellError(error);
+            setChatError({
+                code: failure.code,
+                message: failure.detail ? `${failure.message}（${failure.detail}）` : failure.message,
+                retryable: false,
+            });
+            return false;
+        }
+    }, [commitLiveTurns]);
+
     const stopGeneration = useCallback(async (): Promise<void> => {
         const view = sessionViewRef.current;
         if (!view) {
@@ -1868,6 +1978,49 @@ export function useShell() {
                 run: () => void redoChange(),
             },
             {
+                id: "map.undo",
+                group: "总图",
+                title: "撤销总图修改",
+                hint: "Ctrl+Z",
+                keywords: ["undo", "map", "撤销", "总图"],
+                disabledReason: hasWorkspace ? undefined : "先打开一个工作区",
+                run: () => void mapUiActions.undo().catch(() => undefined),
+            },
+            {
+                id: "map.redo",
+                group: "总图",
+                title: "重做总图修改",
+                hint: "Ctrl+Shift+Z",
+                keywords: ["redo", "map", "重做", "总图"],
+                disabledReason: hasWorkspace ? undefined : "先打开一个工作区",
+                run: () => void mapUiActions.redo().catch(() => undefined),
+            },
+            {
+                id: "map.history",
+                group: "总图",
+                title: "查看历史版本",
+                keywords: ["history", "revision", "历史", "恢复", "总图"],
+                disabledReason: hasWorkspace ? undefined : "先打开一个工作区",
+                run: () => void mapUiActions.openHistory(),
+            },
+            {
+                id: "session.regenerate",
+                group: "会话",
+                title: "重新生成最后一条回复",
+                hint: "Ctrl+Shift+R",
+                keywords: ["regenerate", "retry", "重新生成", "重试"],
+                disabledReason: !hasWorkspace
+                    ? "先打开一个工作区"
+                    : !sessionView
+                      ? "会话尚未就绪"
+                      : sessionView.readOnly
+                        ? "只读工作区不能重新生成"
+                        : sessionView.messages.at(-1)?.role !== "assistant"
+                          ? "最后一条不是助手回复"
+                          : undefined,
+                run: () => void regenerateMessage(),
+            },
+            {
                 id: "session.mode",
                 group: "会话",
                 title: sessionView?.meta.mode === "plan" ? "切换到 Build 模式" : "切换到 Plan 模式",
@@ -1935,6 +2088,7 @@ export function useShell() {
         preferences.sidebarCollapsed,
         preferences.theme,
         redoChange,
+        regenerateMessage,
         selectModel,
         sessionView,
         setSessionMode,
@@ -1999,6 +2153,7 @@ export function useShell() {
         openSessionRemoveDialog,
         openSessionExportDialog,
         sendMessage,
+        regenerateMessage,
         stopGeneration,
         clearChatError,
         respondPermission,

@@ -67,6 +67,8 @@ export interface ChatLiveTurn {
     tools: SessionToolView[];
     usage: ChatUsageView | null;
     startedAt: string;
+    /** 重新生成期间隐藏被替换的 assistant 消息序号。 */
+    replacesSeq?: number;
 }
 
 export interface ChatErrorNotice {

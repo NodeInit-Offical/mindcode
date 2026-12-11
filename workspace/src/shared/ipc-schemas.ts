@@ -387,6 +387,15 @@ export const chatSendRequestSchema = z
     })
     .strict();
 
+export const chatRegenerateRequestSchema = z
+    .object({
+        workspacePath: ipcPathSchema,
+        sessionId: sessionIdSchema,
+        model: sessionModelSchema,
+        turnId: turnIdSchema,
+    })
+    .strict();
+
 export const chatStopRequestSchema = z
     .object({
         turnId: turnIdSchema,

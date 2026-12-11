@@ -57,6 +57,7 @@ const api: MindCodeApi = {
     },
     chat: {
         send: (request) => invoke(IPC_CHANNELS.chatSend, request),
+        regenerate: (request) => invoke(IPC_CHANNELS.chatRegenerate, request),
         stop: (request) => invoke(IPC_CHANNELS.chatStop, request),
         respondPermission: (request) => invoke(IPC_CHANNELS.chatRespondPermission, request),
         onEvent: (listener) => subscribeIpcEvent(ipcRenderer, IPC_CHANNELS.chatEvent, listener),

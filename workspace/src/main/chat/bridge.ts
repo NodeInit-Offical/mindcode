@@ -26,6 +26,8 @@ import type {
     ChatFinishReason,
     ChatReferenceInput,
     ChatReferenceView,
+    ChatRegenerateRequest,
+    ChatRegenerateResponse,
     ChatSendRequest,
     ChatSendResponse,
     ChatUsageView,
@@ -122,6 +124,10 @@ interface ActiveTurn {
     /** 本轮 `#节点` 引用，用于追加总图 L2 子树。 */
     focusNodeIds: string[];
     mode: SessionMode;
+    /** 重新生成时被替换的最后一条 assistant 消息序号。 */
+    replacesSeq?: number;
+    /** 本轮是否已把 replacesSeq 写入第一条 assistant.message。 */
+    replacementWritten?: boolean;
 }
 
 interface TurnFailure {
@@ -317,6 +323,16 @@ function latestCompaction(compactions: readonly SessionCompaction[]): SessionCom
     );
 }
 
+/** 重新生成时排除被替换消息及其之后的上下文，避免模型看到即将替换的旧回复。 */
+function messagesForTurn(
+    turn: Pick<ActiveTurn, "replacesSeq">,
+    messages: readonly SessionMessageView[],
+): SessionMessageView[] {
+    return turn.replacesSeq === undefined
+        ? [...messages]
+        : messages.filter((message) => message.seq < (turn.replacesSeq ?? 0));
+}
+
 function errorCode(error: unknown): string {
     if (typeof error === "object" && error !== null && "code" in error) {
         const code = (error as { code?: unknown }).code;
@@ -344,6 +360,7 @@ function assistantMessage(
     text: string,
     calls: readonly ParsedCall[],
     partial: boolean,
+    replacesSeq?: number,
 ): SessionMessageView {
     return {
         seq,
@@ -360,6 +377,7 @@ function assistantMessage(
                   })),
               }
             : {}),
+        ...(replacesSeq !== undefined ? { replacesSeq } : {}),
     };
 }
 
@@ -528,6 +546,90 @@ export class ChatBridge {
         }
     }
 
+    /** 重新生成最后一条 assistant 回复；不追加 user 消息，旧事件保留。 */
+    regenerate(request: ChatRegenerateRequest): ChatRegenerateResponse {
+        const access = this.sessions.access(request.workspacePath, { write: true });
+        const sessionId = request.sessionId;
+        const meta = access.store.getMeta(sessionId);
+        const busyTurn = this.activeBySession.get(sessionId);
+        if (busyTurn) {
+            throw new ChatError("E_CHAT_BUSY", "当前会话正在生成回复，请先停止或等待完成");
+        }
+        if (this.turns.has(request.turnId)) {
+            throw new ChatError("E_CHAT_BUSY", "重复的 turnId，请重新发送");
+        }
+
+        const detail = access.store.read(sessionId);
+        const last = detail.messages.at(-1);
+        if (!last || last.role !== "assistant") {
+            throw new ChatError("E_CHAT_INVALID", "最后一条消息不是助手回复，无法重新生成");
+        }
+        const userMessage = [...detail.messages]
+            .reverse()
+            .find((message) => message.role === "user" && message.seq < last.seq);
+        if (!userMessage) {
+            throw new ChatError("E_CHAT_INVALID", "没有可用的用户消息，无法重新生成");
+        }
+
+        let resolvedReferences: ResolvedChatReference[] = [];
+        const referenceInputs: ChatReferenceInput[] = (userMessage.references ?? []).map((reference) => ({
+            kind: reference.kind,
+            id: reference.id,
+        }));
+        if (referenceInputs.length > 0) {
+            try {
+                resolvedReferences = this.resolveReferences(access.workspace.path, referenceInputs);
+            } catch (error) {
+                throw new ChatError(
+                    "E_CHAT_INVALID",
+                    error instanceof Error ? error.message : "引用内容无法读取，请移除后重试。",
+                );
+            }
+        }
+        const references: ChatReferenceView[] = resolvedReferences.map((reference) => reference.view);
+        const referenceContext = resolvedReferences
+            .map((reference) => reference.context)
+            .filter((context) => context.length > 0)
+            .join("\n\n");
+
+        const turn: ActiveTurn = {
+            turnId: request.turnId,
+            sessionId,
+            workspacePath: access.workspace.path,
+            controller: new AbortController(),
+            meta: sessionSummaryView(meta),
+            model: request.model,
+            referenceContext,
+            focusNodeIds: references.filter((reference) => reference.kind === "node").map((reference) => reference.id),
+            mode: meta.mode,
+            replacesSeq: last.seq,
+        };
+
+        this.turns.set(turn.turnId, turn);
+        this.activeBySession.set(sessionId, turn.turnId);
+
+        try {
+            if (meta.model?.providerId !== request.model.providerId || meta.model?.modelId !== request.model.modelId) {
+                access.store.append(sessionId, "session.model", { model: request.model });
+            }
+            turn.meta = sessionSummaryView(access.store.getMeta(sessionId));
+
+            setImmediate(() => {
+                void this.runTurn(turn, { model: request.model });
+            });
+
+            return {
+                turnId: turn.turnId,
+                sessionId,
+                replacesSeq: last.seq,
+                meta: { ...turn.meta },
+            };
+        } catch (error) {
+            this.releaseTurn(turn);
+            throw error;
+        }
+    }
+
     stop(turnId: string): void {
         const turn = this.turns.get(turnId);
         if (!turn) {
@@ -565,7 +667,7 @@ export class ChatBridge {
         this.activeBySession.clear();
     }
 
-    private async runTurn(turn: ActiveTurn, request: ChatSendRequest): Promise<void> {
+    private async runTurn(turn: ActiveTurn, request: Pick<ChatSendRequest, "model">): Promise<void> {
         const output: TurnOutput = { tools: new Map(), usage: null, messages: [] };
         let outcome: TurnOutcome = { type: "done", finishReason: "stop" };
         let step = 0;
@@ -584,7 +686,7 @@ export class ChatBridge {
                 // 上下文文件读取失败不阻断对话，按无规则/无总图摘要处理。
             }
             let compaction = latestCompaction(detail.compactions);
-            let history = toChatMessages(detail.messages, detail.tools, compaction);
+            let history = toChatMessages(messagesForTurn(turn, detail.messages), detail.tools, compaction);
             injectReferenceContext(history, turn.referenceContext);
             let context = this.buildContext(systemPrompt, contextFiles, history, compaction?.summary, contextWindow);
             let trimNotified = false;
@@ -607,7 +709,7 @@ export class ChatBridge {
                     });
                     detail = access.store.read(turn.sessionId);
                     compaction = latestCompaction(detail.compactions);
-                    history = toChatMessages(detail.messages, detail.tools, compaction);
+                    history = toChatMessages(messagesForTurn(turn, detail.messages), detail.tools, compaction);
                     injectReferenceContext(history, turn.referenceContext);
                     context = this.buildContext(
                         systemPrompt,
@@ -758,6 +860,13 @@ export class ChatBridge {
                 const partial = aborted || stepFailure !== undefined || !sawDone;
 
                 if (stepText.length > 0 || calls.length > 0) {
+                    const replacesSeq =
+                        turn.replacesSeq !== undefined && turn.replacementWritten !== true
+                            ? turn.replacesSeq
+                            : undefined;
+                    if (replacesSeq !== undefined) {
+                        turn.replacementWritten = true;
+                    }
                     const persisted = access.store.append(turn.sessionId, "assistant.message", {
                         text: stepText,
                         ...(calls.length > 0
@@ -770,8 +879,11 @@ export class ChatBridge {
                               }
                             : {}),
                         ...(partial ? { partial: true } : {}),
+                        ...(replacesSeq !== undefined ? { replacesSeq } : {}),
                     });
-                    output.messages.push(assistantMessage(persisted.seq, persisted.ts, stepText, calls, partial));
+                    output.messages.push(
+                        assistantMessage(persisted.seq, persisted.ts, stepText, calls, partial, replacesSeq),
+                    );
                 }
                 if (stepUsage) {
                     access.store.append(turn.sessionId, "usage", {
@@ -924,7 +1036,7 @@ export class ChatBridge {
         }
     }
 
-    private resolveContextWindow(request: ChatSendRequest): number {
+    private resolveContextWindow(request: Pick<ChatSendRequest, "model">): number {
         const configured = this.contextWindow?.(request.model.providerId, request.model.modelId);
         return typeof configured === "number" && Number.isFinite(configured) && configured > 0
             ? Math.floor(configured)
