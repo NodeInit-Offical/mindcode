@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -91,7 +91,7 @@ describe("工具沙箱", () => {
             insideAllowPath: true,
             externalWrite: true,
         });
-        expect(allowed.display).toBe(toPosix(join(allowDir, "shared.txt")));
+        expect(allowed.display).toBe(toPosix(realpathSync.native(join(allowDir, "shared.txt"))));
 
         expectSandboxError(() => resolveSandboxPath(root, join(allowDir, "..", "elsewhere.txt")));
     });

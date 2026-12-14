@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import {
@@ -168,7 +168,7 @@ describe("文件工具 · 写入与编辑", () => {
         expect(changes).toHaveLength(1);
         expect(changes[0]).toMatchObject({
             kind: "file",
-            path: join(root, "notes", "new.txt"),
+            path: realpathSync.native(join(root, "notes", "new.txt")),
             before: null,
             after: "line1\nline2",
         });

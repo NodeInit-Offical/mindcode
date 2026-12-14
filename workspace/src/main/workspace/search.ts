@@ -27,11 +27,11 @@ export interface RawMapNode {
     meta: MapNodeMeta;
 }
 
-function canonicalRoot(root: string): string {
+function canonicalPath(value: string): string {
     try {
-        return realpathSync.native(root);
+        return realpathSync.native(value);
     } catch {
-        return resolve(root);
+        return resolve(value);
     }
 }
 
@@ -159,7 +159,7 @@ export function searchWorkspaceFiles(root: string, query: string, limit: number)
         }
     };
 
-    walk(canonicalRoot(root), "", 0);
+    walk(canonicalPath(root), "", 0);
     results.sort((left, right) => {
         const score = matchScore(left, normalized) - matchScore(right, normalized);
         if (score !== 0) {
@@ -172,9 +172,9 @@ export function searchWorkspaceFiles(root: string, query: string, limit: number)
 
 /** 把绝对路径或工作区相对路径解析为条目；越界、缺失或符号链接逃逸都会被拒绝。 */
 export function resolveWorkspaceFile(root: string, pathValue: string): ResolvedWorkspaceFile {
-    const rootPath = canonicalRoot(root);
+    const rootPath = canonicalPath(root);
     const candidate = isAbsolute(pathValue) ? resolve(pathValue) : resolve(rootPath, pathValue);
-    assertInside(rootPath, candidate, pathValue);
+    assertInside(rootPath, canonicalPath(candidate), pathValue);
 
     let absolutePath: string;
     try {
