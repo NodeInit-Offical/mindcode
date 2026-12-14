@@ -12,6 +12,8 @@ export default defineConfig({
         ],
         environment: "node",
         setupFiles: ["tests/setup/dom.ts"],
+        testTimeout: 15_000,
+        hookTimeout: 15_000,
         reporters: ["default"],
         coverage: {
             provider: "v8",

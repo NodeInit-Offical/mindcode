@@ -103,7 +103,7 @@ describe("MapCanvas", () => {
         await waitReady();
 
         const flow = within(screen.getByTestId("map-flow"));
-        expect(flow.getByText("测试项目")).toBeInTheDocument();
+        expect(await flow.findByText("测试项目")).toBeInTheDocument();
         expect(flow.getByText("订单管理")).toBeInTheDocument();
         expect(flow.getByText("用户表")).toBeInTheDocument();
         expect(screen.queryByTestId("map-lane-function")).not.toBeInTheDocument();
@@ -413,7 +413,7 @@ describe("MapCanvas", () => {
 
         const flow = within(screen.getByTestId("map-flow"));
         // 简述画布显示正文，文本节点无边框直接显示名称。
-        expect(flow.getByText("按条件查询订单列表")).toBeInTheDocument();
+        expect(await flow.findByText("按条件查询订单列表")).toBeInTheDocument();
         expect(flow.getByText("按创建时间倒序")).toBeInTheDocument();
         expect(document.querySelector('.react-flow__node[data-id="n_brief"] .mc-map-node')).toHaveClass(
             "mc-map-node--brief",
@@ -522,7 +522,7 @@ describe("MapCanvas", () => {
         await waitReady();
 
         const flow = within(screen.getByTestId("map-flow"));
-        expect(flow.getByText("测试项目")).toBeInTheDocument();
+        expect(await flow.findByText("测试项目")).toBeInTheDocument();
         expect(flow.getByText("订单管理")).toBeInTheDocument();
         expect(flow.queryByText("登录入口")).not.toBeInTheDocument();
         expect(flow.queryByText("用户表")).not.toBeInTheDocument();

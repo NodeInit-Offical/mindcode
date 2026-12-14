@@ -249,6 +249,50 @@ export function makeValidDocument(timestamp = "2026-12-03T00:00:00.000Z"): MapDo
     };
 }
 
+/** 1000+ 节点的总图夹具：20 个功能分组 × 10 个模块 × 4 个界面。 */
+export function makeLargeDocument(): MapDocument {
+    const document = makeValidDocument();
+    const groupCount = 20;
+    const moduleCount = 10;
+    const uiCount = 4;
+    let nodeIndex = 100;
+    for (let groupIndex = 0; groupIndex < groupCount; groupIndex += 1) {
+        const groupId = makeNodeId(nodeIndex);
+        nodeIndex += 1;
+        document.nodes[groupId] = makeNode({
+            id: groupId,
+            type: "functionGroup",
+            name: `性能分组 ${groupIndex}`,
+            parentId: "n_func",
+            order: groupIndex + 1,
+        });
+        for (let moduleIndex = 0; moduleIndex < moduleCount; moduleIndex += 1) {
+            const moduleId = makeNodeId(nodeIndex);
+            nodeIndex += 1;
+            document.nodes[moduleId] = makeNode({
+                id: moduleId,
+                type: "functionModule",
+                name: `性能模块 ${groupIndex}-${moduleIndex}`,
+                parentId: groupId,
+                order: moduleIndex,
+            });
+            for (let uiIndex = 0; uiIndex < uiCount; uiIndex += 1) {
+                const uiId = makeNodeId(nodeIndex);
+                nodeIndex += 1;
+                document.nodes[uiId] = makeNode({
+                    id: uiId,
+                    type: "ui",
+                    name: `性能界面 ${groupIndex}-${moduleIndex}-${uiIndex}`,
+                    parentId: groupId,
+                    order: moduleCount + moduleIndex * uiCount + uiIndex,
+                    props: { route: `/perf/${groupIndex}/${moduleIndex}/${uiIndex}` },
+                });
+            }
+        }
+    }
+    return document;
+}
+
 export interface TemporaryMap {
     root: string;
     mapFile: string;

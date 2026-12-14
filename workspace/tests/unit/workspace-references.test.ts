@@ -1,10 +1,11 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { ChatBridge, ChatError } from "../../src/main/chat";
 import { SessionBridge } from "../../src/main/sessions";
 import { WorkspaceBridge } from "../../src/main/workspace";
+import { resolveWorkspaceFile } from "../../src/main/workspace/search";
 import type { WorkspaceFileEntryView } from "../../src/shared/ipc";
 
 const cleanups: Array<() => void> = [];
@@ -121,6 +122,22 @@ describe("工作区文件与节点搜索", () => {
         writeFileSync(outside, "secret", "utf8");
         expectInvalid(() => workspace.describeFiles({ workspacePath: root, paths: [outside] }));
         expectInvalid(() => workspace.describeFiles({ workspacePath: root, paths: ["../outside.txt"] }));
+    });
+
+    it("接受经 junction 进入工作区的绝对引用", () => {
+        const { home, root } = createFixture();
+        mkdirSync(join(root, "assets"), { recursive: true });
+        writeFileSync(join(root, "assets", "logo.png"), Buffer.from([0x89, 0x50, 0x4e, 0x47]));
+        const alias = join(home, "workspace-alias");
+        try {
+            symlinkSync(root, alias, "junction");
+        } catch {
+            // 某些 Windows 环境不允许创建链接；此时跳过该用例。
+            return;
+        }
+
+        const resolved = resolveWorkspaceFile(alias, join(alias, "assets", "logo.png"));
+        expect(resolved.entry).toMatchObject({ kind: "file", path: "assets/logo.png", name: "logo.png", size: 4 });
     });
 });
 

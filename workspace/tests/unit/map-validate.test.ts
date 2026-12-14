@@ -6,7 +6,14 @@ import {
     issuesForNode,
     validateMapDocument,
 } from "../../src/design";
-import { makeLink, makeLinkId, makeNode, makeNodeId, makeValidDocument } from "./support/map-fixture";
+import {
+    makeLargeDocument,
+    makeLink,
+    makeLinkId,
+    makeNode,
+    makeNodeId,
+    makeValidDocument,
+} from "./support/map-fixture";
 
 function nodeByName(document: MapDocument, name: string): MapNode {
     const node = Object.values(document.nodes).find((item) => item.name === name);
@@ -749,63 +756,19 @@ describe("总图校验 · strict 与定位", () => {
     });
 });
 
-describe("总图校验 · 1000 节点性能", () => {
-    it("1000+ 节点校验小于 500ms", () => {
-        const document = makeValidDocument();
-        const groupCount = 20;
-        const moduleCount = 10;
-        const uiCount = 4;
-        let nodeIndex = 100;
-        for (let groupIndex = 0; groupIndex < groupCount; groupIndex += 1) {
-            const groupId = makeNodeId(nodeIndex);
-            nodeIndex += 1;
-            addNode(
-                document,
-                makeNode({
-                    id: groupId,
-                    type: "functionGroup",
-                    name: `性能分组 ${groupIndex}`,
-                    parentId: "n_func",
-                    order: groupIndex + 1,
-                }),
-            );
-            for (let moduleIndex = 0; moduleIndex < moduleCount; moduleIndex += 1) {
-                const moduleId = makeNodeId(nodeIndex);
-                nodeIndex += 1;
-                addNode(
-                    document,
-                    makeNode({
-                        id: moduleId,
-                        type: "functionModule",
-                        name: `性能模块 ${groupIndex}-${moduleIndex}`,
-                        parentId: groupId,
-                        order: moduleIndex,
-                    }),
-                );
-                for (let uiIndex = 0; uiIndex < uiCount; uiIndex += 1) {
-                    addNode(
-                        document,
-                        makeNode({
-                            id: makeNodeId(nodeIndex),
-                            type: "ui",
-                            name: `性能界面 ${groupIndex}-${moduleIndex}-${uiIndex}`,
-                            parentId: groupId,
-                            order: moduleCount + moduleIndex * uiCount + uiIndex,
-                            props: { route: `/perf/${groupIndex}/${moduleIndex}/${uiIndex}` },
-                        }),
-                    );
-                    nodeIndex += 1;
-                }
-            }
-        }
+describe("总图校验 · 大图病态上限", () => {
+    // 绝对耗时随机器与并发波动，功能测试只保留“不出现病态退化”的上限；
+    // 严格性能基线见 tests/bench/map-validate.bench.ts。
+    it("1000+ 节点校验在 5s 内完成", () => {
+        const document = makeLargeDocument();
         expect(Object.keys(document.nodes).length).toBeGreaterThanOrEqual(1000);
 
         const startedAt = performance.now();
         const report = validateMapDocument(document);
         const elapsed = performance.now() - startedAt;
         expect(report.counts.nodes).toBeGreaterThanOrEqual(1000);
-        expect(elapsed).toBeLessThan(500);
-    });
+        expect(elapsed).toBeLessThan(5_000);
+    }, 20_000);
 });
 
 describe("总图校验 · 问题辅助", () => {

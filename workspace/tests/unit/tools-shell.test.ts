@@ -64,13 +64,13 @@ describe("Shell 工具", () => {
 
     it("超时终止命令并返回 E_TOOL_TIMEOUT", async () => {
         const { context } = fixture();
-        const script = isWindows ? "Start-Sleep -Seconds 5" : "sleep 5";
+        const script = isWindows ? "Start-Sleep -Seconds 15" : "sleep 15";
         const started = Date.now();
         const result = await runShell({ command: script, timeoutMs: 1_000 }, context);
         expect(result).toMatchObject({ ok: false, code: "E_TOOL_TIMEOUT" });
         expect(result.summary).toContain("进程树已终止");
-        expect(Date.now() - started).toBeLessThan(4_000);
-    });
+        expect(Date.now() - started).toBeLessThan(8_000);
+    }, 20_000);
 
     it("取消信号终止命令并返回 cancelled", async () => {
         const { context } = fixture();

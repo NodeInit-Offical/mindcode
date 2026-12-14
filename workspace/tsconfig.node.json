@@ -19,6 +19,7 @@
         "src/shared/**/*.ts",
         "src/util/**/*.ts",
         "tests/unit/**/*.ts",
+        "tests/bench/**/*.ts",
         "tests/integration/**/*.ts",
         "tests/contract/**/*.ts",
         "tests/eval/**/*.ts",

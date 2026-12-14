@@ -1,5 +1,7 @@
 # MindCode
 
+[![CI](https://github.com/NodeInit-Offical/mindcode/actions/workflows/ci.yml/badge.svg)](https://github.com/NodeInit-Offical/mindcode/actions/workflows/ci.yml)
+
 MindCode 是一个本地优先的 AI 软件设计桌面应用。它以「模型总图」作为可演进的设计真相源，把 AI 对话、图形化设计、补丁审阅、一致性检查与设计稿导出放在同一个工作台里。
 
 - 桌面端：Electron + React + TypeScript，当前验收平台为 Windows 10/11 x64
@@ -39,6 +41,9 @@ npm test                   # Vitest 全量单元、组件、契约与集成测�
 npm run lint               # Biome 检查
 npm run build              # 构建 out/
 npm run verify             # typecheck + lint + test
+npm run verify:coverage    # typecheck + lint + 覆盖率（CI 使用）
+npm run test:stability     # 固定种子乱序复跑，排查顺序依赖
+npm run bench:map          # 1000+ 节点总图校验性能基线
 npm run verify:gate        # 覆盖率 + build + 视觉 + 性能
 npm run test:e2e           # Electron 端到端测试
 npm run dist:win:unsigned  # Windows 未签名 NSIS 安装包

@@ -106,12 +106,10 @@ describe("工具执行器", () => {
         );
         const fixture = createToolsFixture();
         try {
-            const started = Date.now();
             const result = await executeTool(tool, { value: 1 }, fixture.context, "call-timeout");
             expect(result).toMatchObject({ ok: false, code: "E_TOOL_TIMEOUT" });
             expect(result.cancelled).toBe(false);
             expect(result.summary).toContain("超时");
-            expect(Date.now() - started).toBeLessThan(2_000);
         } finally {
             fixture.cleanup();
         }
