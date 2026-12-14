@@ -62,7 +62,7 @@ npm run dist:win:unsigned  # Windows 未签名 NSIS 安装包
 
 ## 示例工作区
 
-`workspace/resources/examples/` 下提供两个示例工作区：`cfuq-demo` 与 `system-admin-demo`。示例的 `workspace.json` 与 `design/` 内容随仓库提供；首次打开后应用会按需创建 `sessions/`、`artifacts/`、`design/history/`、`.mindcode/` 等运行目录，这些目录不进入仓库。
+`workspace/resources/examples/` 下提供 `cfuq-demo` 示例工作区。示例的 `workspace.json` 与 `design/` 内容随仓库提供；首次打开后应用会按需创建 `sessions/`、`artifacts/`、`design/history/`、`.mindcode/` 等运行目录，这些目录不进入仓库。
 
 ## 协作
 

@@ -178,7 +178,7 @@ npm run test:package      # 重新构建未签名包并跑安装/启动/卸载�
 - 性能判定：相对基线劣化 >20% 失败，并保留绝对下限（启动 ≤1500ms、布局 ≤3000ms、布局停顿 ≤500ms、平移/缩放 ≥30fps、平移最大帧间隔 ≤250ms、常规视口 RSS <600MB）。更新基线用 `MINDCODE_PERF_UPDATE=1 npm run test:perf` 或删除 `baseline.json` 后重跑，仅在绝对下限通过时写入。
 - 统一门禁：`npm run verify:gate` = typecheck + lint + 覆盖率 + build + 视觉 + 性能；`npm run verify` 保持快速反馈。E2E 与离线评测仍分别用 `npm run test:e2e`、`npm run eval:prompts`。
 - 测试：840 Vitest（88 文件）、E2E 23/23（含 `shell` 几何断言与 `map-handle-recovery`）、2 安装包冒烟（50.6s）、2 视觉（4 张）、性能帧率与布局通过（最近基线启动 696ms、布局 2027ms）。
-- 示例工作区：`resources/examples/cfuq-demo/`（已按 schema v3 / storage v2 重建为 rev 15 / 98 节点、15 链接、0 错误/0 警告，模块与界面实例存放在 `design/instances/`，功能图/入口图通过引用节点挂接），由 `tests/unit/map-export.test.ts` 的「示例工作区 · cfuq-demo」用例按基线下限守护元数据、校验与四种文本导出；`resources/examples/system-admin-demo/` 是系统管理示例（402 节点/13 链接，用户中心 + 菜单配置、3 个界面、8 个功能点、3 张表），由 `tests/unit/example-system-admin.test.ts` 守护。
+- 示例工作区：`resources/examples/cfuq-demo/`（已按 schema v3 / storage v2 重建为 rev 15 / 98 节点、15 链接、0 错误/0 警告，模块与界面实例存放在 `design/instances/`，功能图/入口图通过引用节点挂接），由 `tests/unit/map-export.test.ts` 的「示例工作区 · cfuq-demo」用例按基线下限守护元数据、校验与四种文本导出。
 
 ## Windows 打包、签名与更新通道（T6-02）
 
@@ -255,7 +255,7 @@ src/shared/     IPC 契约与 Zod schema
 src/util/       原子写、掩码/脱敏等纯函数
 src/renderer/   React 渲染进程（shell/ 外壳、canvas/ spike、map/ 真实总图与树/检查器）
 tests/          单元、组件、契约、集成、E2E、视觉、性能与离线评测
-resources/      模板与示例资源（当前含 examples/cfuq-demo、examples/system-admin-demo 示例工作区）
+resources/      模板与示例资源（当前含 examples/cfuq-demo 示例工作区）
 ```
 
 ## 安全基线

@@ -211,7 +211,7 @@ describe("IPC 契约", () => {
 
     it("示例准备只接受随包示例标识", () => {
         expect(prepareExampleRequestSchema.parse({ name: "cfuq-demo" })).toEqual({ name: "cfuq-demo" });
-        expect(() => prepareExampleRequestSchema.parse({ name: "system-admin-demo" })).toThrow();
+        expect(() => prepareExampleRequestSchema.parse({ name: "unknown-demo" })).toThrow();
         expect(() => prepareExampleRequestSchema.parse({ name: "../escape" })).toThrow();
         expect(() => prepareExampleRequestSchema.parse({ name: "cfuq-demo", extra: true })).toThrow();
     });
